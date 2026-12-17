@@ -34,7 +34,7 @@ export default async (req: Request) => {
       const r = Number(d.rating)
       const clean = {
         key: d.key, player, ep,
-        rating: r >= 0.5 && r <= 5 ? Math.round(r * 2) / 2 : 0,
+        rating: r >= 0.25 && r <= 5 ? Math.round(r * 4) / 4 : 0,
         twist: ["called", "blind", "none"].includes(d.twist) ? d.twist : "",
         comment: String(d.comment ?? "").slice(0, 4000),
         watchedAt: /^\d{4}-\d{2}-\d{2}$/.test(d.watchedAt) ? d.watchedAt : new Date().toISOString().slice(0, 10),
