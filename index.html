@@ -24,16 +24,15 @@ button{cursor:pointer}
 <body>
 
 <style>
-header{position:relative;overflow:hidden;border-bottom:1px solid var(--ln);background:radial-gradient(circle at 78% 40%,#1c1c26 0,var(--bg) 60%)}
-header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 22%,#fff8 50%,transparent),radial-gradient(1px 1px at 33% 70%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 58% 18%,#fff9 50%,transparent),radial-gradient(1px 1px at 88% 82%,#fff7 50%,transparent),radial-gradient(1px 1px at 70% 55%,#fff5 50%,transparent),radial-gradient(1px 1px at 5% 85%,#fff6 50%,transparent);pointer-events:none}
-.hd{position:relative;display:flex;align-items:center;gap:16px;padding:22px 16px 14px}
-.spiral{position:absolute;right:-60px;top:50%;width:340px;height:340px;translate:0 -50%;opacity:.3;pointer-events:none}
+header{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
+.hd{position:relative;display:flex;align-items:center;gap:16px;padding:20px 16px 10px}
+.spiral{position:absolute;right:-60px;top:50%;width:340px;height:340px;translate:0 -50%;opacity:.16;pointer-events:none}
 .spiral svg{width:100%;height:100%;animation:spin 40s linear infinite}
 @keyframes spin{to{rotate:360deg}}
 .brand{flex:1}
 .brand h1{font-size:clamp(34px,6vw,52px);letter-spacing:.02em}
 .brand p{margin:4px 0 0;font-family:var(--ty);color:var(--mu);font-size:15px}
-.who{position:relative;display:flex;align-items:center;gap:8px;background:#0009;border:1px solid var(--ln);border-radius:999px;padding:6px 6px 6px 14px;font-size:14px}
+.who{position:relative;display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:999px;padding:4px 4px 4px 12px;font-size:14px;flex:none}
 .who b{font-weight:800}
 .who button{background:var(--p2);border:1px solid var(--ln);border-radius:999px;padding:8px 12px;min-height:40px}
 nav{position:relative;display:flex;gap:4px;padding:0 12px}
@@ -45,8 +44,8 @@ nav a.on{color:var(--hi);border-color:var(--hi)}
 <header>
   <div class="spiral" id="spiral" aria-hidden="true"><svg viewBox="0 0 200 200"><path fill="none" stroke="#fff" stroke-width="1.4" d="M100,100 a3,3 0 0 1 6,0 a6,6 0 0 1 -12,0 a9,9 0 0 1 18,0 a12,12 0 0 1 -24,0 a15,15 0 0 1 30,0 a18,18 0 0 1 -36,0 a21,21 0 0 1 42,0 a24,24 0 0 1 -48,0 a27,27 0 0 1 54,0 a30,30 0 0 1 -60,0 a33,33 0 0 1 66,0 a36,36 0 0 1 -72,0 a39,39 0 0 1 78,0 a42,42 0 0 1 -84,0 a45,45 0 0 1 90,0 a48,48 0 0 1 -96,0"/></svg></div>
   <div class="hd wrap">
-    <div class="brand"><h1>Zone Log</h1><p>Collin vs. Austin · all 156 original episodes, 1959–1964</p></div>
-    <div class="who"><span>Watching as <b id="meName">…</b></span><button id="swap" type="button">Switch</button></div>
+    <div class="brand"><h1>Zone Log</h1><p>The original series, 1959–1964</p></div>
+    <div class="who"><b id="meName">…</b><button id="swap" type="button">Switch</button></div>
   </div>
   <nav class="wrap scroll" id="nav">
     <a href="#week" data-v="week">This week</a>
@@ -60,7 +59,7 @@ nav a.on{color:var(--hi);border-color:var(--hi)}
 <style>
 main{padding:22px 0 40px}
 section.v{display:none}section.v.on{display:block}
-.card{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.card{background:var(--p);border:0;border-radius:16px;padding:20px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .h2row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
 .h2row h2{font-size:clamp(24px,3.4vw,32px)}
@@ -79,25 +78,27 @@ section.v{display:none}section.v.on{display:block}
 <main class="wrap">
 
 <style>
-.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.wk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.wk .card{padding:16px}.pl h3{font-size:22px!important}.pl .big{font-size:40px!important}.pl .big small{font-size:16px!important}}
 .pl{position:relative;overflow:hidden}
 .pl h3{font-size:28px}
-.pl .big{font-family:var(--t);font-size:64px;line-height:1;margin:10px 0 4px}
+.pl .big{font-family:var(--t);font-size:56px;line-height:1;margin:10px 0 4px}
 .pl .big small{font-size:24px;color:var(--mu)}
 .goalbar{display:flex;gap:6px;margin:10px 0}
 .goalbar span{flex:1;height:10px;border-radius:5px;background:var(--p2);border:1px solid var(--ln)}
 .pl.p1 .goalbar span.f{background:var(--c1);border-color:var(--c1)}
 .pl.p2 .goalbar span.f{background:var(--c2);border-color:var(--c2)}
-.pace{font-family:var(--ty);font-size:14px}
+.pace{font-size:15px;color:var(--mu)}
 .q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.qc{text-align:left;background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.qc{text-align:left;background:var(--p);border:1px solid transparent;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
 .qc:hover{border-color:#555}
 .qc .se{font-family:var(--ty);color:var(--mu);font-size:14px}
+.qc .chip{align-self:flex-start}
 .qc .tag{align-self:flex-start;font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--hi);color:#000}
 .qc .tag.b{background:transparent;color:var(--mu);border:1px solid var(--ln)}
 .qc.done{opacity:.6}
 .qc h3{font-size:22px}
-.qc p{margin:0;color:var(--ink);font-size:15px;opacity:.92}
+.qc p{margin:0;color:var(--ink);font-size:15px;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .feed{list-style:none;margin:0;padding:0}
 .feed li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}
 .feed button{background:none;border:0;padding:0;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:#555;text-underline-offset:3px}
@@ -113,10 +114,9 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
   <div class="wk" id="wkPlayers"></div>
   <div class="h2row"><h2>Your episodes this week</h2><span class="mu" id="slateNote" style="font-size:15px"></span></div>
   <div class="q" id="queue"></div>
-  <p class="mu" id="catchup" style="margin:12px 0 0"></p>
   <div class="grid2" style="margin-top:28px">
-    <div class="card"><h2 style="font-size:26px;margin-bottom:6px">Recent sightings</h2><ul class="feed" id="feed"></ul></div>
-    <div class="card"><h2 style="font-size:26px;margin-bottom:14px">Watch schedule</h2>
+    <div class="card"><h2 style="font-size:24px;margin-bottom:6px">Recent activity</h2><ul class="feed" id="feed"></ul></div>
+    <div class="card"><h2 style="font-size:24px;margin-bottom:14px">Schedule</h2>
       <div class="set">
         <label>Episodes per week<span class="step"><button type="button" id="gMinus" aria-label="Fewer per week">−</button><b id="goal">3</b><button type="button" id="gPlus" aria-label="More per week">+</button></span></label>
         <label for="start">Started watching<input type="date" id="start"></label>
@@ -225,7 +225,7 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 .pick button.on{background:var(--hi);color:#000;border-color:var(--hi)}
 textarea{width:100%;min-height:110px;resize:vertical}
 .act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.theirs{margin-top:22px;padding:16px;border-radius:14px;background:var(--p2);border:1px dashed #444}
+.theirs{margin-top:22px;padding:16px;border-radius:14px;background:var(--p2);border:1px dashed var(--ln)}
 .theirs.open{border-style:solid;border-color:var(--c2)}
 .theirs.me2{border-color:var(--c1)}
 .env{font-family:var(--ty);color:var(--mu)}
@@ -240,8 +240,8 @@ textarea{width:100%;min-height:110px;resize:vertical}
 .pickme p{font-family:var(--ty);color:var(--mu)}
 .pickme .act{justify-content:center;margin-top:20px}
 .pickme .btn{font-size:20px;padding:14px 28px}
-footer{border-top:1px solid var(--ln);padding:18px 0 30px;font-size:13px;color:var(--mu)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--ln);padding:18px 0 32px;font-size:14px;color:var(--mu);text-align:center}
+footer .wrap{display:grid;gap:4px}
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="epTitle">
   <div class="sheet" id="sheet">
@@ -265,7 +265,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div>
 <div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Synopses written to be spoiler-light. Reviews sync between Collin and Austin.</span><span>Last updated Dec 16, 2026 · v1.2</span></div></footer>
+<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:08 PM ET · v1.3</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -486,11 +486,11 @@ function plan(){const ws=wkStart(new Date()),team=Math.min(startPos(me,ws),start
 const lbl=e=>`S${e.s} E${e.e}`;
 function renderWeek(){if(!me)return;
   const {ws,team,slate}=plan(),we=new Date(+ws+6*DAY);
-  $('wkRange').textContent=`Week of ${ws.toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${we.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`+(slate.length?` · this week's slate: #${slate[0].n}–${slate[slate.length-1].n}, in air order`:'');
+  $('wkRange').textContent=`${ws.toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${we.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`+(slate.length?` · episodes #${slate[0].n}–${slate[slate.length-1].n}`:'');
   const gapTxt=(p,o)=>{const d=pos(p)-pos(o);return d>0?`${d} ahead of ${P[o].name}`:d<0?`${-d} behind ${P[o].name}`:`Even with ${P[o].name}`};
-  $('wkPlayers').innerHTML=[me,them].map((p,i)=>{const o=p===me?them:me,done=slate.filter(e=>rv(p,e.id)).length,st=streak(p),at=pos(p),nx=EP[at];
+  $('wkPlayers').innerHTML=[me,them].map((p,i)=>{const o=p===me?them:me,done=slate.filter(e=>rv(p,e.id)).length,at=pos(p);
     const bar=slate.map(e=>`<span class="${rv(p,e.id)?'f':''}"></span>`).join('');
-    return `<div class="card pl ${P[p].c==='c1'?'p1':'p2'}"><h3 class="${P[p].c}">${P[p].name}${i?'':' (you)'}</h3><div class="big">${done}<small> / ${slate.length} this week</small></div><div class="goalbar">${bar}</div><div class="pace">${at} of 156 watched · ${gapTxt(p,o)}${st>1?` · ${st}-week streak`:''}${nx?`<br>Next up: ${lbl(nx)}, ${esc(nx.title)}`:''}</div></div>`}).join('');
+    return `<div class="card pl ${P[p].c==='c1'?'p1':'p2'}"><h3 class="${P[p].c}">${P[p].name}${i?'':' (you)'}</h3><div class="big">${done}<small> / ${slate.length}</small></div><div class="goalbar">${bar}</div><div class="pace">${at} of 156 · ${gapTxt(p,o)}</div></div>`}).join('');
   // my list: anything earlier I skipped, then slate, then optional bonus
   const back=EP.slice(0,team).filter(e=>!rv(me,e.id)),todo=slate.filter(e=>!rv(me,e.id));
   let items=[...back.map(e=>[e,'Catch up']),...todo.map(e=>[e,'This week'])];
@@ -501,15 +501,13 @@ function renderWeek(){if(!me)return;
   else if(pos(them)>pos(me)&&todo.length)note=`${P[them].name} is ${pos(them)-pos(me)} ahead. No rush, just catch up when you can.`;
   $('slateNote').textContent=note;
   $('queue').innerHTML=items.length?items.map(([e,t])=>`<button class="qc" type="button" data-ep="${e.id}"><span class="tag ${t==='Bonus'?'b':''}">${t}</span><span class="se">#${e.n} · ${lbl(e)} · ${e.air}</span><h3>${esc(e.title)}</h3><p>${esc(e.syn)}</p>${rv(them,e.id)?`<span class="chip ${P[them].c}">${P[them].name} already watched</span>`:''}</button>`).join(''):'<p class="mu">You have watched all 156. The signpost up ahead reads: rewatch.</p>';
-  const wait=EP.filter(e=>rv(them,e.id)&&!rv(me,e.id)).length;
-  $('catchup').innerHTML=wait?`${P[them].name} has logged <b>${wait}</b> episode${wait>1?'s':''} you haven't. <a href="#catalog" id="toWait" style="color:var(--ink)">See them</a>`:'';
-  const f=Object.values(R).filter(x=>x.watchedAt).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,7);
+  const f=Object.values(R).filter(x=>x.watchedAt).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,5);
   $('feed').innerHTML=f.length?f.map(x=>{const e=BY[x.ep];if(!e)return'';const mine=x.player===me,show=mine||canSee(x.ep);
     return `<li><span class="${P[x.player].c}" style="font-weight:800">${P[x.player].name}</span><span class="mu">watched</span><button type="button" data-ep="${e.id}">${esc(e.title)}</button>${x.rating?(show?starHTML(x.rating,P[x.player].c):'<span class="chip">rating sealed</span>'):''}<span class="mu" style="margin-left:auto;font-size:14px">${fmt(x.watchedAt)}</span></li>`}).join(''):'<li class="mu">Nothing logged yet. Start with episode 1, Where Is Everybody?</li>';
   $('goal').textContent=S.goal;if(document.activeElement!==$('start'))$('start').value=S.start;
-  const weeks=Math.max(1,Math.floor((+ws-+wkStart(pd(S.start)))/(7*DAY))+1),planned=Math.min(156,weeks*S.goal),both=Math.min(pos(me),pos(them)),d=both-planned;
+  const weeks=Math.max(1,Math.floor((+ws-+wkStart(pd(S.start)))/(7*DAY))+1),lo=Math.min(156,(weeks-1)*S.goal),hi=Math.min(156,weeks*S.goal),both=Math.min(pos(me),pos(them)),d=both>hi?both-hi:both<lo?both-lo:0;
   const rem=156-team,wk=Math.ceil(rem/S.goal),fin=new Date(+ws+(wk*7-1)*DAY);
-  $('finish').textContent=rem?`At ${S.goal} a week from where you both are, you'll finish all 156 around ${fin.toLocaleDateString('en-US',{month:'long',year:'numeric'})} (${wk} week${wk>1?'s':''}). `+(d>0?`You're ${d} ahead of the original plan.`:d<0?`You're ${-d} behind the original plan, so the finish date moved back. No big deal.`:'Right on the original plan.'):'You both finished the whole run. Rod would be proud.';
+  $('finish').textContent=rem?`At ${S.goal} a week from where you both are, you'll finish all 156 around ${fin.toLocaleDateString('en-US',{month:'long',year:'numeric'})} (${wk} week${wk>1?'s':''}). `+(d>0?`You're ${d} ahead of the original plan.`:d<0?`You're ${-d} behind the original plan, so the finish date moved back. No big deal.`:'On track with the original plan.'):'You both finished the whole run. Rod would be proud.';
 }
 
 /* ---------- catalog ---------- */
@@ -525,7 +523,7 @@ function renderCatalog(){if(!me)return;
   if(so==='title')L.sort((a,b)=>a.title.replace(/^The /,'').localeCompare(b.title.replace(/^The /,'')));
   $('count').textContent=`${L.length} episode${L.length===1?'':'s'}`+(cat?` in ${CAT[cat]}`:'');
   $('list').innerHTML=L.map(e=>{const m=rv(me,e.id),t=rv(them,e.id);
-    return `<button class="row" type="button" data-ep="${e.id}"><span class="n">${e.s}×${pad(e.e)}</span><span><div class="t">${esc(e.title)}${e.classic?'<span class="cl">classic</span>':''}</div><div class="m">${e.air} · ${e.tags.map(k=>CAT[k]).join(' · ')}</div></span><span class="r"><span class="dots" aria-label="${m?'You watched':'You have not watched'}, ${t?P[them].name+' watched':P[them].name+' has not watched'}"><span class="dot ${m?P[me].c:''}" title="${P[me].name}"></span><span class="dot ${t?P[them].c:''}" title="${P[them].name}"></span></span>${m&&m.rating?starHTML(m.rating,P[me].c):''}</span></button>`}).join('')||'<p class="mu" style="padding:16px 0">No episodes in this corner of the Zone. Try another filter.</p>';
+    return `<button class="row" type="button" data-ep="${e.id}"><span class="n">${e.s}×${pad(e.e)}</span><span><div class="t">${esc(e.title)}${e.classic?'<span class="cl">classic</span>':''}</div><div class="m">${e.air} · ${CAT[e.tags[0]]}</div></span><span class="r"><span class="dots" aria-label="${m?'You watched':'You have not watched'}, ${t?P[them].name+' watched':P[them].name+' has not watched'}"><span class="dot ${m?P[me].c:''}" title="${P[me].name}"></span><span class="dot ${t?P[them].c:''}" title="${P[them].name}"></span></span>${m&&m.rating?starHTML(m.rating,P[me].c):''}</span></button>`}).join('')||'<p class="mu" style="padding:16px 0">No episodes in this corner of the Zone. Try another filter.</p>';
 }
 
 /* ---------- rankings ---------- */
