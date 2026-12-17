@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zone Log</title>
+<meta name="claude:search" content="A Letterboxd-style tracker for the original 1959–1964 Twilight Zone, built for two friends to watch, rate and review all 156 episodes. Each viewer logs star ratings, twist calls and comments; the other person's review stays sealed until you log your own. Includes a full episode catalog with synopses and themed categories, a weekly watch-pace goal, rankings and a head-to-head comparison, in a black-and-white hypnotic spiral style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Limelight&family=Special+Elite&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07070a;--p:#111116;--p2:#1a1a21;--ln:#2b2b35;--ink:#ededf0;--mu:#9b9ba8;--c1:#8fd4ff;--c2:#ff8a8a;--hi:#ffffff;--t:'Limelight',Georgia,serif;--ty:'Special Elite','Courier New',monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+.mu{color:var(--mu)}.c1{color:var(--c1)}.c2{color:var(--c2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;overflow:hidden;border-bottom:1px solid var(--ln);background:radial-gradient(circle at 78% 40%,#1c1c26 0,var(--bg) 60%)}
+header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 22%,#fff8 50%,transparent),radial-gradient(1px 1px at 33% 70%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 58% 18%,#fff9 50%,transparent),radial-gradient(1px 1px at 88% 82%,#fff7 50%,transparent),radial-gradient(1px 1px at 70% 55%,#fff5 50%,transparent),radial-gradient(1px 1px at 5% 85%,#fff6 50%,transparent);pointer-events:none}
+.hd{position:relative;display:flex;align-items:center;gap:16px;padding:22px 16px 14px}
+.spiral{position:absolute;right:-60px;top:50%;width:340px;height:340px;translate:0 -50%;opacity:.5;pointer-events:none}
+.spiral svg{width:100%;height:100%;animation:spin 40s linear infinite}
+.spiral.fast svg{animation-duration:1.2s}
+@keyframes spin{to{rotate:360deg}}
+.brand{flex:1}
+.brand h1{font-size:clamp(34px,6vw,52px);letter-spacing:.02em}
+.brand p{margin:4px 0 0;font-family:var(--ty);color:var(--mu);font-size:14px}
+.who{position:relative;display:flex;align-items:center;gap:8px;background:#0009;border:1px solid var(--ln);border-radius:999px;padding:6px 6px 6px 14px;font-size:14px}
+.who b{font-weight:800}
+.who button{background:var(--p2);border:1px solid var(--ln);border-radius:999px;padding:8px 12px;min-height:40px}
+nav{position:relative;display:flex;gap:4px;padding:0 12px}
+nav a{color:var(--mu);text-decoration:none;padding:12px 14px;border-bottom:2px solid transparent;font-weight:600;white-space:nowrap}
+nav a.on{color:var(--hi);border-color:var(--hi)}
+.banner{display:none;background:#2a1414;color:#ffd0d0;padding:10px 16px;font-size:14px}
+.banner.on{display:block}
+</style>
+<header>
+  <div class="spiral" id="spiral" aria-hidden="true"><svg viewBox="0 0 200 200"><path fill="none" stroke="#fff" stroke-width="1.4" d="M100,100 a3,3 0 0 1 6,0 a6,6 0 0 1 -12,0 a9,9 0 0 1 18,0 a12,12 0 0 1 -24,0 a15,15 0 0 1 30,0 a18,18 0 0 1 -36,0 a21,21 0 0 1 42,0 a24,24 0 0 1 -48,0 a27,27 0 0 1 54,0 a30,30 0 0 1 -60,0 a33,33 0 0 1 66,0 a36,36 0 0 1 -72,0 a39,39 0 0 1 78,0 a42,42 0 0 1 -84,0 a45,45 0 0 1 90,0 a48,48 0 0 1 -96,0"/></svg></div>
+  <div class="hd wrap">
+    <div class="brand"><h1>Zone Log</h1><p>Collin vs. Austin · all 156 original episodes, 1959–1964</p></div>
+    <div class="who"><span>Watching as <b id="meName">…</b></span><button id="swap" type="button">Switch</button></div>
+  </div>
+  <nav class="wrap scroll" id="nav">
+    <a href="#week" data-v="week">This week</a>
+    <a href="#catalog" data-v="catalog">Catalog</a>
+    <a href="#rankings" data-v="rankings">Rankings</a>
+    <a href="#versus" data-v="versus">Head to head</a>
+  </nav>
+</header>
+<div class="banner" id="banner"></div>
+
+<style>
+main{padding:22px 0 40px}
+section.v{display:none}section.v.on{display:block}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.h2row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
+.h2row h2{font-size:clamp(24px,3.4vw,32px)}
+.btn{background:var(--hi);color:#000;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.chip{display:inline-block;font-size:12px;border:1px solid var(--ln);border-radius:999px;padding:2px 9px;color:var(--mu);white-space:nowrap}
+.st{position:relative;display:inline-block;font-size:18px;line-height:1;letter-spacing:2px;color:#3a3a46}
+.st::before{content:"★★★★★"}
+.st i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--hi);font-style:normal;white-space:nowrap}
+.st i::before{content:"★★★★★"}
+.st.c1 i{color:var(--c1)}.st.c2 i{color:var(--c2)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ln)}
+.dot.c1{background:var(--c1);border-color:var(--c1)}.dot.c2{background:var(--c2);border-color:var(--c2)}
+</style>
+<main class="wrap">
+
+<style>
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.pl{position:relative;overflow:hidden}
+.pl h3{font-size:28px}
+.pl .big{font-family:var(--t);font-size:64px;line-height:1;margin:10px 0 4px}
+.pl .big small{font-size:24px;color:var(--mu)}
+.goalbar{display:flex;gap:6px;margin:10px 0}
+.goalbar span{flex:1;height:10px;border-radius:5px;background:var(--p2);border:1px solid var(--ln)}
+.pl.p1 .goalbar span.f{background:var(--c1);border-color:var(--c1)}
+.pl.p2 .goalbar span.f{background:var(--c2);border-color:var(--c2)}
+.pace{font-family:var(--ty);font-size:14px}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.qc{text-align:left;background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.qc:hover{border-color:#555}
+.qc .se{font-family:var(--ty);color:var(--mu);font-size:13px}
+.qc h3{font-size:22px}
+.qc p{margin:0;color:var(--mu);font-size:14px}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.feed button{background:none;border:0;padding:0;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:#555;text-underline-offset:3px}
+.set{display:flex;gap:18px;flex-wrap:wrap;align-items:end}
+.set label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mu)}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:44px;height:44px;border-radius:10px;background:var(--p2);border:1px solid var(--ln);font-size:20px}
+.step b{font-family:var(--t);font-size:28px;min-width:2ch;text-align:center;color:var(--ink)}
+input[type=date],input[type=search],select,textarea{background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px}
+</style>
+<section class="v" id="v-week">
+  <p class="mu" id="wkRange" style="margin:0 0 12px;font-family:var(--ty)"></p>
+  <div class="wk" id="wkPlayers"></div>
+  <div class="h2row"><h2>Your next signposts</h2><button class="btn ghost" id="spin" type="button">Spin the dial</button></div>
+  <div class="q" id="queue"></div>
+  <p class="mu" id="catchup" style="margin:12px 0 0"></p>
+  <div class="grid2" style="margin-top:28px">
+    <div class="card"><h2 style="font-size:26px;margin-bottom:6px">Recent sightings</h2><ul class="feed" id="feed"></ul></div>
+    <div class="card"><h2 style="font-size:26px;margin-bottom:14px">Watch schedule</h2>
+      <div class="set">
+        <label>Episodes per week<span class="step"><button type="button" id="gMinus" aria-label="Fewer per week">−</button><b id="goal">3</b><button type="button" id="gPlus" aria-label="More per week">+</button></span></label>
+        <label for="start">Started watching<input type="date" id="start"></label>
+      </div>
+      <p class="pace mu" id="finish" style="margin:14px 0 0"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ctl{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.ctl{grid-template-columns:1fr 1fr}.ctl input{grid-column:1/-1}}
+.cats{display:flex;gap:8px;padding:14px 0 4px}
+.cats button{flex:none;background:var(--p);border:1px solid var(--ln);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;white-space:nowrap}
+.cats button.on{background:var(--hi);color:#000;border-color:var(--hi)}
+.cats button em{font-style:normal;opacity:.6;margin-left:4px}
+.list{margin-top:10px;border-top:1px solid var(--ln)}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:12px 4px}
+.row:hover{background:var(--p)}
+.row .n{font-family:var(--ty);color:var(--mu);font-size:13px}
+.row .t{font-weight:800;font-size:17px}
+.row .t .cl{font-family:var(--ty);font-weight:400;font-size:12px;color:var(--hi);border:1px solid #666;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.row .m{font-size:13px;color:var(--mu);margin-top:2px}
+.row .r{display:flex;flex-direction:column;align-items:end;gap:6px}
+.count{font-family:var(--ty);color:var(--mu);font-size:14px;margin:12px 0 0}
+</style>
+<section class="v" id="v-catalog">
+  <div class="ctl">
+    <input type="search" id="q" placeholder="Search titles, writers, plots" aria-label="Search episodes">
+    <select id="fSeason" aria-label="Season"><option value="">All seasons</option><option value="1">Season 1</option><option value="2">Season 2</option><option value="3">Season 3</option><option value="4">Season 4 (hour-long)</option><option value="5">Season 5</option></select>
+    <select id="fStatus" aria-label="Watch status"><option value="">Everything</option><option value="todo">Not watched by me</option><option value="mine">Watched by me</option><option value="wait">They watched, I haven't</option><option value="both">Both watched</option><option value="classic">Classics only</option></select>
+    <select id="fSort" aria-label="Sort"><option value="air">Air order</option><option value="mine">My rating</option><option value="avg">Our average</option><option value="title">Title A–Z</option></select>
+  </div>
+  <div class="cats scroll" id="cats"></div>
+  <p class="count" id="count"></p>
+  <div class="list" id="list"></div>
+</section>
+
+<style>
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.seg button{background:none;border:0;padding:10px 16px;min-height:44px;font-weight:600;color:var(--mu)}
+.seg button.on{background:var(--hi);color:#000}
+.rk{counter-reset:r;list-style:none;padding:0;margin:0}
+.rk li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--ln)}
+.rk li::before{counter-increment:r;content:counter(r);font-family:var(--t);font-size:24px;color:var(--mu)}
+.rk li:nth-child(-n+3)::before{color:var(--hi);font-size:30px}
+.rk button{background:none;border:0;padding:0;text-align:left;font-weight:800;font-size:17px}
+.rk .sub{font-size:13px;color:var(--mu)}
+.sealed{font-family:var(--ty);color:var(--mu);margin:14px 0 0}
+</style>
+<section class="v" id="v-rankings">
+  <div class="h2row" style="margin-top:0"><h2 id="rkTitle">My rankings</h2>
+    <div class="seg" id="rkSeg"><button type="button" data-k="me" class="on">Mine</button><button type="button" data-k="them">Theirs</button><button type="button" data-k="both">Combined</button></div></div>
+  <ol class="rk" id="rk"></ol>
+  <p class="sealed" id="rkNote"></p>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.simp{text-align:center}
+.simp .big{font-family:var(--t);font-size:clamp(64px,12vw,110px);line-height:1}
+.simp p{font-family:var(--ty);margin:8px 0 0;color:var(--mu)}
+.kv{display:grid;grid-template-columns:1fr auto auto;gap:8px 16px;align-items:center}
+.kv b{font-family:var(--t);font-size:24px;font-weight:400;text-align:right}
+.bars .b{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.bars .lbl{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.bars .lbl button{background:none;border:0;padding:0;font-weight:800;text-align:left}
+.bar{height:8px;border-radius:4px;background:var(--p2);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.bar.c1 i{background:var(--c1)}.bar.c2 i{background:var(--c2)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bd{border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:13px;background:var(--p2)}
+.bd.off{opacity:.35}
+.bd b{display:block;font-size:14px}
+</style>
+<section class="v" id="v-versus">
+  <div class="vs">
+    <div class="card simp"><h2 style="font-size:24px">Simpatico meter</h2><div class="big" id="simp">—</div><p id="simpQ">Rate a few of the same episodes to find out.</p></div>
+    <div class="card"><h2 style="font-size:24px;margin-bottom:12px">The tale of the tape</h2><div class="kv" id="tape"></div></div>
+  </div>
+  <div class="h2row"><h2>Biggest disagreements</h2><span class="mu" style="font-size:14px">Only episodes you've both logged</span></div>
+  <div class="card bars" id="dis"></div>
+  <div class="h2row"><h2>Favorite dimensions</h2><span class="mu" style="font-size:14px">Average rating by category, shared episodes</span></div>
+  <div class="card bars" id="dims"></div>
+  <div class="h2row"><h2>Badges</h2></div>
+  <div class="grid2" id="badges"></div>
+</section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:#000c;display:none;align-items:flex-end;justify-content:center;z-index:20;padding:0}
+.ov.on{display:flex}
+.sheet{background:var(--p);border:1px solid var(--ln);border-radius:18px 18px 0 0;width:min(760px,100%);max-height:92vh;overflow:auto;padding:22px 18px 28px}
+@media(min-width:760px){.ov{align-items:center;padding:20px}.sheet{border-radius:18px}}
+.sheet .kick{font-family:var(--ty);color:var(--mu);font-size:14px;margin:0 0 6px}
+.sheet h2{font-size:clamp(30px,5vw,42px)}
+.sheet .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.sheet .syn{font-size:17px;margin:12px 0}
+.x{float:right;background:var(--p2);border:1px solid var(--ln);border-radius:10px;width:44px;height:44px;font-size:20px}
+.status{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;padding:12px 0;border-block:1px solid var(--ln);margin:8px 0 16px}
+.form{display:grid;gap:14px}
+.form h3,.theirs h3{font-family:Archivo,sans-serif;font-weight:800;font-size:16px}
+.starin{font-size:40px;letter-spacing:6px;cursor:pointer;user-select:none;touch-action:manipulation}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{background:var(--p2);border:1px solid var(--ln);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px}
+.pick button.on{background:var(--hi);color:#000;border-color:var(--hi)}
+textarea{width:100%;min-height:110px;resize:vertical}
+.act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.theirs{margin-top:22px;padding:16px;border-radius:14px;background:var(--p2);border:1px dashed #444}
+.theirs.open{border-style:solid;border-color:var(--c2)}
+.theirs.me2{border-color:var(--c1)}
+.env{font-family:var(--ty);color:var(--mu)}
+.theirs blockquote{margin:10px 0 0;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.reveal{animation:rv .6s ease}
+@keyframes rv{from{opacity:0;filter:blur(8px)}}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--hi);color:#000;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+.pickme{position:fixed;inset:0;background:var(--bg);z-index:40;display:none;align-items:center;justify-content:center;text-align:center;padding:20px}
+.pickme.on{display:flex}
+.pickme h2{font-size:clamp(34px,7vw,56px);margin-bottom:8px}
+.pickme p{font-family:var(--ty);color:var(--mu)}
+.pickme .act{justify-content:center;margin-top:20px}
+.pickme .btn{font-size:20px;padding:14px 28px}
+footer{border-top:1px solid var(--ln);padding:18px 0 30px;font-size:13px;color:var(--mu)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="epTitle">
+  <div class="sheet" id="sheet">
+    <button class="x" id="close" type="button" aria-label="Close">×</button>
+    <p class="kick" id="epKick">Submitted for your consideration</p>
+    <h2 id="epTitle"></h2>
+    <div class="meta" id="epMeta"></div>
+    <p class="syn" id="epSyn"></p>
+    <div class="status" id="epStatus"></div>
+    <div class="form">
+      <h3>Your log</h3>
+      <div><span class="st starin c1" id="starIn" tabindex="0" role="slider" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5"><i></i></span><div class="mu" id="starTxt" style="font-size:14px">Tap a star. Tap its left half for a half star.</div></div>
+      <div><div class="mu" style="font-size:14px;margin-bottom:6px">The twist</div><div class="pick" id="twist"><button type="button" data-v="called">Called it</button><button type="button" data-v="blind">Blindsided</button><button type="button" data-v="none">No real twist</button></div></div>
+      <div class="pick"><button type="button" id="fav" aria-pressed="false">♥ All-time favorite</button></div>
+      <label class="mu" style="font-size:14px;display:grid;gap:6px" for="wdate">Watched on<input type="date" id="wdate"></label>
+      <label class="mu" style="font-size:14px;display:grid;gap:6px" for="cmt">Your review<textarea id="cmt" placeholder="What did you think? Spoilers welcome, they can't see it until they log theirs."></textarea></label>
+      <div class="act"><button class="btn" id="save" type="button">Save my log</button><button class="btn ghost" id="del" type="button">Remove my log</button></div>
+    </div>
+    <div class="theirs" id="theirs"></div>
+  </div>
+</div>
+<div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="wrap"><span>Synopses written to be spoiler-light. Reviews sync between Collin and Austin.</span><span>Last updated Dec 16, 2026 · v1.1</span></div></footer>
+
+<script>
+{
+const RAW=`1|1|02 Oct 59|!Where Is Everybody?|Rod Serling|RE,PA|A man with no memory wanders a spotless small town that seems to have been emptied moments before he arrived.
+1|2|09 Oct 59|One for the Angels|Rod Serling|DE,CO|A sidewalk pitchman learns Death is coming for him at midnight and tries to talk his way into extra time.
+1|3|16 Oct 59|Mr. Denton on Doomsday|Rod Serling|WE,WI|A washed-up gunslinger drowning in drink gets a strange second chance from a traveling peddler.
+1|4|23 Oct 59|The Sixteen-Millimeter Shrine|Rod Serling|NO|A faded movie star hides in screenings of her old films, refusing to let her glory years end.
+1|5|30 Oct 59|!Walking Distance|Rod Serling|NO,TT|A burned-out executive strolls into his childhood hometown and finds it exactly as he left it.
+1|6|06 Nov 59|Escape Clause|Rod Serling|WI,DE|A hypochondriac bargains for immortality, then discovers living forever gets dull fast.
+1|7|13 Nov 59|The Lonely|Rod Serling|SP,MA|A convict serving solitary on a desert asteroid receives a crate that could change everything.
+1|8|20 Nov 59|!Time Enough at Last|Rod Serling|AP|A bookworm bank teller who never has time to read is about to get more time than he ever imagined.
+1|9|27 Nov 59|Perchance to Dream|Charles Beaumont|RE,DE|A man with a weak heart is terrified to fall asleep because of who is waiting for him in his dreams.
+1|10|04 Dec 59|Judgment Night|Rod Serling|WA,RE|A German passenger aboard a 1942 freighter is gripped by a dread he can't explain.
+1|11|11 Dec 59|And When the Sky Was Opened|Rod Serling|SP,RE|Three test pilots return from a mysterious flight, and soon not everyone remembers there were three.
+1|12|25 Dec 59|What You Need|Rod Serling|MG,HN|A street peddler always knows exactly what his customers need, and a small-time crook wants to cash in.
+1|13|01 Jan 60|The Four of Us Are Dying|Rod Serling|ID,MG|A con man who can reshape his face into anyone's tries to profit from other people's lives.
+1|14|08 Jan 60|!Third from the Sun|Rod Serling|AP,SP|Two families plot a desperate escape as their nation edges toward all-out war.
+1|15|15 Jan 60|I Shot an Arrow into the Air|Rod Serling|SP,PA|Survivors of a crashed spaceflight turn on each other while stranded on a barren rock.
+1|16|22 Jan 60|!The Hitch-Hiker|Rod Serling|DE,PA|On a cross-country drive, a young woman keeps seeing the same hitchhiker on the road ahead of her.
+1|17|29 Jan 60|The Fever|Rod Serling|MG,HN|A stuffy man dragged to Las Vegas becomes obsessed with a slot machine that seems to call his name.
+1|18|05 Feb 60|The Last Flight|Richard Matheson|WA,TT|A WWI pilot flees a dogfight and lands his biplane at a modern American air base.
+1|19|12 Feb 60|The Purple Testament|Rod Serling|WA,DE|An infantry officer in the Philippines can see who will die next by a light on their faces.
+1|20|19 Feb 60|Elegy|Charles Beaumont|SP,DE|Three astronauts land on a distant world that looks just like small-town Earth, frozen in place.
+1|21|26 Feb 60|Mirror Image|Rod Serling|ID,RE|A woman waiting in a bus station keeps running into an exact double of herself.
+1|22|04 Mar 60|!The Monsters Are Due on Maple Street|Rod Serling|PA,SP|A strange power outage on a quiet suburban street turns friendly neighbors into suspects.
+1|23|11 Mar 60|A World of Difference|Richard Matheson|RE,ID|A businessman picks up his office phone and suddenly finds himself on a film set, playing a role.
+1|24|18 Mar 60|Long Live Walter Jameson|Charles Beaumont|DE|A history professor describes the past with uncanny, first-hand detail.
+1|25|25 Mar 60|People Are Alike All Over|Rod Serling|SP|A fearful astronaut lands on Mars and meets locals who seem surprisingly hospitable.
+1|26|01 Apr 60|Execution|Rod Serling|WE,TT|An outlaw about to hang in 1880 is snatched out of the noose and into the future.
+1|27|08 Apr 60|The Big Tall Wish|Rod Serling|WI,NO|A boy's faith in wishes may be the only thing that can save an over-the-hill boxer.
+1|28|15 Apr 60|!A Nice Place to Visit|Charles Beaumont|DE,WI|A crook gunned down by police wakes up with a genial guide who grants his every desire.
+1|29|29 Apr 60|Nightmare as a Child|Rod Serling|RE,ID|A schoolteacher is visited by a solemn little girl who seems to know her forgotten past.
+1|30|06 May 60|!A Stop at Willoughby|Rod Serling|NO,RE|An overworked ad man keeps dozing on his commuter train and waking in a peaceful 1880s town.
+1|31|13 May 60|The Chaser|Robert Presnell Jr.|MG,CO|A lovesick man buys a potion to make a woman adore him and gets far more than he bargained for.
+1|32|20 May 60|A Passage for Trumpet|Rod Serling|DE,NO|A down-and-out jazz trumpeter gets a strange new look at the world after hitting bottom.
+1|33|03 Jun 60|Mr. Bevis|Rod Serling|WI,CO|A lovable eccentric meets a guardian angel who offers to straighten out his chaotic life.
+1|34|10 Jun 60|!The After Hours|Rod Serling|ID,RE|A shopper is sent to a department-store floor that isn't supposed to exist.
+1|35|17 Jun 60|The Mighty Casey|Rod Serling|MA,CO|A hopeless baseball club gets a star pitcher with a very unusual build.
+1|36|01 Jul 60|A World of His Own|Richard Matheson|MG,CO|A playwright can bring his characters to life just by describing them into his dictaphone.
+2|1|30 Sep 60|King Nine Will Not Return|Rod Serling|WA,RE|A WWII bomber pilot wakes beside his crashed plane in the desert with his whole crew missing.
+2|2|07 Oct 60|!The Man in the Bottle|Rod Serling|WI,HN|A struggling antique dealer and his wife uncork a bottle and get four wishes.
+2|3|14 Oct 60|Nervous Man in a Four Dollar Room|Rod Serling|ID|A small-time hood ordered to kill someone starts arguing with his own reflection.
+2|4|28 Oct 60|A Thing About Machines|Rod Serling|MA|A snobbish critic who despises gadgets becomes convinced his appliances are out to get him.
+2|5|04 Nov 60|!The Howling Man|Charles Beaumont|WI,MO|A lost traveler shelters at a remote monastery where the monks keep a man locked in a cell.
+2|6|11 Nov 60|!Eye of the Beholder|Rod Serling|ID,PA|A woman, face wrapped in bandages, waits to learn whether her last treatment made her look normal.
+2|7|18 Nov 60|Nick of Time|Richard Matheson|MG,PA|Newlyweds stuck in a small-town diner get hooked on a fortune-telling napkin holder.
+2|8|02 Dec 60|The Lateness of the Hour|Rod Serling|MA,ID|A restless young woman rebels against her parents' perfectly run house and its tireless servants.
+2|9|09 Dec 60|The Trouble with Templeton|E. Jack Neuman|NO,DE|An aging Broadway star longs for his late wife and the Jazz Age they shared.
+2|10|16 Dec 60|A Most Unusual Camera|Rod Serling|MG,HN|Small-time thieves steal a camera that snaps pictures of what will happen five minutes from now.
+2|11|23 Dec 60|!The Night of the Meek|Rod Serling|MG,CO|A down-on-his-luck department-store Santa finds a bag that gives out whatever anyone wishes for.
+2|12|06 Jan 61|Dust|Rod Serling|WE,MG|In a poor frontier town, a desperate father looks for a miracle before his son's hanging.
+2|13|13 Jan 61|Back There|Rod Serling|TT|After a debate about changing history, a man finds himself in Washington on April 14, 1865.
+2|14|20 Jan 61|The Whole Truth|Rod Serling|MG,CO|A crooked used-car dealer buys a Model A that makes its owner tell the truth.
+2|15|27 Jan 61|!The Invaders|Richard Matheson|SP,MO|A lone woman in a remote farmhouse battles tiny intruders from a craft that landed on her roof.
+2|16|03 Feb 61|A Penny for Your Thoughts|George Clayton Johnson|MG,CO|A timid bank clerk can suddenly read minds after a coin lands on its edge.
+2|17|10 Feb 61|!Twenty Two|Rod Serling|DE,RE|A hospitalized dancer keeps having the same nightmare about the morgue in the basement.
+2|18|24 Feb 61|The Odyssey of Flight 33|Rod Serling|TT|A jetliner over the Atlantic rides a freak tailwind and finds the world below has changed.
+2|19|03 Mar 61|Mr. Dingle, the Strong|Rod Serling|SP,CO|Martian observers give a meek vacuum salesman superhuman strength to see what he'll do with it.
+2|20|10 Mar 61|Static|Charles Beaumont|NO,MG|A grumpy bachelor's old console radio starts playing broadcasts from decades past.
+2|21|24 Mar 61|The Prime Mover|Charles Beaumont|MG,HN|A diner owner who can move objects with his mind is dragged to Vegas by his gambling partner.
+2|22|31 Mar 61|Long Distance Call|Charles Beaumont & William Idelson|DE|A little boy talks to his late grandmother on a toy telephone.
+2|23|07 Apr 61|A Hundred Yards Over the Rim|Rod Serling|WE,TT|In 1847, a wagon-train leader looking for help for his sick son walks over a ridge and out of his century.
+2|24|21 Apr 61|The Rip Van Winkle Caper|Rod Serling|TT,HN|Gold thieves put themselves into suspended animation to sleep away the heat for a century.
+2|25|28 Apr 61|The Silence|Rod Serling|HN|A wealthy club member bets a chatterbox half a million dollars he can't stay silent for a year.
+2|26|05 May 61|!Shadow Play|Charles Beaumont|RE,DE|A man on death row insists he's trapped in a recurring nightmare and everyone around him is a dream.
+2|27|12 May 61|The Mind and the Matter|Rod Serling|MG,CO|A people-hating office clerk learns to make everyone disappear with his mind.
+2|28|26 May 61|Will the Real Martian Please Stand Up?|Rod Serling|SP,PA,CO|Troopers find a snowbound diner full of bus passengers, and one of them came from outer space.
+2|29|02 Jun 61|!The Obsolete Man|Rod Serling|PA,HN|In a totalitarian future, a librarian stands trial for the crime of being obsolete.
+3|1|15 Sep 61|Two|Montgomery Pittman|AP,WA|Two soldiers from opposing armies meet in a ruined, empty city years after the war.
+3|2|22 Sep 61|The Arrival|Rod Serling|RE,PA|An airliner lands perfectly with no passengers, no crew and no explanation.
+3|3|29 Sep 61|!The Shelter|Rod Serling|AP,PA|A birthday party is interrupted by a civil-defense alert, and only one family on the block has a fallout shelter.
+3|4|06 Oct 61|The Passersby|Rod Serling|DE,WA|After the Civil War, a weary parade of soldiers trudges past a widow's ruined home.
+3|5|13 Oct 61|A Game of Pool|George Clayton Johnson|DE|A pool shark challenges the ghost of a legend for the title of best who ever lived.
+3|6|20 Oct 61|The Mirror|Rod Serling|PA,MG|A revolutionary who toppled a dictator becomes obsessed with a mirror that shows his assassins.
+3|7|27 Oct 61|The Grave|Montgomery Pittman|WE,DE|A gunfighter is dared to visit, at night, the grave of the outlaw he was hired to hunt.
+3|8|03 Nov 61|!It's a Good Life|Rod Serling|MO,MG|A small Ohio town lives in terror of a six-year-old boy with godlike powers.
+3|9|10 Nov 61|Deaths-Head Revisited|Rod Serling|WA,DE|A former SS officer revisits Dachau for nostalgic reasons and finds he isn't alone.
+3|10|17 Nov 61|!The Midnight Sun|Rod Serling|AP|Earth has drifted toward the sun, and two women ride out the heat in an emptying city.
+3|11|24 Nov 61|Still Valley|Rod Serling|WA,WI|A Confederate scout finds a Union army frozen in place by an old man's witchcraft.
+3|12|01 Dec 61|The Jungle|Charles Beaumont|MG,MO|An engineer who scoffs at an African curse finds the jungle following him home to Manhattan.
+3|13|15 Dec 61|Once Upon a Time|Richard Matheson|TT,CO|Buster Keaton plays an 1890 janitor who borrows a time helmet and lands in 1962.
+3|14|22 Dec 61|!Five Characters in Search of an Exit|Rod Serling|RE,ID|A major, a clown, a hobo, a ballerina and a bagpiper wake up trapped in a giant cylinder.
+3|15|29 Dec 61|A Quality of Mercy|Rod Serling|WA,ID|A gung-ho lieutenant wants to wipe out a cornered Japanese unit, then sees the war from the other side.
+3|16|05 Jan 62|!Nothing in the Dark|George Clayton Johnson|DE|An old woman who has hidden from Death for years must decide whether to help a wounded policeman.
+3|17|12 Jan 62|One More Pallbearer|Rod Serling|AP,HN|A rich man in a bomb shelter fakes a nuclear attack to force three old enemies to apologize.
+3|18|19 Jan 62|Dead Man's Shoes|Charles Beaumont|ID,DE|A bum steals the shoes off a murdered gangster and starts walking in the dead man's footsteps.
+3|19|26 Jan 62|The Hunt|Earl Hamner Jr.|DE,CO|An old mountain hunter and his hound set off down a long, strange road after a raccoon hunt.
+3|20|02 Feb 62|Showdown with Rance McGrew|Rod Serling|WE,CO|A pampered TV cowboy star is yanked into the real Old West to face Jesse James.
+3|21|09 Feb 62|!Kick the Can|George Clayton Johnson|NO,MG|Residents of a retirement home wonder whether a childhood game holds the secret to staying young.
+3|22|16 Feb 62|A Piano in the House|Earl Hamner Jr.|MG,HN|A cruel critic buys a player piano that forces listeners to reveal their true selves.
+3|23|23 Feb 62|The Last Rites of Jeff Myrtlebank|Montgomery Pittman|DE,CO|A man sits up in his coffin at his own funeral, and his small town isn't sure he's still himself.
+3|24|02 Mar 62|!To Serve Man|Rod Serling|SP|Towering aliens arrive promising to end hunger and war, and a codebreaker races to translate their book.
+3|25|09 Mar 62|The Fugitive|Charles Beaumont|SP,CO|A kind old man who can work wonders is a little girl's best friend, and somebody is hunting him.
+3|26|16 Mar 62|Little Girl Lost|Richard Matheson|RE|Parents can hear their daughter crying in the night but can't find her anywhere in the house.
+3|27|23 Mar 62|Person or Persons Unknown|Charles Beaumont|ID,RE|A man wakes up after a bender and nobody, not even his wife, knows who he is.
+3|28|30 Mar 62|The Little People|Rod Serling|SP,HN|A stranded astronaut discovers a civilization of tiny people and decides to become their god.
+3|29|06 Apr 62|Four O'Clock|Rod Serling|PA,MG|A bitter crank plans to shrink every evil person in the world to two feet tall at four o'clock.
+3|30|13 Apr 62|Hocus-Pocus and Frisby|Rod Serling|SP,CO|A tall-tale-telling gas station owner is abducted by aliens who believe every word he says.
+3|31|20 Apr 62|The Trade-Ins|Rod Serling|ID,DE|An elderly couple wants to trade their aging bodies for young ones, but can afford only one.
+3|32|27 Apr 62|The Gift|Rod Serling|SP,PA|A wounded stranger arrives in a Mexican village, and fear of him spreads faster than the truth.
+3|33|04 May 62|!The Dummy|Rod Serling|MO,ID|A ventriloquist is convinced his dummy is alive and wants to take over the act.
+3|34|11 May 62|Young Man's Fancy|Richard Matheson|NO,MG|Newlyweds close up the groom's late mother's house, and he begins sliding back into boyhood.
+3|35|18 May 62|I Sing the Body Electric|Ray Bradbury|MA|A grieving widower buys a robotic grandmother to help raise his three children.
+3|36|25 May 62|Cavender Is Coming|Rod Serling|CO,WI|A bumbling apprentice angel has to make a clumsy woman happy to earn his wings.
+3|37|01 Jun 62|The Changing of the Guard|Rod Serling|DE,NO|An aging prep-school teacher forced into retirement fears his life meant nothing.
+4|1|03 Jan 63|In His Image|Charles Beaumont|MA,ID|A young man's memories of his hometown don't match what he finds when he brings his fiancée there.
+4|2|10 Jan 63|The Thirty-Fathom Grave|Rod Serling|WA,DE|A Navy destroyer picks up the sound of hammering from inside a sunken WWII submarine.
+4|3|17 Jan 63|Valley of the Shadow|Charles Beaumont|PA,MG|A reporter takes a wrong turn into a sleepy town that guards an incredible secret.
+4|4|24 Jan 63|He's Alive|Rod Serling|PA,DE|A young street-corner fascist gets political coaching from a mysterious mentor in the shadows.
+4|5|31 Jan 63|Mute|Richard Matheson|MG,ID|A girl raised by telepathic parents is orphaned and taken in by people who only speak aloud.
+4|6|07 Feb 63|Death Ship|Richard Matheson|SP,DE|A three-man crew surveying a new planet finds a wreck of their own ship below.
+4|7|14 Feb 63|Jess-Belle|Earl Hamner Jr.|MG,MO|A jealous mountain girl buys a love charm from a witch and pays a terrible price.
+4|8|21 Feb 63|Miniature|Charles Beaumont|NO,RE|A lonely man falls for a tiny woman who lives in a museum dollhouse.
+4|9|28 Feb 63|Printer's Devil|Charles Beaumont|WI|A newspaper editor on the brink hires a reporter whose scoops are too good to be true.
+4|10|07 Mar 63|No Time Like the Past|Rod Serling|TT|A man fed up with the present travels back in time trying to fix history's worst disasters.
+4|11|14 Mar 63|The Parallel|Rod Serling|SP,ID|An astronaut returns from orbit to a life where small details are just slightly off.
+4|12|21 Mar 63|I Dream of Genie|John Furia Jr.|WI,CO|A hapless office worker finds a genie lamp and agonizes over his one and only wish.
+4|13|04 Apr 63|The New Exhibit|Charles Beaumont|MO,MG|When a wax museum closes, its devoted curator takes five famous murderers home with him.
+4|14|11 Apr 63|Of Late I Think of Cliffordville|Rod Serling|WI,TT|A ruthless tycoon bored of winning makes a deal to go back and relive his rise to power.
+4|15|18 Apr 63|The Incredible World of Horace Ford|Reginald Rose|NO|A toy designer obsessed with his childhood street finds it waiting for him.
+4|16|02 May 63|On Thursday We Leave for Home|Rod Serling|SP,HN|The leader of a colony on a scorched planet faces losing his power when rescue finally arrives.
+4|17|09 May 63|Passage on the Lady Anne|Charles Beaumont|DE,NO|A troubled couple books passage on an old liner whose elderly passengers want them off.
+4|18|23 May 63|The Bard|Rod Serling|CO,MG|A hack writer conjures up William Shakespeare to write his TV scripts.
+5|1|27 Sep 63|In Praise of Pip|Rod Serling|WA,DE|A small-time bookie learns his son is badly wounded in Vietnam and wishes for one more day with him.
+5|2|04 Oct 63|Steel|Richard Matheson|MA|In a future of robot boxing, a desperate manager is out of options before a big fight.
+5|3|11 Oct 63|!Nightmare at 20,000 Feet|Richard Matheson|MO|A nervous flier just out of a sanitarium sees something on the airplane's wing.
+5|4|18 Oct 63|A Kind of a Stopwatch|Rod Serling|MG,CO|An office blowhard gets a stopwatch that can freeze time.
+5|5|25 Oct 63|The Last Night of a Jockey|Rod Serling|WI,ID|A disgraced jockey, alone in a cheap room, gets his wish to be big.
+5|6|01 Nov 63|!Living Doll|Charles Beaumont|MO|A stepfather goes to war with his stepdaughter's talking doll, Talky Tina.
+5|7|08 Nov 63|The Old Man in the Cave|Rod Serling|AP,MA|After the bomb, a town survives on advice from an old man in a cave that nobody has seen.
+5|8|15 Nov 63|Uncle Simon|Rod Serling|MA,HN|A woman stuck caring for her nasty uncle inherits his house and his final invention.
+5|9|29 Nov 63|Probe 7, Over and Out|Rod Serling|SP,AP|An astronaut crash-lands on a strange planet just as his home world slides toward war.
+5|10|06 Dec 63|The 7th Is Made Up of Phantoms|Rod Serling|WA,TT|Three National Guardsmen on maneuvers near Little Bighorn start slipping into Custer's last stand.
+5|11|13 Dec 63|A Short Drink from a Certain Fountain|Rod Serling|ID,CO|An older man with a young, demanding wife takes his brother's experimental youth serum.
+5|12|20 Dec 63|Ninety Years Without Slumbering|Richard deRoy|DE|An old man believes he'll die when his grandfather clock stops ticking.
+5|13|27 Dec 63|Ring-a-Ding Girl|Earl Hamner Jr.|DE,MG|A movie star rushes back to her hometown after seeing a warning in her ring.
+5|14|03 Jan 64|You Drive|Earl Hamner Jr.|MA,HN|A hit-and-run driver's car refuses to let him forget what he did.
+5|15|10 Jan 64|The Long Morrow|Rod Serling|SP,TT|An astronaut bound for a 40-year mission falls in love days before launch.
+5|16|17 Jan 64|The Self-Improvement of Salvadore Ross|Jerry McNeely|WI,ID|A man discovers he can trade traits, years and talents with other people.
+5|17|24 Jan 64|!Number Twelve Looks Just Like You|Charles Beaumont & John Tomerlin|ID,PA|In the future, everyone turning nineteen picks a new body from a short list of beautiful models.
+5|18|31 Jan 64|Black Leather Jackets|Earl Hamner Jr.|SP,PA|Three motorcycle-riding young men move into a suburban house on a secret mission.
+5|19|07 Feb 64|Night Call|Richard Matheson|DE|An elderly woman confined to bed gets mysterious phone calls in the middle of the night.
+5|20|14 Feb 64|From Agnes, with Love|Bernard C. Schoenfeld|MA,CO|A shy programmer gets romantic advice from a supercomputer with feelings of its own.
+5|21|21 Feb 64|Spur of the Moment|Richard Matheson|TT,DE|A young woman out riding is chased by a screaming woman in black.
+5|22|28 Feb 64|An Occurrence at Owl Creek Bridge|Robert Enrico (from Ambrose Bierce)|WA,DE|An award-winning French short: a Civil War-era man stands on a bridge with a noose around his neck.
+5|23|06 Mar 64|Queen of the Nile|Charles Beaumont|MG,DE|A columnist interviews a glamorous movie star who never seems to age.
+5|24|13 Mar 64|What's in the Box|Martin Goldsmith|MG,HN|A bickering cabbie's TV starts showing his own life, including a crime he hasn't committed yet.
+5|25|20 Mar 64|!The Masks|Rod Serling|HN,MG|A dying rich man makes his greedy heirs wear grotesque masks until midnight on Mardi Gras.
+5|26|27 Mar 64|I Am the Night, Color Me Black|Rod Serling|PA,HN|On the morning of an execution, darkness refuses to lift over a small town.
+5|27|03 Apr 64|Sounds and Silences|Rod Serling|CO,RE|A man obsessed with loud noise finds his hearing turning against him.
+5|28|10 Apr 64|Caesar and Me|Adele T. Strassfield|MO,ID|A struggling ventriloquist's dummy talks him into a life of crime.
+5|29|17 Apr 64|The Jeopardy Room|Rod Serling|WA,PA|A Soviet defector is trapped in a hotel room with a hidden bomb and a sadistic assassin.
+5|30|24 Apr 64|Stopover in a Quiet Town|Earl Hamner Jr.|SP,RE|A hungover couple wakes up in a town where everything turns out to be fake.
+5|31|01 May 64|The Encounter|Martin Goldsmith|WA,ID|A WWII veteran and a young Japanese-American gardener are stuck in an attic with a cursed sword.
+5|32|08 May 64|Mr. Garrity and the Graves|Rod Serling|WE,DE,CO|A traveling man tells an Arizona town he can raise their dead, for a price.
+5|33|15 May 64|The Brain Center at Whipple's|Rod Serling|MA,HN|A factory owner replaces his workers, one by one, with machines.
+5|34|22 May 64|Come Wander with Me|Anthony Wilson|MG,DE|A rockabilly singer hunting for an authentic folk song finds one that's about him.
+5|35|29 May 64|The Fear|Rod Serling|SP,MO|A state trooper and a jittery woman find enormous footprints in the mountains.
+5|36|19 Jun 64|The Bewitchin' Pool|Earl Hamner Jr.|NO,MG|Two neglected kids discover their swimming pool leads to a kind old woman's world.`;
+
+const CAT={SP:'Space & aliens',TT:'Time travel',DE:'Death & the afterlife',WI:'Deals, wishes & devils',MA:'Machines & robots',MO:'Monsters & menaces',WA:'War & soldiers',PA:'Paranoia & mobs',NO:'Nostalgia & escape',ID:'Identity & doubles',MG:'Magic & curses',AP:'Doomsday',RE:'Reality slips',HN:'Greed & human nature',CO:'Comedy & whimsy',WE:'Westerns'};
+const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const EP=RAW.split('\n').map((l,i)=>{const[s,e,d,t,w,tg,syn]=l.split('|');const[dd,mm,yy]=d.split(' ');return{id:`s${s}e${e}`,n:i+1,s:+s,e:+e,air:new Date(1900+ +yy,MON[mm],+dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),title:t.replace(/^!/,''),classic:t[0]==='!',w,tags:tg.split(','),syn}});
+const BY=Object.fromEntries(EP.map(e=>[e.id,e]));
+const P={collin:{name:'Collin',c:'c1'},austin:{name:'Austin',c:'c2'}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const wkStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const DAY=864e5;
+const fmt=s=>pd(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const starHTML=(r,c='')=>`<span class="st ${c}" aria-label="${r} of 5 stars"><i style="width:${(r||0)/5*100}%"></i></span>`;
+const TW={called:'Called the twist',blind:'Blindsided',none:'No real twist'};
+
+let me=null,them=null,R={},S={goal:3,start:ymd(wkStart(new Date()))};
+let view='week',cat='',rkMode='me',cur=null,draft=null;
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+
+const rv=(p,id)=>R[p+'_'+id];
+const rated=(p,id)=>{const x=rv(p,id);return x&&x.rating>0};
+const canSee=id=>rated(me,id);
+
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)}
+function banner(t){const b=$('banner');b.textContent=t||'';b.classList.toggle('on',!!t)}
+
+function setMe(p){me=p;them=p==='collin'?'austin':'collin';ls.set('tz-me',p);$('meName').textContent=P[p].name;$('meName').className=P[p].c;$('pickme').classList.remove('on');document.querySelectorAll('[data-k=them]').forEach(b=>b.textContent=P[them].name+"'s");renderAll()}
+
+/* ---------- data (Netlify function + Blobs) ---------- */
+const API='/api/zone';
+const hdr=()=>{const k=ls.get('tz-key');return Object.assign({'content-type':'application/json'},k?{'x-zone-key':k}:{})};
+function locked(){$('banner').innerHTML='This log is locked. Passcode: <input id="pass" type="password" autocomplete="off" style="min-height:36px;margin:0 6px;background:#0006;border:1px solid #844;border-radius:8px;color:inherit;padding:4px 8px"><button id="passGo" type="button" class="btn" style="min-height:36px;padding:4px 12px">Unlock</button>';$('banner').classList.add('on');
+  $('passGo').onclick=()=>{ls.set('tz-key',$('pass').value);banner('');pull()}}
+let pulling=false,okOnce=false;
+async function pull(){if(pulling)return;pulling=true;
+  try{const r=await fetch(API,{headers:hdr(),cache:'no-store'});if(r.status===401){locked();return}if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();const n={};(j.reviews||[]).forEach(v=>{if(v&&v.key)n[v.key]=v});R=n;if(j.settings)S=Object.assign({goal:3,start:S.start},j.settings);
+    okOnce=true;if(!$('pass'))banner('');ls.set('tz-cache',JSON.stringify({R,S}));renderAll();refreshTheirs()}
+  catch(e){if(!okOnce){try{const c=JSON.parse(ls.get('tz-cache')||'{}');if(c.R){R=c.R;Object.assign(S,c.S||{});renderAll()}}catch{}}banner('Can\'t reach the shared log right now. Showing the last copy on this device.')}
+  finally{pulling=false}}
+function initDB(){pull();setInterval(()=>{if(!document.hidden&&!cur)pull()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}
+async function send(method,body,q=''){const r=await fetch(API+q,{method,headers:hdr(),body:body?JSON.stringify(body):undefined});if(r.status===401){locked();throw new Error('locked')}if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function putReview(key,obj){if(obj)R[key]=obj;else delete R[key];renderAll();
+  try{obj?await send('PUT',{type:'review',data:obj}):await send('DELETE',null,'?key='+encodeURIComponent(key))}catch(e){if(e.message!=='locked')banner('Save failed ('+e.message+'). Check your connection and try again.')}}
+async function putSettings(){renderAll();try{await send('PUT',{type:'settings',data:{goal:S.goal,start:S.start}})}catch(e){if(e.message!=='locked')banner('Could not save schedule ('+e.message+').')}}
+
+/* ---------- stats ---------- */
+const logs=p=>Object.values(R).filter(x=>x.player===p);
+function weekCount(p,ws){const a=+ws,b=a+7*DAY;return logs(p).filter(x=>{const t=+pd(x.watchedAt);return t>=a&&t<b}).length}
+function streak(p){let ws=wkStart(new Date()),n=0;if(weekCount(p,ws)<S.goal)ws=new Date(+ws-7*DAY);while(weekCount(p,ws)>=S.goal&&n<300){n++;ws=new Date(+ws-7*DAY)}return n}
+const mutual=()=>EP.filter(e=>rated(me,e.id)&&rated(them,e.id));
+
+/* ---------- week ---------- */
+function renderWeek(){if(!me)return;
+  const ws=wkStart(new Date()),we=new Date(+ws+6*DAY);
+  $('wkRange').textContent=`Week of ${ws.toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${we.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`;
+  const weeks=Math.max(1,Math.floor((+ws-+wkStart(pd(S.start)))/(7*DAY))+1),target=weeks*S.goal;
+  $('wkPlayers').innerHTML=[me,them].map((p,i)=>{const c=weekCount(p,ws),tot=logs(p).length,d=tot-target,st=streak(p);
+    const bar=Array.from({length:Math.max(S.goal,c)},(_,k)=>`<span class="${k<c?'f':''}"></span>`).join('');
+    const pace=d>0?`${d} ahead of pace`:d<0?`${-d} behind pace`:'Right on pace';
+    return `<div class="card pl ${P[p].c==='c1'?'p1':'p2'}"><h3 class="${P[p].c}">${P[p].name}${i?'':' (you)'}</h3><div class="big">${c}<small> / ${S.goal} this week</small></div><div class="goalbar">${bar}</div><div class="pace">${tot} of 156 logged · ${pace}${st>1?` · ${st}-week streak`:''}</div></div>`}).join('');
+  const q=EP.filter(e=>!rv(me,e.id)).slice(0,3);
+  $('queue').innerHTML=q.length?q.map(e=>`<button class="qc" type="button" data-ep="${e.id}"><span class="se">S${e.s} E${e.e} · ${e.air}</span><h3>${esc(e.title)}</h3><p>${esc(e.syn)}</p>${rv(them,e.id)?`<span class="chip ${P[them].c}">${P[them].name} already watched</span>`:''}</button>`).join(''):'<p class="mu">You have watched all 156. The signpost up ahead reads: rewatch.</p>';
+  const wait=EP.filter(e=>rv(them,e.id)&&!rv(me,e.id)).length;
+  $('catchup').innerHTML=wait?`${P[them].name} has logged <b>${wait}</b> episode${wait>1?'s':''} you haven't. <a href="#catalog" id="toWait" style="color:var(--ink)">See them</a>`:'';
+  const f=Object.values(R).filter(x=>x.watchedAt).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,7);
+  $('feed').innerHTML=f.length?f.map(x=>{const e=BY[x.ep];if(!e)return'';const mine=x.player===me,show=mine||canSee(x.ep);
+    return `<li><span class="${P[x.player].c}" style="font-weight:800">${P[x.player].name}</span><span class="mu">watched</span><button type="button" data-ep="${e.id}">${esc(e.title)}</button>${x.rating?(show?starHTML(x.rating,P[x.player].c):'<span class="chip">rating sealed</span>'):''}<span class="mu" style="margin-left:auto;font-size:13px">${fmt(x.watchedAt)}</span></li>`}).join(''):'<li class="mu">Nothing logged yet. Pick a door, any door.</li>';
+  $('goal').textContent=S.goal;if(document.activeElement!==$('start'))$('start').value=S.start;
+  const rem=156-Math.min(logs(me).length,logs(them).length),wk=Math.ceil(rem/S.goal),fin=new Date(Date.now()+wk*7*DAY);
+  $('finish').textContent=rem?`At ${S.goal} a week, you'll both finish all 156 around ${fin.toLocaleDateString('en-US',{month:'long',year:'numeric'})} (${wk} weeks).`:'You both finished the whole run. Rod would be proud.';
+}
+
+/* ---------- catalog ---------- */
+function renderCats(){const n=k=>EP.filter(e=>e.tags.includes(k)).length;
+  $('cats').innerHTML=`<button type="button" data-c="" class="${cat?'':'on'}">All 156</button>`+Object.entries(CAT).map(([k,v])=>`<button type="button" data-c="${k}" class="${cat===k?'on':''}">${v}<em>${n(k)}</em></button>`).join('')}
+function avg(id){const a=rv(me,id)?.rating,b=rv(them,id)?.rating;return a&&b?(a+b)/2:0}
+function renderCatalog(){if(!me)return;
+  const q=$('q').value.trim().toLowerCase(),se=$('fSeason').value,st=$('fStatus').value,so=$('fSort').value;
+  let L=EP.filter(e=>(!cat||e.tags.includes(cat))&&(!se||e.s==+se)&&(!q||(e.title+' '+e.w+' '+e.syn).toLowerCase().includes(q)));
+  L=L.filter(e=>{const m=!!rv(me,e.id),t=!!rv(them,e.id);return !st||(st==='todo'&&!m)||(st==='mine'&&m)||(st==='wait'&&t&&!m)||(st==='both'&&m&&t)||(st==='classic'&&e.classic)});
+  if(so==='mine')L.sort((a,b)=>(rv(me,b.id)?.rating||0)-(rv(me,a.id)?.rating||0)||a.n-b.n);
+  if(so==='avg')L.sort((a,b)=>avg(b.id)-avg(a.id)||a.n-b.n);
+  if(so==='title')L.sort((a,b)=>a.title.replace(/^The /,'').localeCompare(b.title.replace(/^The /,'')));
+  $('count').textContent=`${L.length} episode${L.length===1?'':'s'}`+(cat?` in ${CAT[cat]}`:'');
+  $('list').innerHTML=L.map(e=>{const m=rv(me,e.id),t=rv(them,e.id);
+    return `<button class="row" type="button" data-ep="${e.id}"><span class="n">${e.s}×${pad(e.e)}</span><span><div class="t">${esc(e.title)}${e.classic?'<span class="cl">classic</span>':''}</div><div class="m">${e.air} · ${e.tags.map(k=>CAT[k]).join(' · ')}</div></span><span class="r"><span class="dots" aria-label="${m?'You watched':'You have not watched'}, ${t?P[them].name+' watched':P[them].name+' has not watched'}"><span class="dot ${m?P[me].c:''}" title="${P[me].name}"></span><span class="dot ${t?P[them].c:''}" title="${P[them].name}"></span></span>${m&&m.rating?starHTML(m.rating,P[me].c):''}</span></button>`}).join('')||'<p class="mu" style="padding:16px 0">No episodes in this corner of the Zone. Try another filter.</p>';
+}
+
+/* ---------- rankings ---------- */
+function renderRank(){if(!me)return;
+  let L,note='';
+  if(rkMode==='me'){L=EP.filter(e=>rated(me,e.id)).map(e=>({e,r:rv(me,e.id).rating,c:P[me].c}));$('rkTitle').textContent='My rankings';const u=logs(me).filter(x=>!x.rating).length;if(u)note=`${u} watched but unrated.`}
+  else if(rkMode==='them'){const all=EP.filter(e=>rated(them,e.id));L=all.filter(e=>canSee(e.id)).map(e=>({e,r:rv(them,e.id).rating,c:P[them].c}));$('rkTitle').textContent=P[them].name+"'s rankings";const sealed=all.length-L.length;if(sealed)note=`${sealed} more of ${P[them].name}'s ratings are sealed until you log those episodes.`}
+  else{L=mutual().map(e=>({e,r:avg(e.id),a:rv(me,e.id).rating,b:rv(them,e.id).rating}));$('rkTitle').textContent='Combined rankings'}
+  L.sort((x,y)=>y.r-x.r||x.e.n-y.e.n);
+  $('rk').innerHTML=L.map(x=>`<li><span><button type="button" data-ep="${x.e.id}">${esc(x.e.title)}</button><div class="sub">S${x.e.s} E${x.e.e} · ${x.e.air}${x.a?` · ${P[me].name} ${x.a} · ${P[them].name} ${x.b}`:''}</div></span>${starHTML(x.r,x.c||'')}</li>`).join('');
+  $('rkNote').textContent=L.length?note:(note||'Nothing ranked yet. Log and rate some episodes to build the list.');
+}
+
+/* ---------- versus ---------- */
+function badges(p){const L=logs(p),ids=new Set(L.map(x=>x.ep)),n=ids.size;
+  const seasons=[1,2,3,4,5].filter(s=>EP.filter(e=>e.s===s).every(e=>ids.has(e.id)));
+  const cats=Object.keys(CAT).filter(k=>EP.some(e=>e.tags.includes(k)&&ids.has(e.id))).length;
+  const serl=EP.filter(e=>e.w==='Rod Serling'&&ids.has(e.id)).length;
+  const called=L.filter(x=>x.twist==='called').length,cls=EP.filter(e=>e.classic&&ids.has(e.id)).length,clT=EP.filter(e=>e.classic).length;
+  return [['First door opened','Log 1 episode',n>=1],['Ten down','Log 10',n>=10],['Halfway to the fifth dimension','Log 78',n>=78],['The full run','All 156',n>=156],
+    ['Dimension hopper',`An episode in all 16 categories (${cats}/16)`,cats>=16],['Serling devotee',`25 written by Rod Serling (${serl})`,serl>=25],
+    ['Canon complete',`Every classic (${cls}/${clT})`,cls>=clT],['Twist psychic',`Call 10 twists (${called})`,called>=10],['Steady signal','3-week streak',streak(p)>=3],
+    ...seasons.map(s=>[`Season ${s} complete`,'Every episode',true])]}
+function renderVersus(){if(!me)return;
+  const M=mutual();
+  if(M.length){const d=M.reduce((a,e)=>a+Math.abs(rv(me,e.id).rating-rv(them,e.id).rating),0)/M.length,s=Math.round(100*(1-d/4.5));
+    $('simp').textContent=s+'%';$('simpQ').textContent=s>=90?'Practically the same person. Check for a mirror double.':s>=75?'Kindred spirits on the same wavelength.':s>=60?'Mostly in sync, with a few rogue transmissions.':'Two people from parallel dimensions.'}
+  else{$('simp').textContent='—';$('simpQ').textContent='Rate a few of the same episodes to find out.'}
+  const ma=M.length?(M.reduce((a,e)=>a+rv(me,e.id).rating,0)/M.length).toFixed(2):'—',ta=M.length?(M.reduce((a,e)=>a+rv(them,e.id).rating,0)/M.length).toFixed(2):'—';
+  const cm=M.filter(e=>rv(me,e.id).twist==='called').length,ct=M.filter(e=>rv(them,e.id).twist==='called').length;
+  const same=M.filter(e=>rv(me,e.id).rating===rv(them,e.id).rating).length;
+  $('tape').innerHTML=`<span></span><span class="${P[me].c}" style="font-weight:800;text-align:right">${P[me].name}</span><span class="${P[them].c}" style="font-weight:800;text-align:right">${P[them].name}</span>`+
+    [['Episodes logged',logs(me).length,logs(them).length],['Avg rating, shared eps',ma,ta],['Twists called, shared eps',cm,ct],['Current streak (weeks)',streak(me),streak(them)]].map(r=>`<span>${r[0]}</span><b>${r[1]}</b><b>${r[2]}</b>`).join('')+
+    `<span>Shared episodes</span><b style="grid-column:span 2">${M.length}</b><span>Identical ratings</span><b style="grid-column:span 2">${same}</b>`;
+  const D=M.map(e=>({e,a:rv(me,e.id).rating,b:rv(them,e.id).rating})).sort((x,y)=>Math.abs(y.a-y.b)-Math.abs(x.a-x.b)).filter(x=>x.a!==x.b).slice(0,5);
+  $('dis').innerHTML=D.length?D.map(x=>`<div class="b"><div class="lbl"><button type="button" data-ep="${x.e.id}">${esc(x.e.title)}</button><span class="mu">${Math.abs(x.a-x.b)} stars apart</span></div><div class="bar c1"><i style="width:${x.a*20}%"></i></div><div class="bar c2"><i style="width:${x.b*20}%"></i></div></div>`).join(''):'<p class="mu" style="margin:0">No disagreements yet. Suspiciously harmonious.</p>';
+  const C=Object.keys(CAT).map(k=>{const E=M.filter(e=>e.tags.includes(k));if(!E.length)return null;return{k,n:E.length,a:E.reduce((s,e)=>s+rv(me,e.id).rating,0)/E.length,b:E.reduce((s,e)=>s+rv(them,e.id).rating,0)/E.length}}).filter(Boolean).sort((x,y)=>(y.a+y.b)-(x.a+x.b));
+  $('dims').innerHTML=C.length?C.map(x=>`<div class="b"><div class="lbl"><span style="font-weight:800">${CAT[x.k]}</span><span class="mu">${x.n} shared · <span class="${P[me].c}">${x.a.toFixed(1)}</span> / <span class="${P[them].c}">${x.b.toFixed(1)}</span></span></div><div class="bar c1"><i style="width:${x.a*20}%"></i></div><div class="bar c2"><i style="width:${x.b*20}%"></i></div></div>`).join(''):'<p class="mu" style="margin:0">Shows up once you have both rated the same episodes.</p>';
+  $('badges').innerHTML=[me,them].map(p=>{const B=badges(p);return `<div class="card"><h3 class="${P[p].c}" style="font-size:26px">${P[p].name} <span class="mu" style="font-size:16px;font-family:Archivo">${B.filter(b=>b[2]).length} earned</span></h3><div class="badges">${B.map(b=>`<div class="bd ${b[2]?'':'off'}"><b>${b[0]}</b>${b[1]}</div>`).join('')}</div></div>`}).join('');
+}
+
+/* ---------- episode sheet ---------- */
+function paintDraft(){const r=draft.rating||0;$('starIn').querySelector('i').style.width=r/5*100+'%';$('starIn').setAttribute('aria-valuenow',r);
+  $('starTxt').textContent=r?`${r} star${r===1?'':'s'}`:'Tap a star. Tap its left half for a half star.';
+  document.querySelectorAll('#twist button').forEach(b=>b.classList.toggle('on',b.dataset.v===draft.twist));
+  $('fav').classList.toggle('on',!!draft.fav);$('fav').setAttribute('aria-pressed',!!draft.fav)}
+function refreshTheirs(){if(!cur)return;const e=cur,t=rv(them,e.id),m=rv(me,e.id),box=$('theirs'),nm=P[them].name;
+  $('epStatus').innerHTML=[me,them].map(p=>{const x=rv(p,e.id);return `<span><b class="${P[p].c}">${P[p].name}</b> ${x?'watched '+fmt(x.watchedAt):'<span class="mu">not yet</span>'}</span>`}).join('');
+  $('del').style.display=m?'':'none';
+  box.className='theirs';
+  if(!t){box.innerHTML=`<h3>${nm}'s take</h3><p class="env">${nm} hasn't entered this dimension yet.</p>`;return}
+  if(!t.rating){box.innerHTML=`<h3>${nm}'s take</h3><p class="env">${nm} watched this ${fmt(t.watchedAt)} but hasn't rated it yet.</p>`;return}
+  if(!canSee(e.id)){box.innerHTML=`<h3>${nm}'s take</h3><p class="env">Sealed. ${nm} logged this on ${fmt(t.watchedAt)}. Save your own rating to break the seal.</p>`;return}
+  const gap=Math.abs(t.rating-m.rating);
+  box.className='theirs open reveal';
+  box.innerHTML=`<h3>${nm}'s take</h3><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">${starHTML(t.rating,P[them].c)}${t.twist?`<span class="chip">${TW[t.twist]}</span>`:''}${t.fav?'<span class="chip">♥ all-time favorite</span>':''}<span class="mu" style="font-size:13px">${gap===0?'You agree exactly.':gap+' star'+(gap===1?'':'s')+' apart'}</span></div>${t.comment?`<blockquote>${esc(t.comment)}</blockquote>`:'<p class="mu" style="margin:8px 0 0">No written review.</p>'}`}
+function openEp(id,d){const e=BY[id];if(!e||!me)return;cur=e;const m=rv(me,id);
+  draft=d||{rating:m?.rating||0,twist:m?.twist||'',fav:!!m?.fav,watchedAt:m?.watchedAt||ymd(new Date()),comment:m?.comment||''};
+  $('epKick').textContent=`Season ${e.s}, episode ${e.e} · #${e.n} of 156`;
+  $('epTitle').textContent=e.title;
+  $('epMeta').innerHTML=`<span class="chip">Aired ${e.air}</span><span class="chip">Written by ${esc(e.w)}</span>${e.s===4?'<span class="chip">Hour-long</span>':''}${e.classic?'<span class="chip" style="color:var(--hi);border-color:#777">Classic</span>':''}`+e.tags.map(k=>`<span class="chip">${CAT[k]}</span>`).join('');
+  $('epSyn').textContent=e.syn;$('wdate').value=draft.watchedAt;$('cmt').value=draft.comment;
+  paintDraft();refreshTheirs();$('ov').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>$('close').focus(),30)}
+function closeEp(){cur=null;draft=null;$('ov').classList.remove('on');document.body.style.overflow=''}
+function save(){if(!cur)return;const id=cur.id,key=me+'_'+id,wasSealed=rated(them,id)&&!canSee(id);
+  draft.comment=$('cmt').value;draft.watchedAt=$('wdate').value||ymd(new Date());
+  putReview(key,{key,player:me,ep:id,rating:draft.rating||0,twist:draft.twist||'',fav:!!draft.fav,comment:draft.comment.slice(0,4000),watchedAt:draft.watchedAt,updatedAt:Date.now()});
+  refreshTheirs();toast(wasSealed&&draft.rating?'Seal broken. Read their take below.':draft.rating?'Logged':'Marked watched. Add a rating to unseal theirs.');
+  if(wasSealed&&draft.rating)$('theirs').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function starPick(ev){const el=$('starIn'),r=el.getBoundingClientRect(),x=Math.min(Math.max(ev.clientX-r.left,0),r.width),v=Math.max(.5,Math.ceil(x/r.width*10)/2);draft.rating=draft.rating===v?0:v;paintDraft()}
+
+/* ---------- routing & render ---------- */
+function show(v){view=['week','catalog','rankings','versus'].includes(v)?v:'week';document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));renderAll()}
+function renderAll(){if(!me)return;({week:renderWeek,catalog:renderCatalog,rankings:renderRank,versus:renderVersus})[view]()}
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ep]');if(b){openEp(b.dataset.ep);return}
+  const c=ev.target.closest('#cats [data-c]');if(c){cat=c.dataset.c;renderCats();renderCatalog();return}
+  const k=ev.target.closest('#rkSeg [data-k]');if(k){rkMode=k.dataset.k;document.querySelectorAll('#rkSeg button').forEach(x=>x.classList.toggle('on',x===k));renderRank();return}
+  const p=ev.target.closest('#pickme [data-p]');if(p){setMe(p.dataset.p);return}
+  const tw=ev.target.closest('#twist button');if(tw){draft.twist=draft.twist===tw.dataset.v?'':tw.dataset.v;paintDraft();return}
+  if(ev.target.id==='toWait'){$('fStatus').value='wait'}
+  if(ev.target===$('ov'))closeEp()});
+$('close').onclick=closeEp;
+$('fav').onclick=()=>{draft.fav=!draft.fav;paintDraft()};
+$('starIn').addEventListener('click',starPick);
+$('starIn').addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowUp'){draft.rating=Math.min(5,(draft.rating||0)+.5);paintDraft();ev.preventDefault()}if(ev.key==='ArrowLeft'||ev.key==='ArrowDown'){draft.rating=Math.max(0,(draft.rating||0)-.5);paintDraft();ev.preventDefault()}});
+$('cmt').addEventListener('input',()=>{if(draft)draft.comment=$('cmt').value});
+$('wdate').addEventListener('change',()=>{if(draft)draft.watchedAt=$('wdate').value});
+$('save').onclick=save;
+$('del').onclick=()=>{if(!cur)return;if($('del').dataset.arm!=='1'){$('del').dataset.arm='1';$('del').textContent='Tap again to remove';setTimeout(()=>{$('del').dataset.arm='';$('del').textContent='Remove my log'},3000);return}
+  $('del').dataset.arm='';$('del').textContent='Remove my log';putReview(me+'_'+cur.id,null);draft={rating:0,twist:'',fav:false,watchedAt:ymd(new Date()),comment:''};$('cmt').value='';paintDraft();refreshTheirs();toast('Log removed')};
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&cur)closeEp()});
+['q','fSeason','fStatus','fSort'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',renderCatalog));
+$('gMinus').onclick=()=>{S.goal=Math.max(1,S.goal-1);putSettings()};
+$('gPlus').onclick=()=>{S.goal=Math.min(21,S.goal+1);putSettings()};
+$('start').addEventListener('change',()=>{if($('start').value){S.start=$('start').value;putSettings()}});
+$('swap').onclick=()=>$('pickme').classList.add('on');
+$('spin').onclick=()=>{const pool=EP.filter(e=>!rv(me,e.id));if(!pool.length)return toast('Nothing left to spin for');const sp=$('spiral');sp.classList.add('fast');
+  setTimeout(()=>{sp.classList.remove('fast');openEp(pool[Math.floor(Math.random()*pool.length)].id)},900)};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+const H=self.claude?.hot;
+H?.snapshot(()=>({open:cur?.id||null,draft:draft?{...draft,comment:$('cmt').value}:null}));
+function boot(d){renderCats();const p=ls.get('tz-me');if(P[p])setMe(p);else $('pickme').classList.add('on');show(location.hash.slice(1));initDB();if(d&&d.open&&me)openEp(d.open,d.draft||undefined)}
+H?H.ready(boot):boot(H?.data??{});
+}
+</script>
+</body>
+</html>
