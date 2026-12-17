@@ -26,16 +26,16 @@ button{cursor:pointer}
 
 <style>
 header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ln)}
-.hd{display:flex;align-items:center;gap:10px;padding:10px 16px 0}
+.hd{display:flex;align-items:center;gap:12px;padding:14px 20px 6px}
 .logo{width:30px;height:30px;flex:none}
 .logo svg{width:100%;height:100%;animation:spin 40s linear infinite}
 @keyframes spin{to{rotate:360deg}}
 .hd h1{flex:1;font-size:22px;line-height:1}
-.hd h1 small{display:block;font-family:var(--ty);font-size:13px;color:var(--mu);margin-bottom:3px}
+.hd h1 small{display:block;font-family:var(--ty);font-size:13px;color:var(--mu);margin-bottom:5px}
 .me{background:none;border:1px solid var(--ln);border-radius:999px;padding:4px 12px;min-height:36px;font-size:15px}
 .me b{font-weight:800}
-nav{display:flex;padding:0 8px}
-nav a{flex:1;text-align:center;color:var(--mu);text-decoration:none;padding:9px 4px 8px;border-bottom:2px solid transparent;font-weight:600;font-size:15px;white-space:nowrap}
+nav{display:flex;padding:0 12px}
+nav a{flex:1;text-align:center;color:var(--mu);text-decoration:none;padding:11px 4px 10px;border-bottom:2px solid transparent;font-weight:600;font-size:15px;white-space:nowrap}
 nav a.on{color:var(--hi);border-color:var(--hi)}
 .banner{display:none;background:#2a1414;color:#ffd0d0;padding:10px 16px;font-size:14px}
 .banner.on{display:block}
@@ -56,7 +56,7 @@ nav a.on{color:var(--hi);border-color:var(--hi)}
 <div class="banner" id="banner"></div>
 
 <style>
-main.wrap{padding:12px 16px 40px}
+main.wrap{padding:20px 20px 40px}
 section.v{display:none}section.v.on{display:block}
 .card{background:var(--p);border:0;border-radius:16px;padding:20px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
@@ -89,18 +89,19 @@ section.v{display:none}section.v.on{display:block}
 .pr.c2 .goalbar span.f{background:var(--c2)}
 .gap{font-size:14px;color:var(--mu);margin:0}
 .tcard{max-width:520px;margin:0 auto;background:linear-gradient(160deg,#1d1d26,#0e0e13);border:1px solid #62626f;border-radius:24px;padding:7px;box-shadow:0 24px 60px #000c}
-.tcard .in{position:relative;overflow:hidden;display:flex;flex-direction:column;height:calc(100svh - 156px);min-height:430px;border:1px solid #ffffff30;border-radius:18px;padding:clamp(14px,2.4svh,22px) 18px clamp(12px,2svh,18px)}
+.tcard .in{position:relative;overflow:hidden;display:flex;flex-direction:column;height:calc(100svh - 184px);min-height:440px;justify-content:space-between;gap:clamp(10px,1.6svh,18px);border:1px solid #ffffff30;border-radius:18px;padding:clamp(18px,3svh,28px) 22px clamp(16px,2.4svh,22px)}
 .tcard .in::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 15px,#ffffff0c 15px 17px);pointer-events:none}
 .tcard .top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
 .tcard .no{font-family:var(--t);font-size:20px}
 .tcard .se{font-size:14px;color:var(--mu)}
-.tcard h2{font-family:var(--t);font-weight:400;font-size:clamp(28px,min(8.5vw,5.4svh),46px);line-height:1.05;margin:clamp(8px,2svh,22px) 0 clamp(8px,1.8svh,16px)}
-.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(4px,.8svh,8px) 14px;margin:0 0 clamp(10px,1.8svh,18px);padding:clamp(8px,1.4svh,14px) 0;border-block:1px solid var(--ln);font-size:15px}
+.tcard h2{font-family:var(--t);font-weight:400;font-size:clamp(28px,min(8.5vw,5.2svh),46px);line-height:1.08;margin:0;position:relative;z-index:1}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(6px,1.1svh,11px) 18px;margin:0;padding:clamp(12px,2svh,18px) 0;border-block:1px solid var(--ln);font-size:15px}
 .facts dt{color:var(--mu)}.facts dd{margin:0;font-weight:600}
 .cl-yes{display:inline-block;background:var(--hi);color:#000;border-radius:6px;padding:0 8px;font-weight:800}
-.tcard p.s{font-size:clamp(15px,2.1svh,17px);line-height:1.45;margin:0 0 12px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5}
-.tcard .btn{width:100%;font-size:17px;min-height:50px;margin-top:auto;flex:none}
-.tcard .foot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mu);white-space:nowrap}
+.tcard p.s{font-size:clamp(15px,2.1svh,17px);line-height:1.5;margin:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5}
+.tcard .btn{width:100%;font-size:17px;min-height:52px}
+.tcard .act2{flex:none}
+.tcard .foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px;color:var(--mu);white-space:nowrap}
 .tcard .foot span{overflow:hidden;text-overflow:ellipsis}
 .tagw{font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--hi);color:#000}
 .tagw.b{background:transparent;color:var(--mu);border:1px solid var(--ln)}
@@ -240,9 +241,14 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 .sheet .syn{font-size:17px;margin:12px 0}
 .x{float:right;background:var(--p2);border:1px solid var(--ln);border-radius:10px;width:44px;height:44px;font-size:20px}
 .status{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;padding:12px 0;border-block:1px solid var(--ln);margin:8px 0 16px}
-.form{display:grid;gap:14px}
+.form{display:grid;gap:22px}
+.rate{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fav{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--mu);font-size:12px;min-width:56px;min-height:56px;padding:4px}
+.fav .h{font-size:30px;line-height:1}
+.fav.on{color:var(--c2)}
+.fav.on .h::before{content:'♥'}.fav.on .h{font-size:0}.fav.on .h::before{font-size:30px}
 .form h3,.theirs h3{font-family:Archivo,sans-serif;font-weight:800;font-size:16px}
-.starin{font-size:44px;letter-spacing:6px;cursor:ew-resize;user-select:none;-webkit-user-select:none;touch-action:none;padding:6px 0}
+.starin{font-size:44px;letter-spacing:6px;cursor:ew-resize;user-select:none;-webkit-user-select:none;touch-action:none;padding:0;margin:6px 0}
 .starin i{transition:width .06s linear}
 .starin.drag{filter:drop-shadow(0 0 8px #8fd4ff66)}
 .pick{display:flex;gap:8px;flex-wrap:wrap}
@@ -265,7 +271,7 @@ textarea{width:100%;min-height:110px;resize:vertical}
 .pickme p{font-family:var(--ty);color:var(--mu)}
 .pickme .act{justify-content:center;margin-top:20px}
 .pickme .btn{font-size:20px;padding:14px 28px}
-footer{border-top:1px solid var(--ln);padding:18px 0 32px;font-size:14px;color:var(--mu);text-align:center}
+footer{border-top:1px solid var(--ln);padding:20px 0 calc(96px + env(safe-area-inset-bottom));font-size:14px;color:var(--mu);text-align:center}
 footer .wrap{display:grid;gap:4px}
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="epTitle">
@@ -278,9 +284,8 @@ footer .wrap{display:grid;gap:4px}
     <div class="status" id="epStatus"></div>
     <div class="form">
       <h3>Your log</h3>
-      <div><span class="st starin c1" id="starIn" tabindex="0" role="slider" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5"><i></i></span><div class="mu" id="starTxt" style="font-size:14px">Slide your finger across the stars. Half stars count.</div></div>
+      <div><div class="rate"><span class="st starin c1" id="starIn" tabindex="0" role="slider" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5"><i></i></span><button type="button" id="fav" class="fav" aria-pressed="false" aria-label="All-time favorite"><span class="h">♡</span><span>Favorite</span></button></div><div class="mu" id="starTxt" style="font-size:14px">Slide your finger across the stars. Half stars count.</div></div>
       <div><div class="mu" style="font-size:14px;margin-bottom:6px">The twist</div><div class="pick" id="twist"><button type="button" data-v="called">Called it</button><button type="button" data-v="blind">Blindsided</button><button type="button" data-v="none">No real twist</button></div></div>
-      <div class="pick"><button type="button" id="fav" aria-pressed="false">♥ All-time favorite</button></div>
       <label class="mu" style="font-size:14px;display:grid;gap:6px" for="wdate">Watched on<input type="date" id="wdate"></label>
       <label class="mu" style="font-size:14px;display:grid;gap:6px" for="cmt">Your review<textarea id="cmt" placeholder="What did you think? Spoilers welcome, they can't see it until they log theirs."></textarea></label>
       <div class="act"><button class="btn" id="save" type="button">Save my log</button><button class="btn ghost" id="del" type="button">Remove my log</button></div>
@@ -290,7 +295,7 @@ footer .wrap{display:grid;gap:4px}
 </div>
 <div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:30 PM ET · v1.9</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:37 PM ET · v2.0</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -528,7 +533,7 @@ function renderWeek(){if(!me)return;
   $('slateNote').textContent=note;
   const [hx,ht]=items[0]||[];
   if(hx){const t=rv(them,hx.id),mine=slate.filter(e=>rv(me,e.id)).length,theirs=slate.filter(e=>rv(them,e.id)).length;
-    $('hero').innerHTML=`<article class="tcard"><div class="in"><div class="top"><span><span class="no">No. ${hx.n}</span> <span class="se">&nbsp;S${hx.s} · E${hx.e}</span></span><span class="tagw ${ht==='Bonus'?'b':''}">${ht==='This week'?'Up next':ht}</span></div><h2>${esc(hx.title)}</h2>${facts(hx)}<p class="s">${esc(hx.syn)}</p><button class="btn" type="button" data-ep="${hx.id}">I watched it · log &amp; rate</button><div class="foot"><span>${t?`<span class="${P[them].c}">${P[them].name}</span> watched${t.rating?' · sealed':''}`:`${P[them].name}: not yet`}</span><span>Week: <span class="${P[me].c}">${mine}/${slate.length}</span> · <span class="${P[them].c}">${theirs}/${slate.length}</span></span></div></div></article>`}
+    $('hero').innerHTML=`<article class="tcard"><div class="in"><div class="top"><span><span class="no">No. ${hx.n}</span> <span class="se">&nbsp;S${hx.s} · E${hx.e}</span></span><span class="tagw ${ht==='Bonus'?'b':''}">${ht==='This week'?'Up next':ht}</span></div><h2>${esc(hx.title)}</h2>${facts(hx)}<p class="s">${esc(hx.syn)}</p><div class="act2"><button class="btn" type="button" data-ep="${hx.id}">I watched it · log &amp; rate</button><div class="foot"><span>${t?`<span class="${P[them].c}">${P[them].name}</span> watched${t.rating?' · sealed':''}`:`${P[them].name}: not yet`}</span><span>Week: <span class="${P[me].c}">${mine}/${slate.length}</span> · <span class="${P[them].c}">${theirs}/${slate.length}</span></span></div></div></div></article>`}
   else $('hero').innerHTML=`<article class="tcard"><div class="in"><h2>The end of the line</h2><p class="s">You've watched all 156. Rod Serling tips his cigarette to you.</p></div></article>`;
   const rest=items.slice(1);
   $('queue').innerHTML=rest.length?`<div class="upn"><h3>Also on deck</h3>${rest.map(([e,t])=>`<button type="button" data-ep="${e.id}"><span class="n">#${e.n}</span><b>${esc(e.title)}</b>${t!=='This week'?`<span class="tagw ${t==='Bonus'?'b':''}">${t}</span>`:rv(them,e.id)?`<span class="${P[them].c}" style="font-size:13px">${P[them].name} ✓</span>`:'<span></span>'}</button>`).join('')}</div>`:'';
@@ -600,7 +605,7 @@ function renderVersus(){if(!me)return;
 function paintDraft(){const r=draft.rating||0;$('starIn').querySelector('i').style.width=r/5*100+'%';$('starIn').setAttribute('aria-valuenow',r);
   $('starTxt').textContent=r?`${r} star${r===1?'':'s'}`:'Slide your finger across the stars. Half stars count.';
   document.querySelectorAll('#twist button').forEach(b=>b.classList.toggle('on',b.dataset.v===draft.twist));
-  $('fav').classList.toggle('on',!!draft.fav);$('fav').setAttribute('aria-pressed',!!draft.fav)}
+  $('fav').classList.toggle('on',!!draft.fav);$('fav').title=draft.fav?'All-time favorite':'Mark as all-time favorite';$('fav').setAttribute('aria-pressed',!!draft.fav)}
 function refreshTheirs(){if(!cur)return;const e=cur,t=rv(them,e.id),m=rv(me,e.id),box=$('theirs'),nm=P[them].name;
   $('epStatus').innerHTML=[me,them].map(p=>{const x=rv(p,e.id);return `<span><b class="${P[p].c}">${P[p].name}</b> ${x?'watched '+fmt(x.watchedAt):'<span class="mu">not yet</span>'}</span>`}).join('');
   $('del').style.display=m?'':'none';
