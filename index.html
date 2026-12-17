@@ -295,7 +295,7 @@ footer .wrap{display:grid;gap:4px}
 </div>
 <div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:37 PM ET · v2.0</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.0</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -664,6 +664,7 @@ $('start').addEventListener('change',()=>{if($('start').value){S.start=$('start'
 $('swap').onclick=()=>$('pickme').classList.add('on');
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
+{const b=$('built');if(b&&b.textContent.includes('__BUILD'))b.textContent='Dec 16, 2026';}
 const H=self.claude?.hot;
 H?.snapshot(()=>({open:cur?.id||null,draft:draft?{...draft,comment:$('cmt').value}:null}));
 function boot(d){renderCats();const p=ls.get('tz-me');if(P[p])setMe(p);else $('pickme').classList.add('on');show(location.hash.slice(1));initDB();if(d&&d.open&&me)openEp(d.open,d.draft||undefined)}

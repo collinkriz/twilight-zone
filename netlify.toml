@@ -1,2 +1,4 @@
 [build]
   publish = "."
+  # Stamp the real deploy time (Detroit time) into the footer on every deploy
+  command = "sed -i \"s/__BUILD_TIME__/$(TZ=America/Detroit date '+%b %-d, %Y at %-I:%M %p ET')/\" index.html"
