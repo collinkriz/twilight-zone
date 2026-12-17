@@ -87,6 +87,21 @@ section.v{display:none}section.v.on{display:block}
 .pr.c1 .goalbar span.f{background:var(--c1)}
 .pr.c2 .goalbar span.f{background:var(--c2)}
 .gap{font-size:14px;color:var(--mu);margin:0}
+.hero{position:relative;overflow:hidden;background:var(--p);border-radius:20px;padding:22px 20px 20px}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 14px,#ffffff0d 14px 16px);pointer-events:none}
+.hero .kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mu)}
+.hero h2{font-family:var(--t);font-weight:400;font-size:clamp(34px,8vw,46px);line-height:1.05;margin:12px 0 6px}
+.hero .by{font-size:14px;color:var(--mu);margin:0 0 12px}
+.hero p.s{font-size:17px;margin:0 0 16px;max-width:60ch}
+.hero .btn{width:100%;font-size:17px;min-height:52px}
+.hero .sub{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mu)}
+.tagw{font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--hi);color:#000}
+.tagw.b{background:transparent;color:var(--mu);border:1px solid var(--ln)}
+.upn{margin-top:14px}
+.upn h3{font-size:15px;color:var(--mu);font-weight:600;margin:0 0 4px}
+.upn button{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:12px 2px;min-height:48px}
+.upn .n{color:var(--mu);font-size:14px}
+.upn b{font-weight:700}
 .q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .qc{text-align:left;background:var(--p);border:1px solid transparent;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
 .qc:hover{border-color:#555}
@@ -109,10 +124,11 @@ section.v{display:none}section.v.on{display:block}
 input[type=date],input[type=search],select,textarea{background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px}
 </style>
 <section class="v" id="v-week">
-  <div class="wkhead"><h2>This week</h2><span class="mu" id="wkRange" style="font-size:15px"></span></div>
+  <div id="hero"></div>
+  <p class="mu" id="slateNote" style="margin:12px 2px 0;font-size:15px"></p>
+  <div class="wkhead" style="margin-top:28px"><h2>This week</h2><span class="mu" id="wkRange" style="font-size:15px"></span></div>
   <div class="card prog" id="wkPlayers"></div>
-  <p class="mu" id="slateNote" style="margin:14px 0 0;font-size:15px"></p>
-  <div class="q" id="queue" style="margin-top:14px"></div>
+  <div id="queue"></div>
   <div class="grid2" style="margin-top:28px">
     <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Recent activity</h2><ul class="feed" id="feed"></ul></div>
     <div class="card"><h2 style="font-size:20px;margin-bottom:14px">Schedule</h2>
@@ -264,7 +280,7 @@ footer .wrap{display:grid;gap:4px}
 </div>
 <div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:12 PM ET · v1.4</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:15 PM ET · v1.5</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -499,7 +515,12 @@ function renderWeek(){if(!me)return;
   else if(back.length)note=`You skipped ${back.length} earlier episode${back.length>1?'s':''}, listed first.`;
   
   $('slateNote').textContent=note;
-  $('queue').innerHTML=items.length?items.map(([e,t])=>`<button class="qc" type="button" data-ep="${e.id}">${t==='This week'?'':`<span class="tag ${t==='Bonus'?'b':''}">${t}</span>`}<span class="se">#${e.n} · ${lbl(e)} · ${e.air}</span><h3>${esc(e.title)}</h3><p>${esc(e.syn)}</p>${rv(them,e.id)?`<span class="chip ${P[them].c}">${P[them].name} already watched</span>`:''}</button>`).join(''):'<p class="mu">You have watched all 156. The signpost up ahead reads: rewatch.</p>';
+  const [hx,ht]=items[0]||[];
+  if(hx){const t=rv(them,hx.id);
+    $('hero').innerHTML=`<div class="hero"><div class="kick"><span class="tagw ${ht==='Bonus'?'b':''}">${ht==='This week'?'Up next':ht}</span><span>#${hx.n} of 156 · Season ${hx.s}, episode ${hx.e}</span></div><h2>${esc(hx.title)}</h2><p class="by">Aired ${hx.air} · written by ${esc(hx.w)}${hx.s===4?' · hour-long':''}</p><p class="s">${esc(hx.syn)}</p><button class="btn" type="button" data-ep="${hx.id}">I watched it · log &amp; rate</button><div class="sub"><span>${t?`<span class="${P[them].c}">${P[them].name}</span> watched ${fmt(t.watchedAt)}${t.rating?', review sealed':''}`:`${P[them].name} hasn't watched yet`}</span><span>${hx.tags.map(k=>CAT[k]).join(' · ')}</span></div></div>`}
+  else $('hero').innerHTML=`<div class="hero"><h2>The end of the line</h2><p class="s">You've watched all 156. Rod Serling tips his cigarette to you.</p></div>`;
+  const rest=items.slice(1);
+  $('queue').innerHTML=rest.length?`<div class="upn"><h3>Also on deck</h3>${rest.map(([e,t])=>`<button type="button" data-ep="${e.id}"><span class="n">#${e.n}</span><b>${esc(e.title)}</b>${t!=='This week'?`<span class="tagw ${t==='Bonus'?'b':''}">${t}</span>`:rv(them,e.id)?`<span class="${P[them].c}" style="font-size:13px">${P[them].name} ✓</span>`:'<span></span>'}</button>`).join('')}</div>`:'';
   const f=Object.values(R).filter(x=>x.watchedAt).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,5);
   $('feed').innerHTML=f.length?f.map(x=>{const e=BY[x.ep];if(!e)return'';const mine=x.player===me,show=mine||canSee(x.ep);
     return `<li><span class="${P[x.player].c}" style="font-weight:800">${P[x.player].name}</span><span class="mu">watched</span><button type="button" data-ep="${e.id}">${esc(e.title)}</button>${x.rating?(show?starHTML(x.rating,P[x.player].c):'<span class="chip">rating sealed</span>'):''}<span class="mu" style="margin-left:auto;font-size:14px">${fmt(x.watchedAt)}</span></li>`}).join(''):'<li class="mu">Nothing logged yet. Start with episode 1, Where Is Everybody?</li>';
