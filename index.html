@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zone Log</title>
-<meta name="claude:search" content="A Letterboxd-style tracker for the original 1959–1964 Twilight Zone, built for two friends to watch, rate and review all 156 episodes. Each viewer logs star ratings, twist calls and comments; the other person's review stays sealed until you log your own. Includes a full episode catalog with synopses and themed categories, a weekly watch-pace goal, rankings and a head-to-head comparison, in a black-and-white hypnotic spiral style.">
+<title>Next Stop: The Twilight Zone</title>
+<meta name="claude:search" content="Next Stop: The Twilight Zone is a Letterboxd-style tracker for the original 1959–1964 Twilight Zone, built for two friends to watch, rate and review all 156 episodes. Each viewer logs star ratings, twist calls and comments; the other person's review stays sealed until you log your own. Includes a full episode catalog with synopses and themed categories, a weekly watch-pace goal, rankings and a head-to-head comparison, in a black-and-white hypnotic spiral style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Limelight&family=Special+Elite&display=swap">
 <style>
@@ -30,7 +30,8 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .logo{width:30px;height:30px;flex:none}
 .logo svg{width:100%;height:100%;animation:spin 40s linear infinite}
 @keyframes spin{to{rotate:360deg}}
-.hd h1{flex:1;font-size:24px}
+.hd h1{flex:1;font-size:22px;line-height:1}
+.hd h1 small{display:block;font-family:var(--ty);font-size:13px;color:var(--mu);margin-bottom:3px}
 .me{background:none;border:1px solid var(--ln);border-radius:999px;padding:4px 12px;min-height:36px;font-size:15px}
 .me b{font-weight:800}
 nav{display:flex;padding:0 8px}
@@ -42,7 +43,7 @@ nav a.on{color:var(--hi);border-color:var(--hi)}
 <header>
   <div class="hd wrap">
     <span class="logo" aria-hidden="true"><svg viewBox="40 40 120 120"><path fill="none" stroke="#fff" stroke-width="6" d="M100,100 a3,3 0 0 1 6,0 a6,6 0 0 1 -12,0 a9,9 0 0 1 18,0 a12,12 0 0 1 -24,0 a15,15 0 0 1 30,0 a18,18 0 0 1 -36,0 a21,21 0 0 1 42,0 a24,24 0 0 1 -48,0 a27,27 0 0 1 54,0"/></svg></span>
-    <h1>Zone Log</h1>
+    <h1><small>Next stop:</small>The Twilight Zone</h1>
     <button class="me" id="swap" type="button" aria-label="Switch viewer"><b id="meName">…</b> <span class="mu">▾</span></button>
   </div>
   <nav class="wrap" id="nav">
@@ -289,7 +290,7 @@ footer .wrap{display:grid;gap:4px}
 </div>
 <div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:27 PM ET · v1.8</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:30 PM ET · v1.9</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
