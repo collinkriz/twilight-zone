@@ -46,10 +46,10 @@ nav a.on{color:var(--hi);border-color:var(--hi)}
     <button class="me" id="swap" type="button" aria-label="Switch viewer"><b id="meName">…</b> <span class="mu">▾</span></button>
   </div>
   <nav class="wrap" id="nav">
-    <a href="#week" data-v="week">Week</a>
+    <a href="#week" data-v="week">Next up</a>
     <a href="#catalog" data-v="catalog">Episodes</a>
     <a href="#rankings" data-v="rankings">Rankings</a>
-    <a href="#versus" data-v="versus">Versus</a>
+    <a href="#versus" data-v="versus">Progress</a>
   </nav>
 </header>
 <div class="banner" id="banner"></div>
@@ -87,14 +87,19 @@ section.v{display:none}section.v.on{display:block}
 .pr.c1 .goalbar span.f{background:var(--c1)}
 .pr.c2 .goalbar span.f{background:var(--c2)}
 .gap{font-size:14px;color:var(--mu);margin:0}
-.hero{position:relative;overflow:hidden;background:var(--p);border-radius:20px;padding:22px 20px 20px}
-.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 14px,#ffffff0d 14px 16px);pointer-events:none}
-.hero .kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mu)}
-.hero h2{font-family:var(--t);font-weight:400;font-size:clamp(34px,8vw,46px);line-height:1.05;margin:12px 0 6px}
-.hero .by{font-size:14px;color:var(--mu);margin:0 0 12px}
-.hero p.s{font-size:17px;margin:0 0 16px;max-width:60ch}
-.hero .btn{width:100%;font-size:17px;min-height:52px}
-.hero .sub{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mu)}
+.tcard{max-width:520px;margin:4px auto 0;background:linear-gradient(160deg,#1d1d26,#0e0e13);border:1px solid #62626f;border-radius:24px;padding:9px;box-shadow:0 24px 60px #000c}
+.tcard .in{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:calc(100svh - 190px);border:1px solid #ffffff30;border-radius:17px;padding:20px 20px 18px}
+.tcard .in::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 15px,#ffffff0c 15px 17px);pointer-events:none}
+.tcard .top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.tcard .no{font-family:var(--t);font-size:22px}
+.tcard .se{font-size:14px;color:var(--mu)}
+.tcard h2{font-family:var(--t);font-weight:400;font-size:clamp(34px,9vw,46px);line-height:1.05;margin:26px 0 18px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0 0 18px;padding:14px 0;border-block:1px solid var(--ln);font-size:15px}
+.facts dt{color:var(--mu)}.facts dd{margin:0;font-weight:600}
+.cl-yes{display:inline-block;background:var(--hi);color:#000;border-radius:6px;padding:0 8px;font-weight:800}
+.tcard p.s{font-size:17px;margin:0 0 20px}
+.tcard .btn{width:100%;font-size:17px;min-height:54px;margin-top:auto}
+.tcard .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mu)}
 .tagw{font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--hi);color:#000}
 .tagw.b{background:transparent;color:var(--mu);border:1px solid var(--ln)}
 .upn{margin-top:14px}
@@ -125,20 +130,7 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 </style>
 <section class="v" id="v-week">
   <div id="hero"></div>
-  <p class="mu" id="slateNote" style="margin:12px 2px 0;font-size:15px"></p>
-  <div class="wkhead" style="margin-top:28px"><h2>This week</h2><span class="mu" id="wkRange" style="font-size:15px"></span></div>
-  <div class="card prog" id="wkPlayers"></div>
-  <div id="queue"></div>
-  <div class="grid2" style="margin-top:28px">
-    <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Recent activity</h2><ul class="feed" id="feed"></ul></div>
-    <div class="card"><h2 style="font-size:20px;margin-bottom:14px">Schedule</h2>
-      <div class="set">
-        <label>Episodes per week<span class="step"><button type="button" id="gMinus" aria-label="Fewer per week">−</button><b id="goal">3</b><button type="button" id="gPlus" aria-label="More per week">+</button></span></label>
-        <label for="start">Started watching<input type="date" id="start"></label>
-      </div>
-      <p class="pace mu" id="finish" style="margin:14px 0 0"></p>
-    </div>
-  </div>
+  <p class="mu" id="slateNote" style="margin:14px auto 0;max-width:520px;text-align:center;font-size:15px"></p>
 </section>
 
 <style>
@@ -208,6 +200,20 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 .bd b{display:block;font-size:14px}
 </style>
 <section class="v" id="v-versus">
+    <div class="wkhead"><h2>This week</h2><span class="mu" id="wkRange" style="font-size:15px"></span></div>
+  <div class="card prog" id="wkPlayers"></div>
+  <div id="queue"></div>
+  <div class="grid2" style="margin-top:28px">
+    <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Recent activity</h2><ul class="feed" id="feed"></ul></div>
+    <div class="card"><h2 style="font-size:20px;margin-bottom:14px">Schedule</h2>
+      <div class="set">
+        <label>Episodes per week<span class="step"><button type="button" id="gMinus" aria-label="Fewer per week">−</button><b id="goal">3</b><button type="button" id="gPlus" aria-label="More per week">+</button></span></label>
+        <label for="start">Started watching<input type="date" id="start"></label>
+      </div>
+      <p class="pace mu" id="finish" style="margin:14px 0 0"></p>
+    </div>
+  </div>
+  <div class="h2row" style="margin-top:36px"><h2>Head to head</h2></div>
   <div class="vs">
     <div class="card simp"><h2 style="font-size:24px">Simpatico meter</h2><div class="big" id="simp">—</div><p id="simpQ">Rate a few of the same episodes to find out.</p></div>
     <div class="card"><h2 style="font-size:24px;margin-bottom:12px">The tale of the tape</h2><div class="kv" id="tape"></div></div>
@@ -228,7 +234,7 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 @media(min-width:760px){.ov{align-items:center;padding:20px}.sheet{border-radius:18px}}
 .sheet .kick{font-family:var(--ty);color:var(--mu);font-size:14px;margin:0 0 6px}
 .sheet h2{font-size:clamp(30px,5vw,42px)}
-.sheet .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.sheet .meta{margin:14px 0 0}
 .sheet .syn{font-size:17px;margin:12px 0}
 .x{float:right;background:var(--p2);border:1px solid var(--ln);border-radius:10px;width:44px;height:44px;font-size:20px}
 .status{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;padding:12px 0;border-block:1px solid var(--ln);margin:8px 0 16px}
@@ -280,7 +286,7 @@ footer .wrap{display:grid;gap:4px}
 </div>
 <div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:15 PM ET · v1.5</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:20 PM ET · v1.6</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -498,6 +504,7 @@ const mutual=()=>EP.filter(e=>rated(me,e.id)&&rated(them,e.id));
 function pos(p){const i=EP.findIndex(e=>!rv(p,e.id));return i<0?156:i}
 function startPos(p,ws){return Math.min(pos(p),logs(p).filter(x=>+pd(x.watchedAt)<+ws).length)}
 function plan(){const ws=wkStart(new Date()),team=Math.min(startPos(me,ws),startPos(them,ws));return{ws,team,slate:EP.slice(team,team+S.goal)}}
+const facts=e=>`<dl class="facts"><dt>Written by</dt><dd>${esc(e.w)}</dd><dt>Category</dt><dd>${e.tags.map(k=>CAT[k]).join(', ')}</dd><dt>Classic</dt><dd>${e.classic?'<span class="cl-yes">Yes, a must-see</span>':'No'}</dd><dt>Aired</dt><dd>${e.air}${e.s===4?' · hour-long':''}</dd></dl>`;
 const lbl=e=>`S${e.s} E${e.e}`;
 function renderWeek(){if(!me)return;
   const {ws,team,slate}=plan(),we=new Date(+ws+6*DAY);
@@ -516,9 +523,9 @@ function renderWeek(){if(!me)return;
   
   $('slateNote').textContent=note;
   const [hx,ht]=items[0]||[];
-  if(hx){const t=rv(them,hx.id);
-    $('hero').innerHTML=`<div class="hero"><div class="kick"><span class="tagw ${ht==='Bonus'?'b':''}">${ht==='This week'?'Up next':ht}</span><span>#${hx.n} of 156 · Season ${hx.s}, episode ${hx.e}</span></div><h2>${esc(hx.title)}</h2><p class="by">Aired ${hx.air} · written by ${esc(hx.w)}${hx.s===4?' · hour-long':''}</p><p class="s">${esc(hx.syn)}</p><button class="btn" type="button" data-ep="${hx.id}">I watched it · log &amp; rate</button><div class="sub"><span>${t?`<span class="${P[them].c}">${P[them].name}</span> watched ${fmt(t.watchedAt)}${t.rating?', review sealed':''}`:`${P[them].name} hasn't watched yet`}</span><span>${hx.tags.map(k=>CAT[k]).join(' · ')}</span></div></div>`}
-  else $('hero').innerHTML=`<div class="hero"><h2>The end of the line</h2><p class="s">You've watched all 156. Rod Serling tips his cigarette to you.</p></div>`;
+  if(hx){const t=rv(them,hx.id),mine=slate.filter(e=>rv(me,e.id)).length,theirs=slate.filter(e=>rv(them,e.id)).length;
+    $('hero').innerHTML=`<article class="tcard"><div class="in"><div class="top"><span class="no">No. ${hx.n}</span><span class="tagw ${ht==='Bonus'?'b':''}">${ht==='This week'?'Up next':ht}</span></div><div class="se" style="position:relative;z-index:1;margin-top:4px">Season ${hx.s} · Episode ${hx.e}</div><h2>${esc(hx.title)}</h2>${facts(hx)}<p class="s">${esc(hx.syn)}</p><button class="btn" type="button" data-ep="${hx.id}">I watched it · log &amp; rate</button><div class="foot"><span>${t?`<span class="${P[them].c}">${P[them].name}</span> watched${t.rating?', review sealed':''}`:`${P[them].name} hasn't watched yet`}</span><span>This week: <span class="${P[me].c}">you ${mine}/${slate.length}</span> · <span class="${P[them].c}">${P[them].name} ${theirs}/${slate.length}</span></span></div></div></article>`}
+  else $('hero').innerHTML=`<article class="tcard"><div class="in"><h2>The end of the line</h2><p class="s">You've watched all 156. Rod Serling tips his cigarette to you.</p></div></article>`;
   const rest=items.slice(1);
   $('queue').innerHTML=rest.length?`<div class="upn"><h3>Also on deck</h3>${rest.map(([e,t])=>`<button type="button" data-ep="${e.id}"><span class="n">#${e.n}</span><b>${esc(e.title)}</b>${t!=='This week'?`<span class="tagw ${t==='Bonus'?'b':''}">${t}</span>`:rv(them,e.id)?`<span class="${P[them].c}" style="font-size:13px">${P[them].name} ✓</span>`:'<span></span>'}</button>`).join('')}</div>`:'';
   const f=Object.values(R).filter(x=>x.watchedAt).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,5);
@@ -605,7 +612,7 @@ function openEp(id,d){const e=BY[id];if(!e||!me)return;cur=e;const m=rv(me,id);
   draft=d||{rating:m?.rating||0,twist:m?.twist||'',fav:!!m?.fav,watchedAt:m?.watchedAt||ymd(new Date()),comment:m?.comment||''};
   $('epKick').textContent=`Season ${e.s}, episode ${e.e} · #${e.n} of 156`;
   $('epTitle').textContent=e.title;
-  $('epMeta').innerHTML=`<span class="chip">Aired ${e.air}</span><span class="chip">Written by ${esc(e.w)}</span>${e.s===4?'<span class="chip">Hour-long</span>':''}${e.classic?'<span class="chip" style="color:var(--hi);border-color:#777">Classic</span>':''}`+e.tags.map(k=>`<span class="chip">${CAT[k]}</span>`).join('');
+  $('epMeta').innerHTML=facts(e);
   $('epSyn').textContent=e.syn;$('wdate').value=draft.watchedAt;$('cmt').value=draft.comment;
   paintDraft();refreshTheirs();$('ov').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>$('close').focus(),30)}
 function closeEp(){cur=null;draft=null;$('ov').classList.remove('on');document.body.style.overflow=''}
@@ -618,7 +625,7 @@ function starPick(ev){const el=$('starIn'),r=el.getBoundingClientRect(),x=Math.m
 
 /* ---------- routing & render ---------- */
 function show(v){view=['week','catalog','rankings','versus'].includes(v)?v:'week';document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));renderAll()}
-function renderAll(){if(!me)return;({week:renderWeek,catalog:renderCatalog,rankings:renderRank,versus:renderVersus})[view]()}
+function renderAll(){if(!me)return;if(view==='week'||view==='versus')renderWeek();if(view!=='week')({catalog:renderCatalog,rankings:renderRank,versus:renderVersus})[view]()}
 
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ep]');if(b){openEp(b.dataset.ep);return}
   const c=ev.target.closest('#cats [data-c]');if(c){cat=c.dataset.c;renderCats();renderCatalog();return}
