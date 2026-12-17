@@ -36,7 +36,6 @@ export default async (req: Request) => {
         key: d.key, player, ep,
         rating: r >= 0.5 && r <= 5 ? Math.round(r * 2) / 2 : 0,
         twist: ["called", "blind", "none"].includes(d.twist) ? d.twist : "",
-        fav: !!d.fav,
         comment: String(d.comment ?? "").slice(0, 4000),
         watchedAt: /^\d{4}-\d{2}-\d{2}$/.test(d.watchedAt) ? d.watchedAt : new Date().toISOString().slice(0, 10),
         updatedAt: Date.now(),
