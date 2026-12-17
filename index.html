@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Limelight&family=Special+Elite&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#07070a;--p:#111116;--p2:#1a1a21;--ln:#2b2b35;--ink:#ededf0;--mu:#9b9ba8;--c1:#8fd4ff;--c2:#ff8a8a;--hi:#ffffff;--t:'Limelight',Georgia,serif;--ty:'Special Elite','Courier New',monospace}
+:root{color-scheme:dark;--bg:#07070a;--p:#14141a;--p2:#1e1e26;--ln:#41414f;--ink:#f6f6f8;--mu:#c4c4cf;--c1:#8fd4ff;--c2:#ff8a8a;--hi:#ffffff;--t:'Limelight',Georgia,serif;--ty:'Special Elite','Courier New',monospace}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.05;margin:0}
@@ -27,13 +27,12 @@ button{cursor:pointer}
 header{position:relative;overflow:hidden;border-bottom:1px solid var(--ln);background:radial-gradient(circle at 78% 40%,#1c1c26 0,var(--bg) 60%)}
 header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 22%,#fff8 50%,transparent),radial-gradient(1px 1px at 33% 70%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 58% 18%,#fff9 50%,transparent),radial-gradient(1px 1px at 88% 82%,#fff7 50%,transparent),radial-gradient(1px 1px at 70% 55%,#fff5 50%,transparent),radial-gradient(1px 1px at 5% 85%,#fff6 50%,transparent);pointer-events:none}
 .hd{position:relative;display:flex;align-items:center;gap:16px;padding:22px 16px 14px}
-.spiral{position:absolute;right:-60px;top:50%;width:340px;height:340px;translate:0 -50%;opacity:.5;pointer-events:none}
+.spiral{position:absolute;right:-60px;top:50%;width:340px;height:340px;translate:0 -50%;opacity:.3;pointer-events:none}
 .spiral svg{width:100%;height:100%;animation:spin 40s linear infinite}
-.spiral.fast svg{animation-duration:1.2s}
 @keyframes spin{to{rotate:360deg}}
 .brand{flex:1}
 .brand h1{font-size:clamp(34px,6vw,52px);letter-spacing:.02em}
-.brand p{margin:4px 0 0;font-family:var(--ty);color:var(--mu);font-size:14px}
+.brand p{margin:4px 0 0;font-family:var(--ty);color:var(--mu);font-size:15px}
 .who{position:relative;display:flex;align-items:center;gap:8px;background:#0009;border:1px solid var(--ln);border-radius:999px;padding:6px 6px 6px 14px;font-size:14px}
 .who b{font-weight:800}
 .who button{background:var(--p2);border:1px solid var(--ln);border-radius:999px;padding:8px 12px;min-height:40px}
@@ -67,8 +66,8 @@ section.v{display:none}section.v.on{display:block}
 .h2row h2{font-size:clamp(24px,3.4vw,32px)}
 .btn{background:var(--hi);color:#000;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:800}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ln)}
-.chip{display:inline-block;font-size:12px;border:1px solid var(--ln);border-radius:999px;padding:2px 9px;color:var(--mu);white-space:nowrap}
-.st{position:relative;display:inline-block;font-size:18px;line-height:1;letter-spacing:2px;color:#3a3a46}
+.chip{display:inline-block;font-size:13px;border:1px solid var(--ln);border-radius:999px;padding:2px 9px;color:var(--mu);white-space:nowrap}
+.st{position:relative;display:inline-block;font-size:18px;line-height:1;letter-spacing:2px;color:#5a5a6c}
 .st::before{content:"★★★★★"}
 .st i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--hi);font-style:normal;white-space:nowrap}
 .st i::before{content:"★★★★★"}
@@ -93,9 +92,12 @@ section.v{display:none}section.v.on{display:block}
 .q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .qc{text-align:left;background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .qc:hover{border-color:#555}
-.qc .se{font-family:var(--ty);color:var(--mu);font-size:13px}
+.qc .se{font-family:var(--ty);color:var(--mu);font-size:14px}
+.qc .tag{align-self:flex-start;font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--hi);color:#000}
+.qc .tag.b{background:transparent;color:var(--mu);border:1px solid var(--ln)}
+.qc.done{opacity:.6}
 .qc h3{font-size:22px}
-.qc p{margin:0;color:var(--mu);font-size:14px}
+.qc p{margin:0;color:var(--ink);font-size:15px;opacity:.92}
 .feed{list-style:none;margin:0;padding:0}
 .feed li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}
 .feed button{background:none;border:0;padding:0;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:#555;text-underline-offset:3px}
@@ -109,7 +111,7 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 <section class="v" id="v-week">
   <p class="mu" id="wkRange" style="margin:0 0 12px;font-family:var(--ty)"></p>
   <div class="wk" id="wkPlayers"></div>
-  <div class="h2row"><h2>Your next signposts</h2><button class="btn ghost" id="spin" type="button">Spin the dial</button></div>
+  <div class="h2row"><h2>Your episodes this week</h2><span class="mu" id="slateNote" style="font-size:15px"></span></div>
   <div class="q" id="queue"></div>
   <p class="mu" id="catchup" style="margin:12px 0 0"></p>
   <div class="grid2" style="margin-top:28px">
@@ -134,10 +136,10 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 .list{margin-top:10px;border-top:1px solid var(--ln)}
 .row{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:12px 4px}
 .row:hover{background:var(--p)}
-.row .n{font-family:var(--ty);color:var(--mu);font-size:13px}
+.row .n{font-family:var(--ty);color:var(--mu);font-size:14px}
 .row .t{font-weight:800;font-size:17px}
 .row .t .cl{font-family:var(--ty);font-weight:400;font-size:12px;color:var(--hi);border:1px solid #666;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
-.row .m{font-size:13px;color:var(--mu);margin-top:2px}
+.row .m{font-size:14px;color:var(--mu);margin-top:2px}
 .row .r{display:flex;flex-direction:column;align-items:end;gap:6px}
 .count{font-family:var(--ty);color:var(--mu);font-size:14px;margin:12px 0 0}
 </style>
@@ -162,7 +164,7 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 .rk li::before{counter-increment:r;content:counter(r);font-family:var(--t);font-size:24px;color:var(--mu)}
 .rk li:nth-child(-n+3)::before{color:var(--hi);font-size:30px}
 .rk button{background:none;border:0;padding:0;text-align:left;font-weight:800;font-size:17px}
-.rk .sub{font-size:13px;color:var(--mu)}
+.rk .sub{font-size:14px;color:var(--mu)}
 .sealed{font-family:var(--ty);color:var(--mu);margin:14px 0 0}
 </style>
 <section class="v" id="v-rankings">
@@ -186,8 +188,8 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:4px}
 .bar.c1 i{background:var(--c1)}.bar.c2 i{background:var(--c2)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.bd{border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:13px;background:var(--p2)}
-.bd.off{opacity:.35}
+.bd{border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:14px;background:var(--p2)}
+.bd.off{opacity:.5}
 .bd b{display:block;font-size:14px}
 </style>
 <section class="v" id="v-versus">
@@ -263,7 +265,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div>
 <div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Synopses written to be spoiler-light. Reviews sync between Collin and Austin.</span><span>Last updated Dec 16, 2026 · v1.1</span></div></footer>
+<footer><div class="wrap"><span>Synopses written to be spoiler-light. Reviews sync between Collin and Austin.</span><span>Last updated Dec 16, 2026 · v1.2</span></div></footer>
 
 <script>
 {
@@ -478,24 +480,36 @@ function streak(p){let ws=wkStart(new Date()),n=0;if(weekCount(p,ws)<S.goal)ws=n
 const mutual=()=>EP.filter(e=>rated(me,e.id)&&rated(them,e.id));
 
 /* ---------- week ---------- */
+function pos(p){const i=EP.findIndex(e=>!rv(p,e.id));return i<0?156:i}
+function startPos(p,ws){return Math.min(pos(p),logs(p).filter(x=>+pd(x.watchedAt)<+ws).length)}
+function plan(){const ws=wkStart(new Date()),team=Math.min(startPos(me,ws),startPos(them,ws));return{ws,team,slate:EP.slice(team,team+S.goal)}}
+const lbl=e=>`S${e.s} E${e.e}`;
 function renderWeek(){if(!me)return;
-  const ws=wkStart(new Date()),we=new Date(+ws+6*DAY);
-  $('wkRange').textContent=`Week of ${ws.toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${we.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`;
-  const weeks=Math.max(1,Math.floor((+ws-+wkStart(pd(S.start)))/(7*DAY))+1),target=weeks*S.goal;
-  $('wkPlayers').innerHTML=[me,them].map((p,i)=>{const c=weekCount(p,ws),tot=logs(p).length,d=tot-target,st=streak(p);
-    const bar=Array.from({length:Math.max(S.goal,c)},(_,k)=>`<span class="${k<c?'f':''}"></span>`).join('');
-    const pace=d>0?`${d} ahead of pace`:d<0?`${-d} behind pace`:'Right on pace';
-    return `<div class="card pl ${P[p].c==='c1'?'p1':'p2'}"><h3 class="${P[p].c}">${P[p].name}${i?'':' (you)'}</h3><div class="big">${c}<small> / ${S.goal} this week</small></div><div class="goalbar">${bar}</div><div class="pace">${tot} of 156 logged · ${pace}${st>1?` · ${st}-week streak`:''}</div></div>`}).join('');
-  const q=EP.filter(e=>!rv(me,e.id)).slice(0,3);
-  $('queue').innerHTML=q.length?q.map(e=>`<button class="qc" type="button" data-ep="${e.id}"><span class="se">S${e.s} E${e.e} · ${e.air}</span><h3>${esc(e.title)}</h3><p>${esc(e.syn)}</p>${rv(them,e.id)?`<span class="chip ${P[them].c}">${P[them].name} already watched</span>`:''}</button>`).join(''):'<p class="mu">You have watched all 156. The signpost up ahead reads: rewatch.</p>';
+  const {ws,team,slate}=plan(),we=new Date(+ws+6*DAY);
+  $('wkRange').textContent=`Week of ${ws.toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${we.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`+(slate.length?` · this week's slate: #${slate[0].n}–${slate[slate.length-1].n}, in air order`:'');
+  const gapTxt=(p,o)=>{const d=pos(p)-pos(o);return d>0?`${d} ahead of ${P[o].name}`:d<0?`${-d} behind ${P[o].name}`:`Even with ${P[o].name}`};
+  $('wkPlayers').innerHTML=[me,them].map((p,i)=>{const o=p===me?them:me,done=slate.filter(e=>rv(p,e.id)).length,st=streak(p),at=pos(p),nx=EP[at];
+    const bar=slate.map(e=>`<span class="${rv(p,e.id)?'f':''}"></span>`).join('');
+    return `<div class="card pl ${P[p].c==='c1'?'p1':'p2'}"><h3 class="${P[p].c}">${P[p].name}${i?'':' (you)'}</h3><div class="big">${done}<small> / ${slate.length} this week</small></div><div class="goalbar">${bar}</div><div class="pace">${at} of 156 watched · ${gapTxt(p,o)}${st>1?` · ${st}-week streak`:''}${nx?`<br>Next up: ${lbl(nx)}, ${esc(nx.title)}`:''}</div></div>`}).join('');
+  // my list: anything earlier I skipped, then slate, then optional bonus
+  const back=EP.slice(0,team).filter(e=>!rv(me,e.id)),todo=slate.filter(e=>!rv(me,e.id));
+  let items=[...back.map(e=>[e,'Catch up']),...todo.map(e=>[e,'This week'])];
+  let note='';
+  if(!items.length&&slate.length){const nxt=EP.slice(pos(me)).filter(e=>!rv(me,e.id)).slice(0,S.goal);items=nxt.map(e=>[e,'Bonus']);
+    note=pos(me)>pos(them)?`You're done for the week. ${P[them].name} is catching up; the bonus episodes are optional.`:"You're done for the week. Get ahead if you feel like it; next week's slate will start from wherever you both land."}
+  else if(back.length)note=`You skipped ${back.length} earlier episode${back.length>1?'s':''}, listed first.`;
+  else if(pos(them)>pos(me)&&todo.length)note=`${P[them].name} is ${pos(them)-pos(me)} ahead. No rush, just catch up when you can.`;
+  $('slateNote').textContent=note;
+  $('queue').innerHTML=items.length?items.map(([e,t])=>`<button class="qc" type="button" data-ep="${e.id}"><span class="tag ${t==='Bonus'?'b':''}">${t}</span><span class="se">#${e.n} · ${lbl(e)} · ${e.air}</span><h3>${esc(e.title)}</h3><p>${esc(e.syn)}</p>${rv(them,e.id)?`<span class="chip ${P[them].c}">${P[them].name} already watched</span>`:''}</button>`).join(''):'<p class="mu">You have watched all 156. The signpost up ahead reads: rewatch.</p>';
   const wait=EP.filter(e=>rv(them,e.id)&&!rv(me,e.id)).length;
   $('catchup').innerHTML=wait?`${P[them].name} has logged <b>${wait}</b> episode${wait>1?'s':''} you haven't. <a href="#catalog" id="toWait" style="color:var(--ink)">See them</a>`:'';
   const f=Object.values(R).filter(x=>x.watchedAt).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,7);
   $('feed').innerHTML=f.length?f.map(x=>{const e=BY[x.ep];if(!e)return'';const mine=x.player===me,show=mine||canSee(x.ep);
-    return `<li><span class="${P[x.player].c}" style="font-weight:800">${P[x.player].name}</span><span class="mu">watched</span><button type="button" data-ep="${e.id}">${esc(e.title)}</button>${x.rating?(show?starHTML(x.rating,P[x.player].c):'<span class="chip">rating sealed</span>'):''}<span class="mu" style="margin-left:auto;font-size:13px">${fmt(x.watchedAt)}</span></li>`}).join(''):'<li class="mu">Nothing logged yet. Pick a door, any door.</li>';
+    return `<li><span class="${P[x.player].c}" style="font-weight:800">${P[x.player].name}</span><span class="mu">watched</span><button type="button" data-ep="${e.id}">${esc(e.title)}</button>${x.rating?(show?starHTML(x.rating,P[x.player].c):'<span class="chip">rating sealed</span>'):''}<span class="mu" style="margin-left:auto;font-size:14px">${fmt(x.watchedAt)}</span></li>`}).join(''):'<li class="mu">Nothing logged yet. Start with episode 1, Where Is Everybody?</li>';
   $('goal').textContent=S.goal;if(document.activeElement!==$('start'))$('start').value=S.start;
-  const rem=156-Math.min(logs(me).length,logs(them).length),wk=Math.ceil(rem/S.goal),fin=new Date(Date.now()+wk*7*DAY);
-  $('finish').textContent=rem?`At ${S.goal} a week, you'll both finish all 156 around ${fin.toLocaleDateString('en-US',{month:'long',year:'numeric'})} (${wk} weeks).`:'You both finished the whole run. Rod would be proud.';
+  const weeks=Math.max(1,Math.floor((+ws-+wkStart(pd(S.start)))/(7*DAY))+1),planned=Math.min(156,weeks*S.goal),both=Math.min(pos(me),pos(them)),d=both-planned;
+  const rem=156-team,wk=Math.ceil(rem/S.goal),fin=new Date(+ws+(wk*7-1)*DAY);
+  $('finish').textContent=rem?`At ${S.goal} a week from where you both are, you'll finish all 156 around ${fin.toLocaleDateString('en-US',{month:'long',year:'numeric'})} (${wk} week${wk>1?'s':''}). `+(d>0?`You're ${d} ahead of the original plan.`:d<0?`You're ${-d} behind the original plan, so the finish date moved back. No big deal.`:'Right on the original plan.'):'You both finished the whole run. Rod would be proud.';
 }
 
 /* ---------- catalog ---------- */
@@ -561,6 +575,7 @@ function paintDraft(){const r=draft.rating||0;$('starIn').querySelector('i').sty
 function refreshTheirs(){if(!cur)return;const e=cur,t=rv(them,e.id),m=rv(me,e.id),box=$('theirs'),nm=P[them].name;
   $('epStatus').innerHTML=[me,them].map(p=>{const x=rv(p,e.id);return `<span><b class="${P[p].c}">${P[p].name}</b> ${x?'watched '+fmt(x.watchedAt):'<span class="mu">not yet</span>'}</span>`}).join('');
   $('del').style.display=m?'':'none';
+  const skipped=EP.slice(0,e.n-1).filter(x=>!rv(me,x.id)).length;if(!m&&skipped)$('epStatus').insertAdjacentHTML('beforeend',`<span class="mu">Heads up: you have ${skipped} earlier episode${skipped>1?'s':''} unwatched</span>`);
   box.className='theirs';
   if(!t){box.innerHTML=`<h3>${nm}'s take</h3><p class="env">${nm} hasn't entered this dimension yet.</p>`;return}
   if(!t.rating){box.innerHTML=`<h3>${nm}'s take</h3><p class="env">${nm} watched this ${fmt(t.watchedAt)} but hasn't rated it yet.</p>`;return}
@@ -609,8 +624,6 @@ $('gMinus').onclick=()=>{S.goal=Math.max(1,S.goal-1);putSettings()};
 $('gPlus').onclick=()=>{S.goal=Math.min(21,S.goal+1);putSettings()};
 $('start').addEventListener('change',()=>{if($('start').value){S.start=$('start').value;putSettings()}});
 $('swap').onclick=()=>$('pickme').classList.add('on');
-$('spin').onclick=()=>{const pool=EP.filter(e=>!rv(me,e.id));if(!pool.length)return toast('Nothing left to spin for');const sp=$('spiral');sp.classList.add('fast');
-  setTimeout(()=>{sp.classList.remove('fast');openEp(pool[Math.floor(Math.random()*pool.length)].id)},900)};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
 const H=self.claude?.hot;
