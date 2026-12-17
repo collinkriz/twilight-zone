@@ -11,7 +11,8 @@
 :root{color-scheme:dark;--bg:#07070a;--p:#14141a;--p2:#1e1e26;--ln:#41414f;--ink:#f6f6f8;--mu:#c4c4cf;--c1:#8fd4ff;--c2:#ff8a8a;--hi:#ffffff;--t:'Limelight',Georgia,serif;--ty:'Special Elite','Courier New',monospace}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0}
+h1,.sheet h2{font-family:var(--t);font-weight:400;line-height:1.05}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--hi);outline-offset:2px}
@@ -24,45 +25,42 @@ button{cursor:pointer}
 <body>
 
 <style>
-header{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
-.hd{position:relative;display:flex;align-items:center;gap:16px;padding:20px 16px 10px}
-.spiral{position:absolute;right:-60px;top:50%;width:340px;height:340px;translate:0 -50%;opacity:.16;pointer-events:none}
-.spiral svg{width:100%;height:100%;animation:spin 40s linear infinite}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ln)}
+.hd{display:flex;align-items:center;gap:10px;padding:14px 16px 4px}
+.logo{width:30px;height:30px;flex:none}
+.logo svg{width:100%;height:100%;animation:spin 40s linear infinite}
 @keyframes spin{to{rotate:360deg}}
-.brand{flex:1}
-.brand h1{font-size:clamp(34px,6vw,52px);letter-spacing:.02em}
-.brand p{margin:4px 0 0;font-family:var(--ty);color:var(--mu);font-size:15px}
-.who{position:relative;display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:999px;padding:4px 4px 4px 12px;font-size:14px;flex:none}
-.who b{font-weight:800}
-.who button{background:var(--p2);border:1px solid var(--ln);border-radius:999px;padding:8px 12px;min-height:40px}
-nav{position:relative;display:flex;gap:4px;padding:0 12px}
-nav a{color:var(--mu);text-decoration:none;padding:12px 14px;border-bottom:2px solid transparent;font-weight:600;white-space:nowrap}
+.hd h1{flex:1;font-size:26px}
+.me{background:none;border:1px solid var(--ln);border-radius:999px;padding:6px 14px;min-height:40px;font-size:15px}
+.me b{font-weight:800}
+nav{display:flex;padding:0 8px}
+nav a{flex:1;text-align:center;color:var(--mu);text-decoration:none;padding:12px 4px 10px;border-bottom:2px solid transparent;font-weight:600;font-size:15px;white-space:nowrap}
 nav a.on{color:var(--hi);border-color:var(--hi)}
 .banner{display:none;background:#2a1414;color:#ffd0d0;padding:10px 16px;font-size:14px}
 .banner.on{display:block}
 </style>
 <header>
-  <div class="spiral" id="spiral" aria-hidden="true"><svg viewBox="0 0 200 200"><path fill="none" stroke="#fff" stroke-width="1.4" d="M100,100 a3,3 0 0 1 6,0 a6,6 0 0 1 -12,0 a9,9 0 0 1 18,0 a12,12 0 0 1 -24,0 a15,15 0 0 1 30,0 a18,18 0 0 1 -36,0 a21,21 0 0 1 42,0 a24,24 0 0 1 -48,0 a27,27 0 0 1 54,0 a30,30 0 0 1 -60,0 a33,33 0 0 1 66,0 a36,36 0 0 1 -72,0 a39,39 0 0 1 78,0 a42,42 0 0 1 -84,0 a45,45 0 0 1 90,0 a48,48 0 0 1 -96,0"/></svg></div>
   <div class="hd wrap">
-    <div class="brand"><h1>Zone Log</h1><p>The original series, 1959–1964</p></div>
-    <div class="who"><b id="meName">…</b><button id="swap" type="button">Switch</button></div>
+    <span class="logo" aria-hidden="true"><svg viewBox="40 40 120 120"><path fill="none" stroke="#fff" stroke-width="6" d="M100,100 a3,3 0 0 1 6,0 a6,6 0 0 1 -12,0 a9,9 0 0 1 18,0 a12,12 0 0 1 -24,0 a15,15 0 0 1 30,0 a18,18 0 0 1 -36,0 a21,21 0 0 1 42,0 a24,24 0 0 1 -48,0 a27,27 0 0 1 54,0"/></svg></span>
+    <h1>Zone Log</h1>
+    <button class="me" id="swap" type="button" aria-label="Switch viewer"><b id="meName">…</b> <span class="mu">▾</span></button>
   </div>
-  <nav class="wrap scroll" id="nav">
-    <a href="#week" data-v="week">This week</a>
-    <a href="#catalog" data-v="catalog">Catalog</a>
+  <nav class="wrap" id="nav">
+    <a href="#week" data-v="week">Week</a>
+    <a href="#catalog" data-v="catalog">Episodes</a>
     <a href="#rankings" data-v="rankings">Rankings</a>
-    <a href="#versus" data-v="versus">Head to head</a>
+    <a href="#versus" data-v="versus">Versus</a>
   </nav>
 </header>
 <div class="banner" id="banner"></div>
 
 <style>
-main{padding:22px 0 40px}
+main.wrap{padding:24px 16px 40px}
 section.v{display:none}section.v.on{display:block}
 .card{background:var(--p);border:0;border-radius:16px;padding:20px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .h2row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
-.h2row h2{font-size:clamp(24px,3.4vw,32px)}
+.h2row h2{font-size:22px}
 .btn{background:var(--hi);color:#000;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:800}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ln)}
 .chip{display:inline-block;font-size:13px;border:1px solid var(--ln);border-radius:999px;padding:2px 9px;color:var(--mu);white-space:nowrap}
@@ -78,26 +76,27 @@ section.v{display:none}section.v.on{display:block}
 <main class="wrap">
 
 <style>
-.wk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:520px){.wk .card{padding:16px}.pl h3{font-size:22px!important}.pl .big{font-size:40px!important}.pl .big small{font-size:16px!important}}
-.pl{position:relative;overflow:hidden}
-.pl h3{font-size:28px}
-.pl .big{font-family:var(--t);font-size:56px;line-height:1;margin:10px 0 4px}
-.pl .big small{font-size:24px;color:var(--mu)}
-.goalbar{display:flex;gap:6px;margin:10px 0}
-.goalbar span{flex:1;height:10px;border-radius:5px;background:var(--p2);border:1px solid var(--ln)}
-.pl.p1 .goalbar span.f{background:var(--c1);border-color:var(--c1)}
-.pl.p2 .goalbar span.f{background:var(--c2);border-color:var(--c2)}
-.pace{font-size:15px;color:var(--mu)}
+.wkhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
+.wkhead h2{font-size:22px}
+.prog{display:grid;gap:12px;padding:16px 18px}
+.pr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;gap:12px;align-items:center}
+.pr b{font-weight:800}
+.pr .n{text-align:right;font-weight:700}
+.goalbar{display:flex;gap:6px}
+.goalbar span{flex:1;height:8px;border-radius:4px;background:var(--p2)}
+.pr.c1 .goalbar span.f{background:var(--c1)}
+.pr.c2 .goalbar span.f{background:var(--c2)}
+.gap{font-size:14px;color:var(--mu);margin:0}
 .q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .qc{text-align:left;background:var(--p);border:1px solid transparent;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
 .qc:hover{border-color:#555}
-.qc .se{font-family:var(--ty);color:var(--mu);font-size:14px}
+.qc .se{color:var(--mu);font-size:14px}
 .qc .chip{align-self:flex-start}
 .qc .tag{align-self:flex-start;font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--hi);color:#000}
+.qc{gap:4px}
 .qc .tag.b{background:transparent;color:var(--mu);border:1px solid var(--ln)}
 .qc.done{opacity:.6}
-.qc h3{font-size:22px}
+.qc h3{font-size:19px}
 .qc p{margin:0;color:var(--ink);font-size:15px;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .feed{list-style:none;margin:0;padding:0}
 .feed li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}
@@ -110,13 +109,13 @@ section.v{display:none}section.v.on{display:block}
 input[type=date],input[type=search],select,textarea{background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px}
 </style>
 <section class="v" id="v-week">
-  <p class="mu" id="wkRange" style="margin:0 0 12px;font-family:var(--ty)"></p>
-  <div class="wk" id="wkPlayers"></div>
-  <div class="h2row"><h2>Your episodes this week</h2><span class="mu" id="slateNote" style="font-size:15px"></span></div>
-  <div class="q" id="queue"></div>
+  <div class="wkhead"><h2>This week</h2><span class="mu" id="wkRange" style="font-size:15px"></span></div>
+  <div class="card prog" id="wkPlayers"></div>
+  <p class="mu" id="slateNote" style="margin:14px 0 0;font-size:15px"></p>
+  <div class="q" id="queue" style="margin-top:14px"></div>
   <div class="grid2" style="margin-top:28px">
-    <div class="card"><h2 style="font-size:24px;margin-bottom:6px">Recent activity</h2><ul class="feed" id="feed"></ul></div>
-    <div class="card"><h2 style="font-size:24px;margin-bottom:14px">Schedule</h2>
+    <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Recent activity</h2><ul class="feed" id="feed"></ul></div>
+    <div class="card"><h2 style="font-size:20px;margin-bottom:14px">Schedule</h2>
       <div class="set">
         <label>Episodes per week<span class="step"><button type="button" id="gMinus" aria-label="Fewer per week">−</button><b id="goal">3</b><button type="button" id="gPlus" aria-label="More per week">+</button></span></label>
         <label for="start">Started watching<input type="date" id="start"></label>
@@ -265,7 +264,7 @@ footer .wrap{display:grid;gap:4px}
 </div>
 <div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:08 PM ET · v1.3</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated Dec 16, 2026 at 11:12 PM ET · v1.4</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -486,11 +485,11 @@ function plan(){const ws=wkStart(new Date()),team=Math.min(startPos(me,ws),start
 const lbl=e=>`S${e.s} E${e.e}`;
 function renderWeek(){if(!me)return;
   const {ws,team,slate}=plan(),we=new Date(+ws+6*DAY);
-  $('wkRange').textContent=`${ws.toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${we.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`+(slate.length?` · episodes #${slate[0].n}–${slate[slate.length-1].n}`:'');
-  const gapTxt=(p,o)=>{const d=pos(p)-pos(o);return d>0?`${d} ahead of ${P[o].name}`:d<0?`${-d} behind ${P[o].name}`:`Even with ${P[o].name}`};
-  $('wkPlayers').innerHTML=[me,them].map((p,i)=>{const o=p===me?them:me,done=slate.filter(e=>rv(p,e.id)).length,at=pos(p);
-    const bar=slate.map(e=>`<span class="${rv(p,e.id)?'f':''}"></span>`).join('');
-    return `<div class="card pl ${P[p].c==='c1'?'p1':'p2'}"><h3 class="${P[p].c}">${P[p].name}${i?'':' (you)'}</h3><div class="big">${done}<small> / ${slate.length}</small></div><div class="goalbar">${bar}</div><div class="pace">${at} of 156 · ${gapTxt(p,o)}</div></div>`}).join('');
+  $('wkRange').textContent=`${ws.toLocaleDateString('en-US',{month:'short',day:'numeric'})}–${we.getMonth()===ws.getMonth()?we.getDate():we.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`+(slate.length?` · #${slate[0].n}–${slate[slate.length-1].n}`:'');
+    const g=pos(me)-pos(them);
+  $('wkPlayers').innerHTML=[me,them].map(p=>{const done=slate.filter(e=>rv(p,e.id)).length;
+    return `<div class="pr ${P[p].c}"><b class="${P[p].c}">${P[p].name}</b><div class="goalbar">${slate.map(e=>`<span class="${rv(p,e.id)?'f':''}"></span>`).join('')}</div><span class="n">${done}/${slate.length}</span></div>`}).join('')+
+    `<p class="gap">${g===0?`You're even at ${pos(me)} of 156`:g>0?`You're ${g} ahead of ${P[them].name} · ${pos(me)} of 156`:`${P[them].name} is ${-g} ahead · you're at ${pos(me)} of 156`}</p>`;
   // my list: anything earlier I skipped, then slate, then optional bonus
   const back=EP.slice(0,team).filter(e=>!rv(me,e.id)),todo=slate.filter(e=>!rv(me,e.id));
   let items=[...back.map(e=>[e,'Catch up']),...todo.map(e=>[e,'This week'])];
@@ -498,9 +497,9 @@ function renderWeek(){if(!me)return;
   if(!items.length&&slate.length){const nxt=EP.slice(pos(me)).filter(e=>!rv(me,e.id)).slice(0,S.goal);items=nxt.map(e=>[e,'Bonus']);
     note=pos(me)>pos(them)?`You're done for the week. ${P[them].name} is catching up; the bonus episodes are optional.`:"You're done for the week. Get ahead if you feel like it; next week's slate will start from wherever you both land."}
   else if(back.length)note=`You skipped ${back.length} earlier episode${back.length>1?'s':''}, listed first.`;
-  else if(pos(them)>pos(me)&&todo.length)note=`${P[them].name} is ${pos(them)-pos(me)} ahead. No rush, just catch up when you can.`;
+  
   $('slateNote').textContent=note;
-  $('queue').innerHTML=items.length?items.map(([e,t])=>`<button class="qc" type="button" data-ep="${e.id}"><span class="tag ${t==='Bonus'?'b':''}">${t}</span><span class="se">#${e.n} · ${lbl(e)} · ${e.air}</span><h3>${esc(e.title)}</h3><p>${esc(e.syn)}</p>${rv(them,e.id)?`<span class="chip ${P[them].c}">${P[them].name} already watched</span>`:''}</button>`).join(''):'<p class="mu">You have watched all 156. The signpost up ahead reads: rewatch.</p>';
+  $('queue').innerHTML=items.length?items.map(([e,t])=>`<button class="qc" type="button" data-ep="${e.id}">${t==='This week'?'':`<span class="tag ${t==='Bonus'?'b':''}">${t}</span>`}<span class="se">#${e.n} · ${lbl(e)} · ${e.air}</span><h3>${esc(e.title)}</h3><p>${esc(e.syn)}</p>${rv(them,e.id)?`<span class="chip ${P[them].c}">${P[them].name} already watched</span>`:''}</button>`).join(''):'<p class="mu">You have watched all 156. The signpost up ahead reads: rewatch.</p>';
   const f=Object.values(R).filter(x=>x.watchedAt).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,5);
   $('feed').innerHTML=f.length?f.map(x=>{const e=BY[x.ep];if(!e)return'';const mine=x.player===me,show=mine||canSee(x.ep);
     return `<li><span class="${P[x.player].c}" style="font-weight:800">${P[x.player].name}</span><span class="mu">watched</span><button type="button" data-ep="${e.id}">${esc(e.title)}</button>${x.rating?(show?starHTML(x.rating,P[x.player].c):'<span class="chip">rating sealed</span>'):''}<span class="mu" style="margin-left:auto;font-size:14px">${fmt(x.watchedAt)}</span></li>`}).join(''):'<li class="mu">Nothing logged yet. Start with episode 1, Where Is Everybody?</li>';
