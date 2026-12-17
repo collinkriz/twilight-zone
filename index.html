@@ -243,10 +243,6 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 .status{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;padding:12px 0;border-block:1px solid var(--ln);margin:8px 0 16px}
 .form{display:grid;gap:22px}
 .rate{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.fav{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--mu);font-size:12px;min-width:56px;min-height:56px;padding:4px}
-.fav .h{font-size:30px;line-height:1}
-.fav.on{color:var(--c2)}
-.fav.on .h::before{content:'♥'}.fav.on .h{font-size:0}.fav.on .h::before{font-size:30px}
 .form h3,.theirs h3{font-family:Archivo,sans-serif;font-weight:800;font-size:16px}
 .starin{font-size:44px;letter-spacing:6px;cursor:ew-resize;user-select:none;-webkit-user-select:none;touch-action:none;padding:0;margin:6px 0}
 .starin i{transition:width .06s linear}
@@ -284,7 +280,7 @@ footer .wrap{display:grid;gap:4px}
     <div class="status" id="epStatus"></div>
     <div class="form">
       <h3>Your log</h3>
-      <div><div class="rate"><span class="st starin c1" id="starIn" tabindex="0" role="slider" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5"><i></i></span><button type="button" id="fav" class="fav" aria-pressed="false" aria-label="All-time favorite"><span class="h">♡</span><span>Favorite</span></button></div><div class="mu" id="starTxt" style="font-size:14px">Slide your finger across the stars. Half stars count.</div></div>
+      <div><div class="rate"><span class="st starin c1" id="starIn" tabindex="0" role="slider" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5"><i></i></span></div><div class="mu" id="starTxt" style="font-size:14px">Slide your finger across the stars. Half stars count.</div></div>
       <div><div class="mu" style="font-size:14px;margin-bottom:6px">The twist</div><div class="pick" id="twist"><button type="button" data-v="called">Called it</button><button type="button" data-v="blind">Blindsided</button><button type="button" data-v="none">No real twist</button></div></div>
       <label class="mu" style="font-size:14px;display:grid;gap:6px" for="wdate">Watched on<input type="date" id="wdate"></label>
       <label class="mu" style="font-size:14px;display:grid;gap:6px" for="cmt">Your review<textarea id="cmt" placeholder="What did you think? Spoilers welcome, they can't see it until they log theirs."></textarea></label>
@@ -295,7 +291,7 @@ footer .wrap{display:grid;gap:4px}
 </div>
 <div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.0</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.1</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -604,8 +600,7 @@ function renderVersus(){if(!me)return;
 /* ---------- episode sheet ---------- */
 function paintDraft(){const r=draft.rating||0;$('starIn').querySelector('i').style.width=r/5*100+'%';$('starIn').setAttribute('aria-valuenow',r);
   $('starTxt').textContent=r?`${r} star${r===1?'':'s'}`:'Slide your finger across the stars. Half stars count.';
-  document.querySelectorAll('#twist button').forEach(b=>b.classList.toggle('on',b.dataset.v===draft.twist));
-  $('fav').classList.toggle('on',!!draft.fav);$('fav').title=draft.fav?'All-time favorite':'Mark as all-time favorite';$('fav').setAttribute('aria-pressed',!!draft.fav)}
+  document.querySelectorAll('#twist button').forEach(b=>b.classList.toggle('on',b.dataset.v===draft.twist));}
 function refreshTheirs(){if(!cur)return;const e=cur,t=rv(them,e.id),m=rv(me,e.id),box=$('theirs'),nm=P[them].name;
   $('epStatus').innerHTML=[me,them].map(p=>{const x=rv(p,e.id);return `<span><b class="${P[p].c}">${P[p].name}</b> ${x?'watched '+fmt(x.watchedAt):'<span class="mu">not yet</span>'}</span>`}).join('');
   $('del').style.display=m?'':'none';
@@ -616,9 +611,9 @@ function refreshTheirs(){if(!cur)return;const e=cur,t=rv(them,e.id),m=rv(me,e.id
   if(!canSee(e.id)){box.innerHTML=`<h3>${nm}'s take</h3><p class="env">Sealed. ${nm} logged this on ${fmt(t.watchedAt)}. Save your own rating to break the seal.</p>`;return}
   const gap=Math.abs(t.rating-m.rating);
   box.className='theirs open reveal';
-  box.innerHTML=`<h3>${nm}'s take</h3><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">${starHTML(t.rating,P[them].c)}${t.twist?`<span class="chip">${TW[t.twist]}</span>`:''}${t.fav?'<span class="chip">♥ all-time favorite</span>':''}<span class="mu" style="font-size:13px">${gap===0?'You agree exactly.':gap+' star'+(gap===1?'':'s')+' apart'}</span></div>${t.comment?`<blockquote>${esc(t.comment)}</blockquote>`:'<p class="mu" style="margin:8px 0 0">No written review.</p>'}`}
+  box.innerHTML=`<h3>${nm}'s take</h3><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">${starHTML(t.rating,P[them].c)}${t.twist?`<span class="chip">${TW[t.twist]}</span>`:''}<span class="mu" style="font-size:13px">${gap===0?'You agree exactly.':gap+' star'+(gap===1?'':'s')+' apart'}</span></div>${t.comment?`<blockquote>${esc(t.comment)}</blockquote>`:'<p class="mu" style="margin:8px 0 0">No written review.</p>'}`}
 function openEp(id,d){const e=BY[id];if(!e||!me)return;cur=e;const m=rv(me,id);
-  draft=d||{rating:m?.rating||0,twist:m?.twist||'',fav:!!m?.fav,watchedAt:m?.watchedAt||ymd(new Date()),comment:m?.comment||''};
+  draft=d||{rating:m?.rating||0,twist:m?.twist||'',watchedAt:m?.watchedAt||ymd(new Date()),comment:m?.comment||''};
   $('epKick').textContent=`Season ${e.s}, episode ${e.e} · #${e.n} of 156`;
   $('epTitle').textContent=e.title;
   $('epMeta').innerHTML=facts(e);
@@ -627,7 +622,7 @@ function openEp(id,d){const e=BY[id];if(!e||!me)return;cur=e;const m=rv(me,id);
 function closeEp(){cur=null;draft=null;$('ov').classList.remove('on');document.body.style.overflow=''}
 function save(){if(!cur)return;const id=cur.id,key=me+'_'+id,wasSealed=rated(them,id)&&!canSee(id);
   draft.comment=$('cmt').value;draft.watchedAt=$('wdate').value||ymd(new Date());
-  putReview(key,{key,player:me,ep:id,rating:draft.rating||0,twist:draft.twist||'',fav:!!draft.fav,comment:draft.comment.slice(0,4000),watchedAt:draft.watchedAt,updatedAt:Date.now()});
+  putReview(key,{key,player:me,ep:id,rating:draft.rating||0,twist:draft.twist||'',comment:draft.comment.slice(0,4000),watchedAt:draft.watchedAt,updatedAt:Date.now()});
   refreshTheirs();toast(wasSealed&&draft.rating?'Seal broken. Read their take below.':draft.rating?'Logged':'Marked watched. Add a rating to unseal theirs.');
   if(wasSealed&&draft.rating)$('theirs').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function starAt(ev){const el=$('starIn'),r=el.getBoundingClientRect(),x=ev.clientX-r.left;if(x<6)return 0;return Math.min(5,Math.max(.5,Math.ceil(Math.min(x,r.width)/r.width*10)/2))}
@@ -646,7 +641,6 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ep]');if
   if(ev.target.id==='toWait'){$('fStatus').value='wait'}
   if(ev.target===$('ov'))closeEp()});
 $('close').onclick=closeEp;
-$('fav').onclick=()=>{draft.fav=!draft.fav;paintDraft()};
 {const el=$('starIn');el.addEventListener('pointerdown',ev=>{sliding=true;el.classList.add('drag');try{el.setPointerCapture(ev.pointerId)}catch{}starSlide(ev);ev.preventDefault()});
  el.addEventListener('pointermove',ev=>{if(sliding)starSlide(ev)});
  const end=()=>{sliding=false;el.classList.remove('drag')};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
@@ -655,7 +649,7 @@ $('cmt').addEventListener('input',()=>{if(draft)draft.comment=$('cmt').value});
 $('wdate').addEventListener('change',()=>{if(draft)draft.watchedAt=$('wdate').value});
 $('save').onclick=save;
 $('del').onclick=()=>{if(!cur)return;if($('del').dataset.arm!=='1'){$('del').dataset.arm='1';$('del').textContent='Tap again to remove';setTimeout(()=>{$('del').dataset.arm='';$('del').textContent='Remove my log'},3000);return}
-  $('del').dataset.arm='';$('del').textContent='Remove my log';putReview(me+'_'+cur.id,null);draft={rating:0,twist:'',fav:false,watchedAt:ymd(new Date()),comment:''};$('cmt').value='';paintDraft();refreshTheirs();toast('Log removed')};
+  $('del').dataset.arm='';$('del').textContent='Remove my log';putReview(me+'_'+cur.id,null);draft={rating:0,twist:'',watchedAt:ymd(new Date()),comment:''};$('cmt').value='';paintDraft();refreshTheirs();toast('Log removed')};
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&cur)closeEp()});
 ['q','fSeason','fStatus','fSort'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',renderCatalog));
 $('gMinus').onclick=()=>{S.goal=Math.max(1,S.goal-1);putSettings()};
