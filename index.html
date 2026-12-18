@@ -331,7 +331,7 @@ footer .wrap{display:grid;gap:4px}
   <div class="fxcard" id="fxcard"></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.6</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.7</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -545,17 +545,18 @@ const API='/api/zone';
 const hdr=()=>{const k=ls.get('tz-key');return Object.assign({'content-type':'application/json'},k?{'x-zone-key':k}:{})};
 function locked(){$('banner').innerHTML='This log is locked. Passcode: <input id="pass" type="password" autocomplete="off" style="min-height:36px;margin:0 6px;background:#0006;border:1px solid #844;border-radius:8px;color:inherit;padding:4px 8px"><button id="passGo" type="button" class="btn" style="min-height:36px;padding:4px 12px">Unlock</button>';$('banner').classList.add('on');
   $('passGo').onclick=()=>{ls.set('tz-key',$('pass').value);banner('');pull()}}
-let pulling=false,okOnce=false;
-async function pull(){if(pulling)return;pulling=true;
+let pulling=false,again=false,okOnce=false;const pend={};
+async function pull(){if(pulling){again=true;return}pulling=true;again=false;
   try{const r=await fetch(API,{headers:hdr(),cache:'no-store'});if(r.status===401){locked();return}if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=await r.json();const n={};(j.reviews||[]).forEach(v=>{if(v&&v.key)n[v.key]=v});R=n;if(j.settings)S=Object.assign({goal:3,start:S.start},j.settings);
+    const j=await r.json();const n={};(j.reviews||[]).forEach(v=>{if(v&&v.key)n[v.key]=v});for(const k in pend){if(pend[k])n[k]=pend[k];else delete n[k]}R=n;if(j.settings)S=Object.assign({goal:3,start:S.start},j.settings);
     okOnce=true;if(!$('pass'))banner('');ls.set('tz-cache',JSON.stringify({R,S}));renderAll();refreshTheirs()}
   catch(e){if(!okOnce){try{const c=JSON.parse(ls.get('tz-cache')||'{}');if(c.R){R=c.R;Object.assign(S,c.S||{});renderAll()}}catch{}}banner('Can\'t reach the shared log right now. Showing the last copy on this device.')}
-  finally{pulling=false}}
-function initDB(){pull();setInterval(()=>{if(!document.hidden&&!cur)pull()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}
+  finally{pulling=false;if(again)pull()}}
+/* check for new reviews every 8s while the app is on screen (sheet open or not), and right away when you come back to it */
+function initDB(){pull();setInterval(()=>{if(!document.hidden)pull()},8000);const wake=()=>{if(!document.hidden)pull()};document.addEventListener('visibilitychange',wake);addEventListener('focus',wake);addEventListener('pageshow',wake);addEventListener('online',wake)}
 async function send(method,body,q=''){const r=await fetch(API+q,{method,headers:hdr(),body:body?JSON.stringify(body):undefined});if(r.status===401){locked();throw new Error('locked')}if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
-async function putReview(key,obj){if(obj)R[key]=obj;else delete R[key];renderAll();
-  try{obj?await send('PUT',{type:'review',data:obj}):await send('DELETE',null,'?key='+encodeURIComponent(key))}catch(e){if(e.message!=='locked')banner('Save failed ('+e.message+'). Check your connection and try again.')}}
+async function putReview(key,obj){if(obj)R[key]=obj;else delete R[key];pend[key]=obj||null;renderAll();
+  try{obj?await send('PUT',{type:'review',data:obj}):await send('DELETE',null,'?key='+encodeURIComponent(key));delete pend[key];await pull()}catch(e){if(e.message!=='locked')banner('Save failed ('+e.message+'). Check your connection and try again.')}}
 async function putSettings(){renderAll();try{await send('PUT',{type:'settings',data:{goal:S.goal,start:S.start}})}catch(e){if(e.message!=='locked')banner('Could not save schedule ('+e.message+').')}}
 
 /* ---------- stats ---------- */
@@ -682,8 +683,9 @@ function openEp(id,d){const e=BY[id];if(!e||!me)return;cur=e;const m=rv(me,id);
 function closeEp(){cur=null;draft=null;$('ov').classList.remove('on');document.body.style.overflow=''}
 function save(){if(!cur)return;const id=cur.id,key=me+'_'+id;
   draft.comment=$('cmt').value;draft.watchedAt=$('wdate').value||ymd(new Date());
-  putReview(key,{key,player:me,ep:id,rating:draft.rating||0,twist:draft.twist||'',comment:draft.comment.slice(0,4000),watchedAt:draft.watchedAt,updatedAt:Date.now()});
-  refreshTheirs();if(draft.rating)reveal(id);else toast('Marked watched. Add a rating to unseal theirs.')}
+  const rated=!!draft.rating,done=putReview(key,{key,player:me,ep:id,rating:draft.rating||0,twist:draft.twist||'',comment:draft.comment.slice(0,4000),watchedAt:draft.watchedAt,updatedAt:Date.now()});
+  refreshTheirs();if(!rated){toast('Marked watched. Add a rating to unseal theirs.');return}
+  Promise.race([done,new Promise(r=>setTimeout(r,2500))]).then(()=>{if(cur&&cur.id===id)reveal(id)})}
 function reveal(id){const e=BY[id],m=rv(me,id),fx=$('fx');
   const mine=`<div><b>You</b>${starHTML(m.rating,P[me].c)} ${m.rating}</div>`;
   const got=others.filter(o=>rv(o,id)?.rating),pend=others.filter(o=>!rv(o,id)?.rating);
@@ -696,11 +698,10 @@ function reveal(id){const e=BY[id],m=rv(me,id),fx=$('fx');
       (pendTxt?`<p class="mu" style="margin:0">${pendTxt}</p>`:'')+
       `<div class="cmp">${mine}${got.map(o=>`<div><b>${nm(o)}</b>${starHTML(rv(o,id).rating,P[o].c)} ${rv(o,id).rating}</div>`).join('')}</div>`}
   else body=`<div class="kick">Logged</div><h2>You've crossed over</h2><div class="ep">No. ${e.n} · ${esc(e.title)}</div><span class="st bigst ${P[me].c}"><i style="width:${m.rating/5*100}%"></i></span><p style="margin:0">${pendTxt} Their take${others.length>1?'s unlock':' unlocks'} the moment they do.</p>`;
-  $('fxcard').innerHTML=`<div class="in">${body}<div class="btns"><button class="btn" type="button" id="fxNext">Next episode</button><button class="btn ghost" type="button" id="fxBack">Back to this episode</button></div></div>`;
+  $('fxcard').innerHTML=`<div class="in">${body}<div class="btns"><button class="btn" type="button" id="fxHome">Back to home</button></div></div>`;
   fx.classList.remove('on');void fx.offsetWidth;fx.classList.add('on');
-  $('fxNext').onclick=()=>{fx.classList.remove('on');closeEp();location.hash='#week';show('week');scrollTo(0,0)};
-  $('fxBack').onclick=()=>{fx.classList.remove('on');refreshTheirs()};
-  setTimeout(()=>{try{$('fxNext').focus({preventScroll:true})}catch{}},1400)}
+  $('fxHome').onclick=()=>{fx.classList.remove('on');closeEp();location.hash='#week';show('week');scrollTo(0,0)};
+  setTimeout(()=>{try{$('fxHome').focus({preventScroll:true})}catch{}},1400)}
 function starAt(ev){const el=$('starIn'),r=el.getBoundingClientRect(),x=ev.clientX-r.left;if(x<6)return 0;return Math.min(5,Math.max(.25,Math.ceil(Math.min(x,r.width)/r.width*20)/4))}
 let sliding=false;
 function starSlide(ev){if(!draft)return;const v=starAt(ev);if(v!==draft.rating){draft.rating=v;paintDraft();try{navigator.vibrate&&navigator.vibrate(4)}catch{}}}
