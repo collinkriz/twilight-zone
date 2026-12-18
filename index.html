@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Next Stop: The Twilight Zone</title>
-<meta name="claude:search" content="Next Stop: The Twilight Zone is a Letterboxd-style tracker for the original 1959–1964 Twilight Zone, built for two friends to watch, rate and review all 156 episodes. Each viewer logs star ratings, twist calls and comments; the other person's review stays sealed until you log your own. Includes a full episode catalog with synopses and themed categories, a weekly watch-pace goal, rankings and a head-to-head comparison, in a black-and-white hypnotic spiral style.">
+<meta name="claude:search" content="Next Stop: The Twilight Zone is a Letterboxd-style tracker for the original 1959–1964 Twilight Zone, built for three viewers to watch, rate and review all 156 episodes. Each viewer logs star ratings, twist calls and comments; everyone else's review stays sealed until you log your own. Includes a full episode catalog with synopses and themed categories, a weekly watch-pace goal, rankings and a head-to-head comparison, in a black-and-white hypnotic spiral style.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Limelight&family=Special+Elite&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#07070a;--p:#14141a;--p2:#1e1e26;--ln:#41414f;--ink:#f6f6f8;--mu:#c4c4cf;--c1:#8fd4ff;--c2:#ff8a8a;--hi:#ffffff;--t:'Limelight',Georgia,serif;--ty:'Special Elite','Courier New',monospace}
+:root{color-scheme:dark;--bg:#07070a;--p:#14141a;--p2:#1e1e26;--ln:#41414f;--ink:#f6f6f8;--mu:#c4c4cf;--c1:#8fd4ff;--c2:#ff8a8a;--c3:#ffd36e;--hi:#ffffff;--t:'Limelight',Georgia,serif;--ty:'Special Elite','Courier New',monospace}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0}
@@ -26,7 +26,7 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .scroll{overflow-x:auto}
-.mu{color:var(--mu)}.c1{color:var(--c1)}.c2{color:var(--c2)}
+.mu{color:var(--mu)}.c1{color:var(--c1)}.c2{color:var(--c2)}.c3{color:var(--c3)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -74,10 +74,10 @@ section.v{display:none}section.v.on{display:block}
 .st::before{content:"★★★★★"}
 .st i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--hi);font-style:normal;white-space:nowrap}
 .st i::before{content:"★★★★★"}
-.st.c1 i{color:var(--c1)}.st.c2 i{color:var(--c2)}
+.st.c1 i{color:var(--c1)}.st.c2 i{color:var(--c2)}.st.c3 i{color:var(--c3)}
 .dots{display:inline-flex;gap:4px;vertical-align:middle}
 .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ln)}
-.dot.c1{background:var(--c1);border-color:var(--c1)}.dot.c2{background:var(--c2);border-color:var(--c2)}
+.dot.c1{background:var(--c1);border-color:var(--c1)}.dot.c2{background:var(--c2);border-color:var(--c2)}.dot.c3{background:var(--c3);border-color:var(--c3)}
 </style>
 <main class="wrap">
 
@@ -92,6 +92,7 @@ section.v{display:none}section.v.on{display:block}
 .goalbar span{flex:1;height:8px;border-radius:4px;background:var(--p2)}
 .pr.c1 .goalbar span.f{background:var(--c1)}
 .pr.c2 .goalbar span.f{background:var(--c2)}
+.pr.c3 .goalbar span.f{background:var(--c3)}
 .gap{font-size:14px;color:var(--mu);margin:0}
 .tcard{max-width:520px;margin:0 auto;background:linear-gradient(160deg,#1d1d26,#0e0e13);border:1px solid #62626f;border-radius:24px;padding:7px;box-shadow:0 24px 60px #000c}
 .tcard .in{position:relative;overflow:hidden;display:flex;flex-direction:column;height:calc(100svh - 184px);min-height:440px;justify-content:space-between;gap:clamp(10px,1.6svh,18px);border:1px solid #ffffff30;border-radius:18px;padding:clamp(18px,3svh,28px) 22px clamp(16px,2.4svh,22px)}
@@ -106,8 +107,8 @@ section.v{display:none}section.v.on{display:block}
 .tcard p.s{font-size:clamp(15px,2.1svh,17px);line-height:1.5;margin:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5}
 .tcard .btn{width:100%;font-size:17px;min-height:52px}
 .tcard .act2{flex:none}
-.tcard .foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px;color:var(--mu);white-space:nowrap}
-.tcard .foot span{overflow:hidden;text-overflow:ellipsis}
+.tcard .foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px;color:var(--mu);flex-wrap:wrap;row-gap:4px}
+.tcard .foot>span{white-space:nowrap}
 .tagw{font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--hi);color:#000}
 .tagw.b{background:transparent;color:var(--mu);border:1px solid var(--ln)}
 .upn{margin-top:14px}
@@ -162,7 +163,7 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
   <div class="ctl">
     <input type="search" id="q" placeholder="Search titles, writers, plots" aria-label="Search episodes">
     <select id="fSeason" aria-label="Season"><option value="">All seasons</option><option value="1">Season 1</option><option value="2">Season 2</option><option value="3">Season 3</option><option value="4">Season 4 (hour-long)</option><option value="5">Season 5</option></select>
-    <select id="fStatus" aria-label="Watch status"><option value="">Everything</option><option value="todo">Not watched by me</option><option value="mine">Watched by me</option><option value="wait">They watched, I haven't</option><option value="both">Both watched</option><option value="classic">Classics only</option></select>
+    <select id="fStatus" aria-label="Watch status"><option value="">Everything</option><option value="todo">Not watched by me</option><option value="mine">Watched by me</option><option value="wait">Someone else watched, I haven't</option><option value="both">Everyone watched</option><option value="classic">Classics only</option></select>
     <select id="fSort" aria-label="Sort"><option value="air">Air order</option><option value="mine">My rating</option><option value="avg">Our average</option><option value="title">Title A–Z</option></select>
   </div>
   <div class="cats scroll" id="cats"></div>
@@ -184,7 +185,7 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 </style>
 <section class="v" id="v-rankings">
   <div class="h2row" style="margin-top:0"><h2 id="rkTitle">My rankings</h2>
-    <div class="seg" id="rkSeg"><button type="button" data-k="me" class="on">Mine</button><button type="button" data-k="them">Theirs</button><button type="button" data-k="both">Combined</button></div></div>
+    <div class="seg" id="rkSeg"><button type="button" data-k="me" class="on">Mine</button><button type="button" data-k="both">Combined</button></div></div>
   <ol class="rk" id="rk"></ol>
   <p class="sealed" id="rkNote"></p>
 </section>
@@ -201,7 +202,7 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 .bars .lbl button{background:none;border:0;padding:0;font-weight:800;text-align:left}
 .bar{height:8px;border-radius:4px;background:var(--p2);position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:4px}
-.bar.c1 i{background:var(--c1)}.bar.c2 i{background:var(--c2)}
+.bar.c1 i{background:var(--c1)}.bar.c2 i{background:var(--c2)}.bar.c3 i{background:var(--c3)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bd{border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:14px;background:var(--p2)}
 .bd.off{opacity:.5}
@@ -221,7 +222,7 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
       <p class="pace mu" id="finish" style="margin:14px 0 0"></p>
     </div>
   </div>
-  <div class="h2row" style="margin-top:36px"><h2>Head to head</h2></div>
+  <div class="h2row" style="margin-top:36px"><h2>Head to head</h2><div class="seg" id="vsSeg" aria-label="Compare with"></div></div>
   <div class="vs">
     <div class="card simp"><h2 style="font-size:24px">Simpatico meter</h2><div class="big" id="simp">—</div><p id="simpQ">Rate a few of the same episodes to find out.</p></div>
     <div class="card"><h2 style="font-size:24px;margin-bottom:12px">The tale of the tape</h2><div class="kv" id="tape"></div></div>
@@ -258,7 +259,8 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 textarea{width:100%;min-height:110px;resize:vertical}
 .act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .theirs{margin-top:22px;padding:16px;border-radius:14px;background:var(--p2);border:1px dashed var(--ln)}
-.theirs.open{border-style:solid;border-color:var(--c2)}
+.theirs.open{border-style:solid;border-color:var(--ln)}
+.take+.take{margin-top:16px;padding-top:16px;border-top:1px solid var(--ln)}
 .theirs.me2{border-color:var(--c1)}
 .env{font-family:var(--ty);color:var(--mu)}
 .theirs blockquote{margin:10px 0 0;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -294,7 +296,7 @@ footer .wrap{display:grid;gap:4px}
     <div class="theirs" id="theirs"></div>
   </div>
 </div>
-<div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button></div></div></div>
+<div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button><button class="btn" type="button" data-p="emily">Emily</button></div></div></div>
 <style>
 .fx{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center;padding:20px;overflow:hidden}
 .fx.on{display:flex}
@@ -314,7 +316,7 @@ footer .wrap{display:grid;gap:4px}
 .fxcard .ep{font-size:15px;color:var(--mu)}
 .fxcard .bigst{font-size:40px;letter-spacing:4px;justify-self:start}
 .fxcard blockquote{margin:0;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid var(--ln);padding-left:12px}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;font-size:14px}
 .cmp div{background:var(--p2);border-radius:12px;padding:10px 12px}
 .cmp b{display:block;font-size:13px;color:var(--mu);font-weight:600;margin-bottom:4px}
 .fxcard .btns{display:grid;gap:10px}
@@ -325,7 +327,7 @@ footer .wrap{display:grid;gap:4px}
   <div class="fxcard" id="fxcard"></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.3</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.4</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -490,7 +492,12 @@ const CAT={SP:'Space & aliens',TT:'Time travel',DE:'Death & the afterlife',WI:'D
 const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
 const EP=RAW.split('\n').map((l,i)=>{const[s,e,d,t,w,tg,syn]=l.split('|');const[dd,mm,yy]=d.split(' ');return{id:`s${s}e${e}`,n:i+1,s:+s,e:+e,air:new Date(1900+ +yy,MON[mm],+dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),title:t.replace(/^!/,''),classic:t[0]==='!',w,tags:tg.split(','),syn}});
 const BY=Object.fromEntries(EP.map(e=>[e.id,e]));
-const P={collin:{name:'Collin',c:'c1'},austin:{name:'Austin',c:'c2'}};
+const P={collin:{name:'Collin',c:'c1'},austin:{name:'Austin',c:'c2'},emily:{name:'Emily',c:'c3'}};
+const ALL=Object.keys(P);
+const nm=p=>P[p].name,tag=p=>`<span class="${P[p].c}">${P[p].name}</span>`;
+const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+// weekly pace follows the second-furthest viewer, so one person catching up doesn't stall the group (with 2 viewers this is just the slower one)
+const second=a=>[...a].sort((x,y)=>y-x)[Math.min(1,a.length-1)];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -502,7 +509,7 @@ const fmt=s=>pd(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const starHTML=(r,c='')=>`<span class="st ${c}" aria-label="${r} of 5 stars"><i style="width:${(r||0)/5*100}%"></i></span>`;
 const TW={called:'Called the twist',blind:'Blindsided',none:'No real twist'};
 
-let me=null,them=null,R={},S={goal:3,start:ymd(wkStart(new Date()))};
+let me=null,others=[],vs=null,R={},S={goal:3,start:ymd(wkStart(new Date()))};
 let view='week',cat='',rkMode='me',cur=null,draft=null;
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 
@@ -513,7 +520,12 @@ const canSee=id=>rated(me,id);
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)}
 function banner(t){const b=$('banner');b.textContent=t||'';b.classList.toggle('on',!!t)}
 
-function setMe(p){me=p;them=p==='collin'?'austin':'collin';ls.set('tz-me',p);$('meName').textContent=P[p].name;$('meName').className=P[p].c;$('pickme').classList.remove('on');document.querySelectorAll('[data-k=them]').forEach(b=>b.textContent=P[them].name+"'s");renderAll()}
+function setMe(p){me=p;others=ALL.filter(x=>x!==p);ls.set('tz-me',p);$('meName').textContent=P[p].name;$('meName').className=P[p].c;$('pickme').classList.remove('on');
+  if(!others.includes(vs))vs=others.includes(ls.get('tz-vs'))?ls.get('tz-vs'):others[0];
+  if(rkMode!=='me'&&rkMode!=='both'&&!others.includes(rkMode))rkMode='me';
+  $('rkSeg').innerHTML=[['me','Mine'],...others.map(o=>[o,nm(o)+"'s"]),['both','Combined']].map(([k,t])=>`<button type="button" data-k="${k}" class="${rkMode===k?'on':''}">${t}</button>`).join('');
+  paintVsSeg();renderAll()}
+function paintVsSeg(){$('vsSeg').innerHTML=others.map(o=>`<button type="button" data-vs="${o}" class="${vs===o?'on':''}">vs ${nm(o)}</button>`).join('')}
 
 /* ---------- data (Netlify function + Blobs) ---------- */
 const API='/api/zone';
@@ -537,69 +549,69 @@ async function putSettings(){renderAll();try{await send('PUT',{type:'settings',d
 const logs=p=>Object.values(R).filter(x=>x.player===p);
 function weekCount(p,ws){const a=+ws,b=a+7*DAY;return logs(p).filter(x=>{const t=+pd(x.watchedAt);return t>=a&&t<b}).length}
 function streak(p){let ws=wkStart(new Date()),n=0;if(weekCount(p,ws)<S.goal)ws=new Date(+ws-7*DAY);while(weekCount(p,ws)>=S.goal&&n<300){n++;ws=new Date(+ws-7*DAY)}return n}
-const mutual=()=>EP.filter(e=>rated(me,e.id)&&rated(them,e.id));
+const mutual=(o=vs)=>EP.filter(e=>rated(me,e.id)&&rated(o,e.id));
 
 /* ---------- week ---------- */
 function pos(p){const i=EP.findIndex(e=>!rv(p,e.id));return i<0?156:i}
 function startPos(p,ws){return Math.min(pos(p),logs(p).filter(x=>+pd(x.watchedAt)<+ws).length)}
-function plan(){const ws=wkStart(new Date()),team=Math.min(startPos(me,ws),startPos(them,ws));return{ws,team,slate:EP.slice(team,team+S.goal)}}
+function plan(){const ws=wkStart(new Date()),team=second(ALL.map(p=>startPos(p,ws)));return{ws,team,slate:EP.slice(team,team+S.goal)}}
 const facts=e=>`<dl class="facts"><dt>Written by</dt><dd>${esc(e.w)}</dd><dt>Category</dt><dd>${e.tags.map(k=>CAT[k]).join(', ')}</dd><dt>Classic</dt><dd>${e.classic?'<span class="cl-yes">Yes, a must-see</span>':'No'}</dd><dt>Aired</dt><dd>${e.air}${e.s===4?' · hour-long':''}</dd></dl>`;
 const lbl=e=>`S${e.s} E${e.e}`;
 function renderWeek(){if(!me)return;
   const {ws,team,slate}=plan(),we=new Date(+ws+6*DAY);
   $('wkRange').textContent=`${ws.toLocaleDateString('en-US',{month:'short',day:'numeric'})}–${we.getMonth()===ws.getMonth()?we.getDate():we.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`+(slate.length?` · #${slate[0].n}–${slate[slate.length-1].n}`:'');
-    const g=pos(me)-pos(them);
-  $('wkPlayers').innerHTML=[me,them].map(p=>{const done=slate.filter(e=>rv(p,e.id)).length;
+  $('wkPlayers').innerHTML=[me,...others].map(p=>{const done=slate.filter(e=>rv(p,e.id)).length;
     return `<div class="pr ${P[p].c}"><b class="${P[p].c}">${P[p].name}</b><div class="goalbar">${slate.map(e=>`<span class="${rv(p,e.id)?'f':''}"></span>`).join('')}</div><span class="n">${done}/${slate.length}</span></div>`}).join('')+
-    `<p class="gap">${g===0?`You're even at ${pos(me)} of 156`:g>0?`You're ${g} ahead of ${P[them].name} · ${pos(me)} of 156`:`${P[them].name} is ${-g} ahead · you're at ${pos(me)} of 156`}</p>`;
+    `<p class="gap">You're at ${pos(me)} of 156 · ${others.map(o=>{const g=pos(me)-pos(o);return g===0?`even with ${nm(o)}`:g>0?`${g} ahead of ${nm(o)}`:`${-g} behind ${nm(o)}`}).join(' · ')}</p>`;
   // my list: anything earlier I skipped, then slate, then optional bonus
   const back=EP.slice(0,team).filter(e=>!rv(me,e.id)),todo=slate.filter(e=>!rv(me,e.id));
   let items=[...back.map(e=>[e,'Catch up']),...todo.map(e=>[e,'This week'])];
   let note='';
   if(!items.length&&slate.length){const nxt=EP.slice(pos(me)).filter(e=>!rv(me,e.id)).slice(0,S.goal);items=nxt.map(e=>[e,'Bonus']);
-    note=pos(me)>pos(them)?`You're done for the week. ${P[them].name} is catching up; the bonus episodes are optional.`:"You're done for the week. Get ahead if you feel like it; next week's slate will start from wherever you both land."}
+    const behind=others.filter(o=>pos(o)<pos(me));
+    note=behind.length?`You're done for the week. ${and(behind.map(nm))} ${behind.length>1?'are':'is'} catching up; the bonus episodes are optional.`:"You're done for the week. Get ahead if you feel like it; next week's slate will start from wherever everyone lands."}
   else if(back.length)note=`You skipped ${back.length} earlier episode${back.length>1?'s':''}, listed first.`;
   
   $('slateNote').textContent=note;
   const [hx,ht]=items[0]||[];
-  if(hx){const t=rv(them,hx.id),mine=slate.filter(e=>rv(me,e.id)).length,theirs=slate.filter(e=>rv(them,e.id)).length;
-    $('hero').innerHTML=`<article class="tcard"><div class="in"><div class="top"><span><span class="no">No. ${hx.n}</span> <span class="se">&nbsp;S${hx.s} · E${hx.e}</span></span><span class="tagw ${ht==='Bonus'?'b':''}">${ht==='This week'?'Up next':ht}</span></div><h2>${esc(hx.title)}</h2>${facts(hx)}<p class="s">${esc(hx.syn)}</p><div class="act2"><button class="btn" type="button" data-ep="${hx.id}">I watched it · log &amp; rate</button><div class="foot"><span>${t?`<span class="${P[them].c}">${P[them].name}</span> watched${t.rating?' · sealed':''}`:`${P[them].name}: not yet`}</span><span>Week: <span class="${P[me].c}">${mine}/${slate.length}</span> · <span class="${P[them].c}">${theirs}/${slate.length}</span></span></div></div></div></article>`}
+  if(hx){const cnt=p=>slate.filter(e=>rv(p,e.id)).length;
+    $('hero').innerHTML=`<article class="tcard"><div class="in"><div class="top"><span><span class="no">No. ${hx.n}</span> <span class="se">&nbsp;S${hx.s} · E${hx.e}</span></span><span class="tagw ${ht==='Bonus'?'b':''}">${ht==='This week'?'Up next':ht}</span></div><h2>${esc(hx.title)}</h2>${facts(hx)}<p class="s">${esc(hx.syn)}</p><div class="act2"><button class="btn" type="button" data-ep="${hx.id}">I watched it · log &amp; rate</button><div class="foot"><span>${others.map(o=>{const t=rv(o,hx.id);return t?`${tag(o)} watched${t.rating?' (sealed)':''}`:`${nm(o)}: not yet`}).join(' · ')}</span><span>Week: ${[me,...others].map(p=>`<span class="${P[p].c}">${cnt(p)}/${slate.length}</span>`).join(' · ')}</span></div></div></div></article>`}
   else $('hero').innerHTML=`<article class="tcard"><div class="in"><h2>The end of the line</h2><p class="s">You've watched all 156. Rod Serling tips his cigarette to you.</p></div></article>`;
   const rest=items.slice(1);
-  $('queue').innerHTML=rest.length?`<div class="upn"><h3>Also on deck</h3>${rest.map(([e,t])=>`<button type="button" data-ep="${e.id}"><span class="n">#${e.n}</span><b>${esc(e.title)}</b>${t!=='This week'?`<span class="tagw ${t==='Bonus'?'b':''}">${t}</span>`:rv(them,e.id)?`<span class="${P[them].c}" style="font-size:13px">${P[them].name} ✓</span>`:'<span></span>'}</button>`).join('')}</div>`:'';
+  $('queue').innerHTML=rest.length?`<div class="upn"><h3>Also on deck</h3>${rest.map(([e,t])=>`<button type="button" data-ep="${e.id}"><span class="n">#${e.n}</span><b>${esc(e.title)}</b>${t!=='This week'?`<span class="tagw ${t==='Bonus'?'b':''}">${t}</span>`:`<span style="font-size:13px">${others.filter(o=>rv(o,e.id)).map(o=>`<span class="${P[o].c}">${nm(o)} ✓</span>`).join(' ')}</span>`}</button>`).join('')}</div>`:'';
   const f=Object.values(R).filter(x=>x.watchedAt).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,5);
   $('feed').innerHTML=f.length?f.map(x=>{const e=BY[x.ep];if(!e)return'';const mine=x.player===me,show=mine||canSee(x.ep);
     return `<li><span class="${P[x.player].c}" style="font-weight:800">${P[x.player].name}</span><span class="mu">watched</span><button type="button" data-ep="${e.id}">${esc(e.title)}</button>${x.rating?(show?starHTML(x.rating,P[x.player].c):'<span class="chip">rating sealed</span>'):''}<span class="mu" style="margin-left:auto;font-size:14px">${fmt(x.watchedAt)}</span></li>`}).join(''):'<li class="mu">Nothing logged yet. Start with episode 1, Where Is Everybody?</li>';
   $('goal').textContent=S.goal;if(document.activeElement!==$('start'))$('start').value=S.start;
-  const weeks=Math.max(1,Math.floor((+ws-+wkStart(pd(S.start)))/(7*DAY))+1),lo=Math.min(156,(weeks-1)*S.goal),hi=Math.min(156,weeks*S.goal),both=Math.min(pos(me),pos(them)),d=both>hi?both-hi:both<lo?both-lo:0;
+  const weeks=Math.max(1,Math.floor((+ws-+wkStart(pd(S.start)))/(7*DAY))+1),lo=Math.min(156,(weeks-1)*S.goal),hi=Math.min(156,weeks*S.goal),both=second(ALL.map(pos)),d=both>hi?both-hi:both<lo?both-lo:0;
   const rem=156-team,wk=Math.ceil(rem/S.goal),fin=new Date(+ws+(wk*7-1)*DAY);
-  $('finish').textContent=rem?`At ${S.goal} a week from where you both are, you'll finish all 156 around ${fin.toLocaleDateString('en-US',{month:'long',year:'numeric'})} (${wk} week${wk>1?'s':''}). `+(d>0?`You're ${d} ahead of the original plan.`:d<0?`You're ${-d} behind the original plan, so the finish date moved back. No big deal.`:'On track with the original plan.'):'You both finished the whole run. Rod would be proud.';
+  $('finish').textContent=rem?`At ${S.goal} a week from where the group is, you'll finish all 156 around ${fin.toLocaleDateString('en-US',{month:'long',year:'numeric'})} (${wk} week${wk>1?'s':''}). `+(d>0?`You're ${d} ahead of the original plan.`:d<0?`You're ${-d} behind the original plan, so the finish date moved back. No big deal.`:'On track with the original plan.'):'The group finished the whole run. Rod would be proud.';
 }
 
 /* ---------- catalog ---------- */
 function renderCats(){const n=k=>EP.filter(e=>e.tags.includes(k)).length;
   $('cats').innerHTML=`<button type="button" data-c="" class="${cat?'':'on'}">All 156</button>`+Object.entries(CAT).map(([k,v])=>`<button type="button" data-c="${k}" class="${cat===k?'on':''}">${v}<em>${n(k)}</em></button>`).join('')}
-function avg(id){const a=rv(me,id)?.rating,b=rv(them,id)?.rating;return a&&b?(a+b)/2:0}
+function avg(id){if(!rated(me,id))return 0;const v=ALL.map(p=>rv(p,id)?.rating).filter(Boolean);return v.length>1?v.reduce((a,b)=>a+b,0)/v.length:0}
 function renderCatalog(){if(!me)return;
   const q=$('q').value.trim().toLowerCase(),se=$('fSeason').value,st=$('fStatus').value,so=$('fSort').value;
   let L=EP.filter(e=>(!cat||e.tags.includes(cat))&&(!se||e.s==+se)&&(!q||(e.title+' '+e.w+' '+e.syn).toLowerCase().includes(q)));
-  L=L.filter(e=>{const m=!!rv(me,e.id),t=!!rv(them,e.id);return !st||(st==='todo'&&!m)||(st==='mine'&&m)||(st==='wait'&&t&&!m)||(st==='both'&&m&&t)||(st==='classic'&&e.classic)});
+  L=L.filter(e=>{const m=!!rv(me,e.id),t=others.some(o=>rv(o,e.id)),all=others.every(o=>rv(o,e.id));return !st||(st==='todo'&&!m)||(st==='mine'&&m)||(st==='wait'&&t&&!m)||(st==='both'&&m&&all)||(st==='classic'&&e.classic)});
   if(so==='mine')L.sort((a,b)=>(rv(me,b.id)?.rating||0)-(rv(me,a.id)?.rating||0)||a.n-b.n);
   if(so==='avg')L.sort((a,b)=>avg(b.id)-avg(a.id)||a.n-b.n);
   if(so==='title')L.sort((a,b)=>a.title.replace(/^The /,'').localeCompare(b.title.replace(/^The /,'')));
   $('count').textContent=`${L.length} episode${L.length===1?'':'s'}`+(cat?` in ${CAT[cat]}`:'');
-  $('list').innerHTML=L.map(e=>{const m=rv(me,e.id),t=rv(them,e.id);
-    return `<button class="row" type="button" data-ep="${e.id}"><span class="n">${e.s}×${pad(e.e)}</span><span><div class="t">${esc(e.title)}${e.classic?'<span class="cl">classic</span>':''}</div><div class="m">${e.air} · ${CAT[e.tags[0]]}</div></span><span class="r"><span class="dots" aria-label="${m?'You watched':'You have not watched'}, ${t?P[them].name+' watched':P[them].name+' has not watched'}"><span class="dot ${m?P[me].c:''}" title="${P[me].name}"></span><span class="dot ${t?P[them].c:''}" title="${P[them].name}"></span></span>${m&&m.rating?starHTML(m.rating,P[me].c):''}</span></button>`}).join('')||'<p class="mu" style="padding:16px 0">No episodes in this corner of the Zone. Try another filter.</p>';
+  $('list').innerHTML=L.map(e=>{const m=rv(me,e.id);
+    return `<button class="row" type="button" data-ep="${e.id}"><span class="n">${e.s}×${pad(e.e)}</span><span><div class="t">${esc(e.title)}${e.classic?'<span class="cl">classic</span>':''}</div><div class="m">${e.air} · ${CAT[e.tags[0]]}</div></span><span class="r"><span class="dots" aria-label="${m?'You watched':'You have not watched'}, ${others.map(o=>nm(o)+(rv(o,e.id)?' watched':' has not watched')).join(', ')}">${[me,...others].map(p=>`<span class="dot ${rv(p,e.id)?P[p].c:''}" title="${nm(p)}"></span>`).join('')}</span>${m&&m.rating?starHTML(m.rating,P[me].c):''}</span></button>`}).join('')||'<p class="mu" style="padding:16px 0">No episodes in this corner of the Zone. Try another filter.</p>';
 }
 
 /* ---------- rankings ---------- */
 function renderRank(){if(!me)return;
   let L,note='';
   if(rkMode==='me'){L=EP.filter(e=>rated(me,e.id)).map(e=>({e,r:rv(me,e.id).rating,c:P[me].c}));$('rkTitle').textContent='My rankings';const u=logs(me).filter(x=>!x.rating).length;if(u)note=`${u} watched but unrated.`}
-  else if(rkMode==='them'){const all=EP.filter(e=>rated(them,e.id));L=all.filter(e=>canSee(e.id)).map(e=>({e,r:rv(them,e.id).rating,c:P[them].c}));$('rkTitle').textContent=P[them].name+"'s rankings";const sealed=all.length-L.length;if(sealed)note=`${sealed} more of ${P[them].name}'s ratings are sealed until you log those episodes.`}
-  else{L=mutual().map(e=>({e,r:avg(e.id),a:rv(me,e.id).rating,b:rv(them,e.id).rating}));$('rkTitle').textContent='Combined rankings'}
+  else if(rkMode!=='both'){const o=rkMode,all=EP.filter(e=>rated(o,e.id));L=all.filter(e=>canSee(e.id)).map(e=>({e,r:rv(o,e.id).rating,c:P[o].c}));$('rkTitle').textContent=nm(o)+"'s rankings";const sealed=all.length-L.length;if(sealed)note=`${sealed} more of ${nm(o)}'s ratings are sealed until you log those episodes.`}
+  else{L=EP.filter(e=>avg(e.id)).map(e=>({e,r:avg(e.id),parts:ALL.filter(p=>rated(p,e.id)).map(p=>`${nm(p)} ${rv(p,e.id).rating}`).join(' · ')}));$('rkTitle').textContent='Combined rankings';if(L.length)note="Averages everyone who's rated each episode you've rated."}
   L.sort((x,y)=>y.r-x.r||x.e.n-y.e.n);
-  $('rk').innerHTML=L.map(x=>`<li><span><button type="button" data-ep="${x.e.id}">${esc(x.e.title)}</button><div class="sub">S${x.e.s} E${x.e.e} · ${x.e.air}${x.a?` · ${P[me].name} ${x.a} · ${P[them].name} ${x.b}`:''}</div></span>${starHTML(x.r,x.c||'')}</li>`).join('');
+  $('rk').innerHTML=L.map(x=>`<li><span><button type="button" data-ep="${x.e.id}">${esc(x.e.title)}</button><div class="sub">S${x.e.s} E${x.e.e} · ${x.e.air}${x.parts?` · ${x.parts}`:''}</div></span>${starHTML(x.r,x.c||'')}</li>`).join('');
   $('rkNote').textContent=L.length?note:(note||'Nothing ranked yet. Log and rate some episodes to build the list.');
 }
 
@@ -614,7 +626,7 @@ function badges(p){const L=logs(p),ids=new Set(L.map(x=>x.ep)),n=ids.size;
     ['Canon complete',`Every classic (${cls}/${clT})`,cls>=clT],['Twist psychic',`Call 10 twists (${called})`,called>=10],['Steady signal','3-week streak',streak(p)>=3],
     ...seasons.map(s=>[`Season ${s} complete`,'Every episode',true])]}
 function renderVersus(){if(!me)return;
-  const M=mutual();
+  const them=vs,M=mutual(them);
   if(M.length){const d=M.reduce((a,e)=>a+Math.abs(rv(me,e.id).rating-rv(them,e.id).rating),0)/M.length,s=Math.round(100*(1-d/4.75));
     $('simp').textContent=s+'%';$('simpQ').textContent=s>=90?'Practically the same person. Check for a mirror double.':s>=75?'Kindred spirits on the same wavelength.':s>=60?'Mostly in sync, with a few rogue transmissions.':'Two people from parallel dimensions.'}
   else{$('simp').textContent='—';$('simpQ').textContent='Rate a few of the same episodes to find out.'}
@@ -625,27 +637,28 @@ function renderVersus(){if(!me)return;
     [['Episodes logged',logs(me).length,logs(them).length],['Avg rating, shared eps',ma,ta],['Twists called, shared eps',cm,ct],['Current streak (weeks)',streak(me),streak(them)]].map(r=>`<span>${r[0]}</span><b>${r[1]}</b><b>${r[2]}</b>`).join('')+
     `<span>Shared episodes</span><b style="grid-column:span 2">${M.length}</b><span>Identical ratings</span><b style="grid-column:span 2">${same}</b>`;
   const D=M.map(e=>({e,a:rv(me,e.id).rating,b:rv(them,e.id).rating})).sort((x,y)=>Math.abs(y.a-y.b)-Math.abs(x.a-x.b)).filter(x=>x.a!==x.b).slice(0,5);
-  $('dis').innerHTML=D.length?D.map(x=>`<div class="b"><div class="lbl"><button type="button" data-ep="${x.e.id}">${esc(x.e.title)}</button><span class="mu">${Math.abs(x.a-x.b)} stars apart</span></div><div class="bar c1"><i style="width:${x.a*20}%"></i></div><div class="bar c2"><i style="width:${x.b*20}%"></i></div></div>`).join(''):'<p class="mu" style="margin:0">No disagreements yet. Suspiciously harmonious.</p>';
+  $('dis').innerHTML=D.length?D.map(x=>`<div class="b"><div class="lbl"><button type="button" data-ep="${x.e.id}">${esc(x.e.title)}</button><span class="mu">${Math.abs(x.a-x.b)} stars apart</span></div><div class="bar ${P[me].c}"><i style="width:${x.a*20}%"></i></div><div class="bar ${P[them].c}"><i style="width:${x.b*20}%"></i></div></div>`).join(''):'<p class="mu" style="margin:0">No disagreements yet. Suspiciously harmonious.</p>';
   const C=Object.keys(CAT).map(k=>{const E=M.filter(e=>e.tags.includes(k));if(!E.length)return null;return{k,n:E.length,a:E.reduce((s,e)=>s+rv(me,e.id).rating,0)/E.length,b:E.reduce((s,e)=>s+rv(them,e.id).rating,0)/E.length}}).filter(Boolean).sort((x,y)=>(y.a+y.b)-(x.a+x.b));
-  $('dims').innerHTML=C.length?C.map(x=>`<div class="b"><div class="lbl"><span style="font-weight:800">${CAT[x.k]}</span><span class="mu">${x.n} shared · <span class="${P[me].c}">${x.a.toFixed(1)}</span> / <span class="${P[them].c}">${x.b.toFixed(1)}</span></span></div><div class="bar c1"><i style="width:${x.a*20}%"></i></div><div class="bar c2"><i style="width:${x.b*20}%"></i></div></div>`).join(''):'<p class="mu" style="margin:0">Shows up once you have both rated the same episodes.</p>';
-  $('badges').innerHTML=[me,them].map(p=>{const B=badges(p);return `<div class="card"><h3 class="${P[p].c}" style="font-size:26px">${P[p].name} <span class="mu" style="font-size:16px;font-family:Archivo">${B.filter(b=>b[2]).length} earned</span></h3><div class="badges">${B.map(b=>`<div class="bd ${b[2]?'':'off'}"><b>${b[0]}</b>${b[1]}</div>`).join('')}</div></div>`}).join('');
+  $('dims').innerHTML=C.length?C.map(x=>`<div class="b"><div class="lbl"><span style="font-weight:800">${CAT[x.k]}</span><span class="mu">${x.n} shared · <span class="${P[me].c}">${x.a.toFixed(1)}</span> / <span class="${P[them].c}">${x.b.toFixed(1)}</span></span></div><div class="bar ${P[me].c}"><i style="width:${x.a*20}%"></i></div><div class="bar ${P[them].c}"><i style="width:${x.b*20}%"></i></div></div>`).join(''):'<p class="mu" style="margin:0">Shows up once you have both rated the same episodes.</p>';
+  $('badges').innerHTML=[me,...others].map(p=>{const B=badges(p);return `<div class="card"><h3 class="${P[p].c}" style="font-size:26px">${P[p].name} <span class="mu" style="font-size:16px;font-family:Archivo">${B.filter(b=>b[2]).length} earned</span></h3><div class="badges">${B.map(b=>`<div class="bd ${b[2]?'':'off'}"><b>${b[0]}</b>${b[1]}</div>`).join('')}</div></div>`}).join('');
 }
 
 /* ---------- episode sheet ---------- */
 function paintDraft(){const r=draft.rating||0;$('starIn').querySelector('i').style.width=r/5*100+'%';$('starIn').setAttribute('aria-valuenow',r);
   $('starTxt').textContent=r?`${r} star${r===1?'':'s'}`:'Slide your finger across the stars. Quarter stars count.';
   document.querySelectorAll('#twist button').forEach(b=>b.classList.toggle('on',b.dataset.v===draft.twist));}
-function refreshTheirs(){if(!cur)return;const e=cur,t=rv(them,e.id),m=rv(me,e.id),box=$('theirs'),nm=P[them].name;
-  $('epStatus').innerHTML=[me,them].map(p=>{const x=rv(p,e.id);return `<span><b class="${P[p].c}">${P[p].name}</b> ${x?'watched '+fmt(x.watchedAt):'<span class="mu">not yet</span>'}</span>`}).join('');
+function refreshTheirs(){if(!cur)return;const e=cur,m=rv(me,e.id),box=$('theirs');
+  $('epStatus').innerHTML=[me,...others].map(p=>{const x=rv(p,e.id);return `<span><b class="${P[p].c}">${P[p].name}</b> ${x?'watched '+fmt(x.watchedAt):'<span class="mu">not yet</span>'}</span>`}).join('');
   $('del').style.display=m?'':'none';
   const skipped=EP.slice(0,e.n-1).filter(x=>!rv(me,x.id)).length;if(!m&&skipped)$('epStatus').insertAdjacentHTML('beforeend',`<span class="mu">Heads up: you have ${skipped} earlier episode${skipped>1?'s':''} unwatched</span>`);
-  box.className='theirs';
-  if(!t){box.innerHTML=`<h3>${nm}'s take</h3><p class="env">${nm} hasn't entered this dimension yet.</p>`;return}
-  if(!t.rating){box.innerHTML=`<h3>${nm}'s take</h3><p class="env">${nm} watched this ${fmt(t.watchedAt)} but hasn't rated it yet.</p>`;return}
-  if(!canSee(e.id)){box.innerHTML=`<h3>${nm}'s take</h3><p class="env">Sealed. ${nm} logged this on ${fmt(t.watchedAt)}. Save your own rating to break the seal.</p>`;return}
-  const gap=Math.abs(t.rating-m.rating);
-  box.className='theirs open reveal';
-  box.innerHTML=`<h3>${nm}'s take</h3><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">${starHTML(t.rating,P[them].c)}${t.twist?`<span class="chip">${TW[t.twist]}</span>`:''}<span class="mu" style="font-size:13px">${gap===0?'You agree exactly.':gap+' star'+(gap===1?'':'s')+' apart'}</span></div>${t.comment?`<blockquote>${esc(t.comment)}</blockquote>`:'<p class="mu" style="margin:8px 0 0">No written review.</p>'}`}
+  let open=false;
+  box.innerHTML=others.map(o=>{const t=rv(o,e.id),n=nm(o),h=`<h3 class="${P[o].c}">${n}'s take</h3>`;
+  if(!t)return `<div class="take">${h}<p class="env">${n} hasn't entered this dimension yet.</p></div>`;
+  if(!t.rating)return `<div class="take">${h}<p class="env">${n} watched this ${fmt(t.watchedAt)} but hasn't rated it yet.</p></div>`;
+  if(!canSee(e.id))return `<div class="take">${h}<p class="env">Sealed. ${n} logged this on ${fmt(t.watchedAt)}. Save your own rating to break the seal.</p></div>`;
+  const gap=Math.abs(t.rating-m.rating);open=true;
+  return `<div class="take">${h}<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">${starHTML(t.rating,P[o].c)}${t.twist?`<span class="chip">${TW[t.twist]}</span>`:''}<span class="mu" style="font-size:13px">${gap===0?'You agree exactly.':gap+' star'+(gap===1?'':'s')+' apart'}</span></div>${t.comment?`<blockquote>${esc(t.comment)}</blockquote>`:'<p class="mu" style="margin:8px 0 0">No written review.</p>'}</div>`}).join('');
+  box.className='theirs'+(open?' open reveal':'')}
 function openEp(id,d){const e=BY[id];if(!e||!me)return;cur=e;const m=rv(me,id);
   draft=d||{rating:m?.rating||0,twist:m?.twist||'',watchedAt:m?.watchedAt||ymd(new Date()),comment:m?.comment||''};
   $('epKick').textContent=`Season ${e.s}, episode ${e.e} · #${e.n} of 156`;
@@ -654,16 +667,22 @@ function openEp(id,d){const e=BY[id];if(!e||!me)return;cur=e;const m=rv(me,id);
   $('epSyn').textContent=e.syn;$('wdate').value=draft.watchedAt;$('cmt').value=draft.comment;
   paintDraft();refreshTheirs();$('ov').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>$('close').focus(),30)}
 function closeEp(){cur=null;draft=null;$('ov').classList.remove('on');document.body.style.overflow=''}
-function save(){if(!cur)return;const id=cur.id,key=me+'_'+id,wasSealed=rated(them,id)&&!canSee(id);
+function save(){if(!cur)return;const id=cur.id,key=me+'_'+id;
   draft.comment=$('cmt').value;draft.watchedAt=$('wdate').value||ymd(new Date());
   putReview(key,{key,player:me,ep:id,rating:draft.rating||0,twist:draft.twist||'',comment:draft.comment.slice(0,4000),watchedAt:draft.watchedAt,updatedAt:Date.now()});
   refreshTheirs();if(draft.rating)reveal(id);else toast('Marked watched. Add a rating to unseal theirs.')}
-function reveal(id){const e=BY[id],m=rv(me,id),t=rv(them,id),nm=P[them].name,fx=$('fx');
+function reveal(id){const e=BY[id],m=rv(me,id),fx=$('fx');
   const mine=`<div><b>You</b>${starHTML(m.rating,P[me].c)} ${m.rating}</div>`;
+  const got=others.filter(o=>rv(o,id)?.rating),pend=others.filter(o=>!rv(o,id)?.rating);
+  const pendTxt=pend.map(o=>rv(o,id)?`${nm(o)} watched this but hasn't rated it yet.`:`${nm(o)} hasn't logged this one yet.`).join(' ');
   let body;
-  if(t&&t.rating){const gap=Math.abs(t.rating-m.rating);
-    body=`<div class="kick">${gap===0?'Perfect agreement':gap>=2?'Total disagreement':gap+' star'+(gap===1?'':'s')+' apart'}</div><h2 class="${P[them].c}">${nm}'s take</h2><div class="ep">No. ${e.n} · ${esc(e.title)}</div><span class="st bigst ${P[them].c}"><i style="width:${t.rating/5*100}%"></i></span>${t.twist?`<span class="chip" style="justify-self:start">${TW[t.twist]}</span>`:''}${t.comment?`<blockquote>${esc(t.comment)}</blockquote>`:'<p class="mu" style="margin:0">No written review.</p>'}<div class="cmp">${mine}<div><b>${nm}</b>${starHTML(t.rating,P[them].c)} ${t.rating}</div></div>`}
-  else body=`<div class="kick">Logged</div><h2>You've crossed over</h2><div class="ep">No. ${e.n} · ${esc(e.title)}</div><span class="st bigst ${P[me].c}"><i style="width:${m.rating/5*100}%"></i></span><p style="margin:0">${t?`${nm} watched this but hasn't rated it yet.`:`${nm} hasn't logged this one yet.`} Their take unlocks the moment they do.</p>`;
+  if(got.length){const gaps=got.map(o=>Math.abs(rv(o,id).rating-m.rating)),mx=Math.max(...gaps),one=got.length===1;
+    const kick=mx===0?'Perfect agreement':mx>=2?'Total disagreement':one?mx+' star'+(mx===1?'':'s')+' apart':'Close, but not unanimous';
+    body=`<div class="kick">${kick}</div><h2 class="${one?P[got[0]].c:''}">${one?nm(got[0])+"'s take":'The verdicts are in'}</h2><div class="ep">No. ${e.n} · ${esc(e.title)}</div>`+
+      got.map(o=>{const t=rv(o,id);return `${one?'':`<b class="${P[o].c}" style="font-size:18px">${nm(o)}</b>`}<span class="st bigst ${P[o].c}"><i style="width:${t.rating/5*100}%"></i></span>${t.twist?`<span class="chip" style="justify-self:start">${TW[t.twist]}</span>`:''}${t.comment?`<blockquote>${esc(t.comment)}</blockquote>`:'<p class="mu" style="margin:0">No written review.</p>'}`}).join('')+
+      (pendTxt?`<p class="mu" style="margin:0">${pendTxt}</p>`:'')+
+      `<div class="cmp">${mine}${got.map(o=>`<div><b>${nm(o)}</b>${starHTML(rv(o,id).rating,P[o].c)} ${rv(o,id).rating}</div>`).join('')}</div>`}
+  else body=`<div class="kick">Logged</div><h2>You've crossed over</h2><div class="ep">No. ${e.n} · ${esc(e.title)}</div><span class="st bigst ${P[me].c}"><i style="width:${m.rating/5*100}%"></i></span><p style="margin:0">${pendTxt} Their take${others.length>1?'s unlock':' unlocks'} the moment they do.</p>`;
   $('fxcard').innerHTML=`<div class="in">${body}<div class="btns"><button class="btn" type="button" id="fxNext">Next episode</button><button class="btn ghost" type="button" id="fxBack">Back to this episode</button></div></div>`;
   fx.classList.remove('on');void fx.offsetWidth;fx.classList.add('on');
   $('fxNext').onclick=()=>{fx.classList.remove('on');closeEp();location.hash='#week';show('week');scrollTo(0,0)};
@@ -680,6 +699,7 @@ function renderAll(){if(!me)return;if(view==='week'||view==='versus')renderWeek(
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ep]');if(b){openEp(b.dataset.ep);return}
   const c=ev.target.closest('#cats [data-c]');if(c){cat=c.dataset.c;renderCats();renderCatalog();return}
   const k=ev.target.closest('#rkSeg [data-k]');if(k){rkMode=k.dataset.k;document.querySelectorAll('#rkSeg button').forEach(x=>x.classList.toggle('on',x===k));renderRank();return}
+  const v=ev.target.closest('#vsSeg [data-vs]');if(v){vs=v.dataset.vs;ls.set('tz-vs',vs);paintVsSeg();renderVersus();return}
   const p=ev.target.closest('#pickme [data-p]');if(p){setMe(p.dataset.p);return}
   const tw=ev.target.closest('#twist button');if(tw){draft.twist=draft.twist===tw.dataset.v?'':tw.dataset.v;paintDraft();return}
   if(ev.target.id==='toWait'){$('fStatus').value='wait'}
@@ -702,7 +722,7 @@ $('start').addEventListener('change',()=>{if($('start').value){S.start=$('start'
 $('swap').onclick=()=>$('pickme').classList.add('on');
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
-{const b=$('built');if(b&&b.textContent.includes('__BUILD'))b.textContent='Dec 16, 2026';}
+{const b=$('built');if(b&&b.textContent.includes('__BUILD'))b.textContent='Dec 17, 2026';}
 const H=self.claude?.hot;
 H?.snapshot(()=>({open:cur?.id||null,draft:draft?{...draft,comment:$('cmt').value}:null}));
 function boot(d){renderCats();const p=ls.get('tz-me');if(P[p])setMe(p);else $('pickme').classList.add('on');show(location.hash.slice(1));initDB();if(d&&d.open&&me)openEp(d.open,d.draft||undefined)}

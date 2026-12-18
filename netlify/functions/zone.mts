@@ -3,7 +3,7 @@ import type { Config } from "@netlify/functions"
 
 // One blob per review ("r/collin_s1e5"), plus "settings". No read-modify-write.
 const store = () => getStore({ name: "zone-log", consistency: "strong" })
-const KEY = /^(collin|austin)_s[1-5]e\d{1,2}$/
+const KEY = /^(collin|austin|emily)_s[1-5]e\d{1,2}$/
 const json = (b: unknown, status = 200) => Response.json(b, { status, headers: { "cache-control": "no-store" } })
 
 export default async (req: Request) => {
