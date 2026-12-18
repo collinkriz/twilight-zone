@@ -273,6 +273,11 @@ textarea{width:100%;min-height:110px;resize:vertical}
 @keyframes rv{from{opacity:0;filter:blur(8px)}}
 .toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--hi);color:#000;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
 .toast.on{opacity:1}
+.news{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);translate:-50% -140%;width:min(94vw,460px);display:flex;align-items:center;gap:10px;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:10px 10px 10px 14px;box-shadow:0 10px 30px #000a;z-index:45;transition:translate .3s ease;font-size:15px}
+.news.on{translate:-50% 0}
+.news .dot{flex:none}.news p{margin:0;flex:1;line-height:1.35}
+.news .go{background:var(--hi);color:#000;border:0;border-radius:9px;font-weight:800;padding:8px 12px;min-height:38px}
+.news .x{background:none;border:0;color:var(--mu);font-size:20px;width:34px;height:38px}
 .pickme{position:fixed;inset:0;background:var(--bg);z-index:40;display:none;align-items:center;justify-content:center;text-align:center;padding:20px}
 .pickme.on{display:flex}
 .pickme h2{font-size:clamp(34px,7vw,56px);margin-bottom:8px}
@@ -332,7 +337,8 @@ footer .wrap{display:grid;gap:4px}
   <div class="fxcard" id="fxcard"></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.8</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<div class="news" id="news" role="status" aria-live="polite"></div>
+<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.9</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -551,11 +557,23 @@ let pulling=false,again=false,okOnce=false;const pend={};
 async function pull(){if(pulling){again=true;return}pulling=true;again=false;
   try{const r=await fetch(API,{headers:hdr(),cache:'no-store'});if(r.status===401){locked();return}if(!r.ok)throw new Error('HTTP '+r.status);
     const j=await r.json();const n={};(j.reviews||[]).forEach(v=>{if(v&&v.key)n[v.key]=v});for(const k in pend){if(pend[k])n[k]=pend[k];else delete n[k]}R=n;if(j.settings)S=Object.assign({goal:3,start:S.start},j.settings);
-    okOnce=true;if(!$('pass'))banner('');ls.set('tz-cache',JSON.stringify({R,S}));renderAll();refreshTheirs()}
+    okOnce=true;if(!$('pass'))banner('');ls.set('tz-cache',JSON.stringify({R,S}));renderAll();refreshTheirs();checkNews()}
   catch(e){if(!okOnce){try{const c=JSON.parse(ls.get('tz-cache')||'{}');if(c.R){R=c.R;Object.assign(S,c.S||{});renderAll()}}catch{}}banner('Can\'t reach the shared log right now. Showing the last copy on this device.')}
   finally{pulling=false;if(again)pull()}}
 /* check for new reviews every 8s while the app is on screen (sheet open or not), and right away when you come back to it */
 function initDB(){pull();setInterval(()=>{if(!document.hidden)pull()},8000);const wake=()=>{if(!document.hidden)pull()};document.addEventListener('visibilitychange',wake);addEventListener('focus',wake);addEventListener('pageshow',wake);addEventListener('online',wake)}
+/* new-rating alert: shows when someone else rates an episode you haven't been told about; stays until you tap it */
+let newsEp=null;
+function checkNews(){if(!me)return;const k='tz-seen-'+me,fresh=Object.values(R).filter(v=>v.player!==me&&v.rating&&P[v.player]),top=Math.max(0,...fresh.map(v=>v.updatedAt||0));
+  const seen=+ls.get(k)||0;if(!seen){ls.set(k,top||Date.now());return}
+  const nw=fresh.filter(v=>(v.updatedAt||0)>seen).sort((a,b)=>b.updatedAt-a.updatedAt),el=$('news');
+  if(!nw.length){el.classList.remove('on');return}
+  const v=nw[0],e=BY[v.ep],who=[...new Set(nw.map(x=>x.player))],mine=rv(me,v.ep)?.rating;newsEp=v.ep;
+  const txt=nw.length===1?`<b class="${P[v.player].c}">${nm(v.player)}</b> rated <b>${esc(e.title)}</b>${mine?` · ${rnum(v.rating)}`:' · rate yours to see it'}`:`<b>${nw.length} new ratings</b> from ${who.map(o=>`<b class="${P[o].c}">${nm(o)}</b>`).join(' & ')} · latest: ${esc(e.title)}`;
+  el.innerHTML=`<span class="dot ${P[v.player].c}"></span><p>${txt}</p><button class="go" type="button" id="newsGo">See it</button><button class="x" type="button" id="newsX" aria-label="Dismiss">×</button>`;
+  el.classList.add('on');
+  const clear=()=>{ls.set(k,top);el.classList.remove('on')};
+  $('newsX').onclick=clear;$('newsGo').onclick=()=>{clear();if(cur&&cur.id!==newsEp)closeEp();if(!cur)openEp(newsEp)}}
 async function send(method,body,q=''){const r=await fetch(API+q,{method,headers:hdr(),body:body?JSON.stringify(body):undefined});if(r.status===401){locked();throw new Error('locked')}if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function putReview(key,obj){if(obj)R[key]=obj;else delete R[key];pend[key]=obj||null;renderAll();
   try{obj?await send('PUT',{type:'review',data:obj}):await send('DELETE',null,'?key='+encodeURIComponent(key));delete pend[key];await pull()}catch(e){if(e.message!=='locked')banner('Save failed ('+e.message+'). Check your connection and try again.')}}
