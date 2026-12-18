@@ -352,7 +352,7 @@ footer .wrap{display:grid;gap:4px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="news" id="news" role="status" aria-live="polite"></div>
-<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v3.1</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v3.2</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -522,7 +522,8 @@ const VIEWERS=[
   ['collin','Collin','#8fd4ff'],
   ['austin','Austin','#ff8a8a'],
   ['emily', 'Emily', '#ffd36e'],
-  // ['sam', 'Sam', '#9be59b'],   <- example fourth viewer: remove the // and change the name
+  ['katie', 'Katie', '#9be59b'],
+  // ['sam', 'Sam', '#c9a6ff'],   <- example next viewer: remove the // and change the name
 ];
 const P=Object.fromEntries(VIEWERS.map(([id,name])=>[id,{name,c:'v-'+id}]));
 const ALL=Object.keys(P);
