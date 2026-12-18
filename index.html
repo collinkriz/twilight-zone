@@ -70,6 +70,7 @@ section.v{display:none}section.v.on{display:block}
 .btn{background:var(--hi);color:#000;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:800}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ln)}
 .chip{display:inline-block;font-size:13px;border:1px solid var(--ln);border-radius:999px;padding:2px 9px;color:var(--mu);white-space:nowrap}
+.stw{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.stw .sn{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.stw.big{gap:14px;justify-self:start}.stw.big .sn{font-size:30px}
 .st{position:relative;display:inline-block;font-size:18px;line-height:1;letter-spacing:2px;color:#5a5a6c}
 .st::before{content:"★★★★★"}
 .st i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--hi);font-style:normal;white-space:nowrap}
@@ -331,7 +332,7 @@ footer .wrap{display:grid;gap:4px}
   <div class="fxcard" id="fxcard"></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.7</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.8</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -519,7 +520,8 @@ const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m|
 const wkStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
 const DAY=864e5;
 const fmt=s=>pd(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
-const starHTML=(r,c='')=>`<span class="st ${c}" aria-label="${r} of 5 stars"><i style="width:${(r||0)/5*100}%"></i></span>`;
+const rnum=r=>{r=+r||0;return Number.isInteger(r)?r.toFixed(1):String(r)};
+const starHTML=(r,c='',big='')=>`<span class="stw ${big}" aria-label="${rnum(r)} of 5 stars"><span class="st ${big?'bigst ':''}${c}" aria-hidden="true"><i style="width:${(r||0)/5*100}%"></i></span><b class="sn ${c}">${rnum(r)}</b></span>`;
 const TW={called:'Called the twist',blind:'Blindsided',none:'No real twist'};
 
 let me=null,others=[],vs=null,R={},S={goal:3,start:ymd(wkStart(new Date()))};
@@ -687,17 +689,17 @@ function save(){if(!cur)return;const id=cur.id,key=me+'_'+id;
   refreshTheirs();if(!rated){toast('Marked watched. Add a rating to unseal theirs.');return}
   Promise.race([done,new Promise(r=>setTimeout(r,2500))]).then(()=>{if(cur&&cur.id===id)reveal(id)})}
 function reveal(id){const e=BY[id],m=rv(me,id),fx=$('fx');
-  const mine=`<div><b>You</b>${starHTML(m.rating,P[me].c)} ${m.rating}</div>`;
+  const mine=`<div><b>You</b>${starHTML(m.rating,P[me].c)}</div>`;
   const got=others.filter(o=>rv(o,id)?.rating),pend=others.filter(o=>!rv(o,id)?.rating);
   const pendTxt=pend.map(o=>rv(o,id)?`${nm(o)} watched this but hasn't rated it yet.`:`${nm(o)} hasn't logged this one yet.`).join(' ');
   let body;
   if(got.length){const gaps=got.map(o=>Math.abs(rv(o,id).rating-m.rating)),mx=Math.max(...gaps),one=got.length===1;
     const kick=mx===0?'Perfect agreement':mx>=2?'Total disagreement':one?mx+' star'+(mx===1?'':'s')+' apart':'Close, but not unanimous';
     body=`<div class="kick">${kick}</div><h2 class="${one?P[got[0]].c:''}">${one?nm(got[0])+"'s take":'The verdicts are in'}</h2><div class="ep">No. ${e.n} · ${esc(e.title)}</div>`+
-      got.map(o=>{const t=rv(o,id);return `${one?'':`<b class="${P[o].c}" style="font-size:18px">${nm(o)}</b>`}<span class="st bigst ${P[o].c}"><i style="width:${t.rating/5*100}%"></i></span>${t.twist?`<span class="chip" style="justify-self:start">${TW[t.twist]}</span>`:''}${t.comment?`<blockquote>${esc(t.comment)}</blockquote>`:'<p class="mu" style="margin:0">No written review.</p>'}`}).join('')+
+      got.map(o=>{const t=rv(o,id);return `${one?'':`<b class="${P[o].c}" style="font-size:18px">${nm(o)}</b>`}${starHTML(t.rating,P[o].c,'big')}${t.twist?`<span class="chip" style="justify-self:start">${TW[t.twist]}</span>`:''}${t.comment?`<blockquote>${esc(t.comment)}</blockquote>`:'<p class="mu" style="margin:0">No written review.</p>'}`}).join('')+
       (pendTxt?`<p class="mu" style="margin:0">${pendTxt}</p>`:'')+
-      `<div class="cmp">${mine}${got.map(o=>`<div><b>${nm(o)}</b>${starHTML(rv(o,id).rating,P[o].c)} ${rv(o,id).rating}</div>`).join('')}</div>`}
-  else body=`<div class="kick">Logged</div><h2>You've crossed over</h2><div class="ep">No. ${e.n} · ${esc(e.title)}</div><span class="st bigst ${P[me].c}"><i style="width:${m.rating/5*100}%"></i></span><p style="margin:0">${pendTxt} Their take${others.length>1?'s unlock':' unlocks'} the moment they do.</p>`;
+      `<div class="cmp">${mine}${got.map(o=>`<div><b>${nm(o)}</b>${starHTML(rv(o,id).rating,P[o].c)}</div>`).join('')}</div>`}
+  else body=`<div class="kick">Logged</div><h2>You've crossed over</h2><div class="ep">No. ${e.n} · ${esc(e.title)}</div>${starHTML(m.rating,P[me].c,'big')}<p style="margin:0">${pendTxt} Their take${others.length>1?'s unlock':' unlocks'} the moment they do.</p>`;
   $('fxcard').innerHTML=`<div class="in">${body}<div class="btns"><button class="btn" type="button" id="fxHome">Back to home</button></div></div>`;
   fx.classList.remove('on');void fx.offsetWidth;fx.classList.add('on');
   $('fxHome').onclick=()=>{fx.classList.remove('on');closeEp();location.hash='#week';show('week');scrollTo(0,0)};
