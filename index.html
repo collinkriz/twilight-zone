@@ -71,11 +71,11 @@ section.v{display:none}section.v.on{display:block}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ln)}
 .chip{display:inline-block;font-size:13px;border:1px solid var(--ln);border-radius:999px;padding:2px 9px;color:var(--mu);white-space:nowrap}
 .stw{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.stw .sn{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.stw.big{gap:14px;justify-self:start}.stw.big .sn{font-size:30px}
-.st{position:relative;display:inline-block;font-size:18px;line-height:1;letter-spacing:2px;color:#5a5a6c}
-.st::before{content:"★★★★★"}
-.st i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--hi);font-style:normal;white-space:nowrap}
-.st i::before{content:"★★★★★"}
-.st.c1 i{color:var(--c1)}.st.c2 i{color:var(--c2)}.st.c3 i{color:var(--c3)}
+/* stars: 5 masked boxes; a partial star is filled by AREA, so 0.75 really looks three-quarters full */
+.st{display:inline-flex;gap:.14em;font-size:18px;line-height:1;vertical-align:middle}
+.st .s{position:relative;display:block;width:1em;height:1em;background:#4a4a5a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22.83'%3E%3Cpath d='M12 0L14.83 8.72L24 8.72L16.58 14.11L19.42 22.83L12 17.44L4.58 22.83L7.42 14.11L0 8.72L9.17 8.72Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22.83'%3E%3Cpath d='M12 0L14.83 8.72L24 8.72L16.58 14.11L19.42 22.83L12 17.44L4.58 22.83L7.42 14.11L0 8.72L9.17 8.72Z'/%3E%3C/svg%3E") center/contain no-repeat;overflow:hidden}
+.st .s i{position:absolute;inset:0 auto 0 0;background:var(--hi)}
+.st.c1 .s i{background:var(--c1)}.st.c2 .s i{background:var(--c2)}.st.c3 .s i{background:var(--c3)}
 .dots{display:inline-flex;gap:4px;vertical-align:middle}
 .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ln)}
 .dot.c1{background:var(--c1);border-color:var(--c1)}.dot.c2{background:var(--c2);border-color:var(--c2)}.dot.c3{background:var(--c3);border-color:var(--c3)}
@@ -253,9 +253,22 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 .x{float:right;background:var(--p2);border:1px solid var(--ln);border-radius:10px;width:44px;height:44px;font-size:20px}
 .status{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;padding:12px 0;border-block:1px solid var(--ln);margin:8px 0 16px}
 .form{display:grid;gap:22px}
+.allr{display:none;padding:16px;border-radius:14px;background:var(--p2);border:1px solid var(--ln)}
+.allr.on{display:grid;gap:0}
+.allr h3{font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.allr h3 span{font-size:14px;font-weight:600;color:var(--mu)}
+.rr{padding:14px 0;border-top:1px solid var(--ln);display:grid;gap:8px}
+.rr:first-of-type{border-top:0}
+.rr .rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rr .rh b{font-size:17px}.rr .rh .mu{font-size:13px;margin-left:auto}
+.rr .rs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rr .rs .st{font-size:24px}.rr .rs .sn{font-size:20px}
+.rr blockquote{margin:0;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid var(--ln);padding-left:12px}
+.allr .btn{margin-top:14px;width:100%}
 .rate{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .form h3,.theirs h3{font-family:Archivo,sans-serif;font-weight:800;font-size:16px}
-.starin{font-size:44px;letter-spacing:6px;cursor:ew-resize;user-select:none;-webkit-user-select:none;touch-action:none;padding:0;margin:6px 0}
+.rate{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.rbig{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;min-width:3ch}
+.starin{font-size:44px;gap:.16em;cursor:ew-resize;user-select:none;-webkit-user-select:none;touch-action:none;padding:0;margin:6px 0}
 .starin i{transition:width .06s linear}
 .starin.drag{filter:drop-shadow(0 0 8px #8fd4ff66)}
 .pick{display:flex;gap:8px;flex-wrap:wrap}
@@ -295,9 +308,10 @@ footer .wrap{display:grid;gap:4px}
     <div class="meta" id="epMeta"></div>
     <p class="syn" id="epSyn"></p>
     <div class="status" id="epStatus"></div>
-    <div class="form">
+    <div class="allr" id="allR"></div>
+    <div class="form" id="form">
       <h3>Your log</h3>
-      <div><div class="rate"><span class="st starin c1" id="starIn" tabindex="0" role="slider" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5"><i></i></span></div><div class="mu" id="starTxt" style="font-size:14px">Slide your finger across the stars. Quarter stars count.</div></div>
+      <div><div class="rate"><span class="st starin c1" id="starIn" tabindex="0" role="slider" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5"></span><b class="rbig c1" id="starNum"></b></div><div class="mu" id="starTxt" style="font-size:14px">Slide your finger across the stars. Quarter stars count.</div></div>
       <div><div class="mu" style="font-size:14px;margin-bottom:6px">The twist</div><div class="pick" id="twist"><button type="button" data-v="called">Called it</button><button type="button" data-v="blind">Blindsided</button><button type="button" data-v="none">No real twist</button></div></div>
       <label class="mu" style="font-size:14px;display:grid;gap:6px" for="wdate">Watched on<input type="date" id="wdate"></label>
       <label class="mu" style="font-size:14px;display:grid;gap:6px" for="cmt">Your review<textarea id="cmt" placeholder="What did you think? Spoilers welcome, they can't see it until they log theirs."></textarea></label>
@@ -324,7 +338,7 @@ footer .wrap{display:grid;gap:4px}
 .fxcard .kick{font-size:14px;color:var(--mu)}
 .fxcard h2{font-family:var(--t);font-weight:400;font-size:34px;line-height:1.05}
 .fxcard .ep{font-size:15px;color:var(--mu)}
-.fxcard .bigst{font-size:40px;letter-spacing:4px;justify-self:start}
+.fxcard .bigst{font-size:40px;gap:.14em;justify-self:start}
 .fxcard blockquote{margin:0;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid var(--ln);padding-left:12px}
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;font-size:14px}
 .cmp div{background:var(--p2);border-radius:12px;padding:10px 12px}
@@ -338,7 +352,7 @@ footer .wrap{display:grid;gap:4px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="news" id="news" role="status" aria-live="polite"></div>
-<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.9</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v3.0</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -512,7 +526,7 @@ const VIEWERS=[
 ];
 const P=Object.fromEntries(VIEWERS.map(([id,name])=>[id,{name,c:'v-'+id}]));
 const ALL=Object.keys(P);
-document.head.insertAdjacentHTML('beforeend','<style>'+VIEWERS.map(([id,,c])=>{const k='v-'+id;return `.${k}{color:${c}}.st.${k} i{color:${c}}.dot.${k}{background:${c};border-color:${c}}.pr.${k} .goalbar span.f{background:${c}}.bar.${k} i{background:${c}}`}).join('')+'</style>');
+document.head.insertAdjacentHTML('beforeend','<style>'+VIEWERS.map(([id,,c])=>{const k='v-'+id;return `.${k}{color:${c}}.st.${k} .s i{background:${c}}.dot.${k}{background:${c};border-color:${c}}.pr.${k} .goalbar span.f{background:${c}}.bar.${k} i{background:${c}}`}).join('')+'</style>');
 document.querySelector('#pickme .act').innerHTML=VIEWERS.map(([id,name])=>`<button class="btn" type="button" data-p="${id}">${name}</button>`).join('');
 const nm=p=>P[p].name,tag=p=>`<span class="${P[p].c}">${P[p].name}</span>`;
 const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
@@ -527,7 +541,10 @@ const wkStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-
 const DAY=864e5;
 const fmt=s=>pd(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const rnum=r=>{r=+r||0;return Number.isInteger(r)?r.toFixed(1):String(r)};
-const starHTML=(r,c='',big='')=>`<span class="stw ${big}" aria-label="${rnum(r)} of 5 stars"><span class="st ${big?'bigst ':''}${c}" aria-hidden="true"><i style="width:${(r||0)/5*100}%"></i></span><b class="sn ${c}">${rnum(r)}</b></span>`;
+/* width of fill (as % of one star) that covers 0, ¼, ½, ¾, all of a star's area */
+const QW=[0,36.5,50,63.75,100];
+const starsIn=r=>{r=Math.round((+r||0)*4)/4;let h='';for(let i=0;i<5;i++){const q=Math.round(Math.max(0,Math.min(1,r-i))*4);h+=`<span class="s"><i style="width:${QW[q]}%"></i></span>`}return h};
+const starHTML=(r,c='',big='')=>`<span class="stw ${big}" aria-label="${rnum(r)} of 5 stars"><span class="st ${big?'bigst ':''}${c}" aria-hidden="true">${starsIn(r)}</span><b class="sn ${c}">${rnum(r)}</b></span>`;
 const TW={called:'Called the twist',blind:'Blindsided',none:'No real twist'};
 
 let me=null,others=[],vs=null,R={},S={goal:3,start:ymd(wkStart(new Date()))};
@@ -678,10 +695,28 @@ function renderVersus(){if(!me)return;
 }
 
 /* ---------- episode sheet ---------- */
-function paintDraft(){const r=draft.rating||0;$('starIn').querySelector('i').style.width=r/5*100+'%';$('starIn').setAttribute('aria-valuenow',r);
-  $('starTxt').textContent=r?`${r} star${r===1?'':'s'}`:'Slide your finger across the stars. Quarter stars count.';
+const QN=['','¼','½','¾'];
+function paintDraft(){const r=draft.rating||0;$('starIn').innerHTML=starsIn(r);$('starIn').setAttribute('aria-valuenow',r);$('starNum').textContent=r?rnum(r):'';
+  $('starTxt').textContent=r?`${Math.floor(r)||''}${QN[Math.round(r%1*4)]||''} star${r===1?'':'s'}`:'Slide your finger across the stars. Quarter stars count.';
   document.querySelectorAll('#twist button').forEach(b=>b.classList.toggle('on',b.dataset.v===draft.twist));}
-function refreshTheirs(){if(!cur)return;const e=cur,m=rv(me,e.id),box=$('theirs');
+let editing=false;
+/* episodes you've already logged open on a single "everyone's ratings" card; Edit my rating flips to your own form */
+function paintAll(){const e=cur,m=rv(me,e.id),on=!!m&&!editing;
+  $('allR').classList.toggle('on',on);$('form').style.display=on?'none':'';$('theirs').style.display=on?'none':'';$('epStatus').style.display=on?'none':'';
+  if(!on)return;
+  const vis=[me,...others].map(p=>rv(p,e.id)).filter(t=>t&&t.rating&&(t.player===me||canSee(e.id)));
+  const avg=vis.length>1?Math.round(vis.reduce((a,t)=>a+t.rating,0)/vis.length*100)/100:0;
+  $('allR').innerHTML=`<h3>Everyone's ratings${avg?`<span>Group avg ${avg}</span>`:''}</h3>`+[me,...others].map(p=>{const t=rv(p,e.id),c=P[p].c,who=p===me?'You':nm(p);
+    const head=`<div class="rh"><span class="dot ${c}"></span><b class="${c}">${who}</b>${t?`<span class="mu">watched ${fmt(t.watchedAt)}</span>`:''}</div>`;
+    let body;
+    if(!t)body=`<p class="env" style="margin:0">Hasn't entered this dimension yet.</p>`;
+    else if(!t.rating)body=`<p class="env" style="margin:0">${p===me?"You haven't rated it yet.":'Watched, not rated yet.'}</p>`;
+    else if(p!==me&&!canSee(e.id))body=`<p class="env" style="margin:0">Sealed until you rate it.</p>`;
+    else body=`<div class="rs">${starHTML(t.rating,c)}${t.twist?`<span class="chip">${TW[t.twist]}</span>`:''}</div>${t.comment?`<blockquote>${esc(t.comment)}</blockquote>`:''}`;
+    return `<div class="rr">${head}${body}</div>`}).join('')+
+    `<button class="btn" type="button" id="editMine">${m.rating?'Edit my rating':'Rate it'}</button>`;
+  $('editMine').onclick=()=>{editing=true;refreshTheirs();$('sheet').scrollTop=0;setTimeout(()=>{try{$('starIn').focus({preventScroll:true})}catch{}},50)}}
+function refreshTheirs(){if(!cur)return;const e=cur,m=rv(me,e.id),box=$('theirs');paintAll();
   $('epStatus').innerHTML=[me,...others].map(p=>{const x=rv(p,e.id);return `<span><b class="${P[p].c}">${P[p].name}</b> ${x?'watched '+fmt(x.watchedAt):'<span class="mu">not yet</span>'}</span>`}).join('');
   $('del').style.display=m?'':'none';
   const skipped=EP.slice(0,e.n-1).filter(x=>!rv(me,x.id)).length;if(!m&&skipped)$('epStatus').insertAdjacentHTML('beforeend',`<span class="mu">Heads up: you have ${skipped} earlier episode${skipped>1?'s':''} unwatched</span>`);
@@ -693,14 +728,14 @@ function refreshTheirs(){if(!cur)return;const e=cur,m=rv(me,e.id),box=$('theirs'
   const gap=Math.abs(t.rating-m.rating);open=true;
   return `<div class="take">${h}<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">${starHTML(t.rating,P[o].c)}${t.twist?`<span class="chip">${TW[t.twist]}</span>`:''}<span class="mu" style="font-size:13px">${gap===0?'You agree exactly.':gap+' star'+(gap===1?'':'s')+' apart'}</span></div>${t.comment?`<blockquote>${esc(t.comment)}</blockquote>`:'<p class="mu" style="margin:8px 0 0">No written review.</p>'}</div>`}).join('');
   box.className='theirs'+(open?' open reveal':'')}
-function openEp(id,d){const e=BY[id];if(!e||!me)return;cur=e;const m=rv(me,id);
+function openEp(id,d){const e=BY[id];if(!e||!me)return;cur=e;const m=rv(me,id);editing=!!d;
   draft=d||{rating:m?.rating||0,twist:m?.twist||'',watchedAt:m?.watchedAt||ymd(new Date()),comment:m?.comment||''};
   $('epKick').textContent=`Season ${e.s}, episode ${e.e} · #${e.n} of 156`;
   $('epTitle').textContent=e.title;
   $('epMeta').innerHTML=facts(e);
   $('epSyn').textContent=e.syn;$('wdate').value=draft.watchedAt;$('cmt').value=draft.comment;
   paintDraft();refreshTheirs();$('ov').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>$('close').focus(),30)}
-function closeEp(){cur=null;draft=null;$('ov').classList.remove('on');document.body.style.overflow=''}
+function closeEp(){cur=null;draft=null;editing=false;$('ov').classList.remove('on');document.body.style.overflow=''}
 function save(){if(!cur)return;const id=cur.id,key=me+'_'+id;
   draft.comment=$('cmt').value;draft.watchedAt=$('wdate').value||ymd(new Date());
   const rated=!!draft.rating,done=putReview(key,{key,player:me,ep:id,rating:draft.rating||0,twist:draft.twist||'',comment:draft.comment.slice(0,4000),watchedAt:draft.watchedAt,updatedAt:Date.now()});
@@ -722,7 +757,10 @@ function reveal(id){const e=BY[id],m=rv(me,id),fx=$('fx');
   fx.classList.remove('on');void fx.offsetWidth;fx.classList.add('on');
   $('fxHome').onclick=()=>{fx.classList.remove('on');closeEp();location.hash='#week';show('week');scrollTo(0,0)};
   setTimeout(()=>{try{$('fxHome').focus({preventScroll:true})}catch{}},1400)}
-function starAt(ev){const el=$('starIn'),r=el.getBoundingClientRect(),x=ev.clientX-r.left;if(x<6)return 0;return Math.min(5,Math.max(.25,Math.ceil(Math.min(x,r.width)/r.width*20)/4))}
+function starAt(ev){const st=[...$('starIn').children],x=ev.clientX;if(!st.length)return 0;const b0=st[0].getBoundingClientRect();if(x<b0.left+4)return 0;
+  let i=st.findIndex(s=>x<=s.getBoundingClientRect().right);if(i<0)return 5;const b=st[i].getBoundingClientRect();
+  if(x<b.left)return i;const f=(x-b.left)/b.width*100;let q=0,d=1e9;QW.forEach((w,k)=>{if(Math.abs(w-f)<d){d=Math.abs(w-f);q=k}});
+  return Math.min(5,Math.max(.25,i+q/4))}
 let sliding=false;
 function starSlide(ev){if(!draft)return;const v=starAt(ev);if(v!==draft.rating){draft.rating=v;paintDraft();try{navigator.vibrate&&navigator.vibrate(4)}catch{}}}
 
