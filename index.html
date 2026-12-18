@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Next Stop: The Twilight Zone</title>
-<meta name="claude:search" content="Next Stop: The Twilight Zone is a Letterboxd-style tracker for the original 1959–1964 Twilight Zone, built for three viewers to watch, rate and review all 156 episodes. Each viewer logs star ratings, twist calls and comments; everyone else's review stays sealed until you log your own. Includes a full episode catalog with synopses and themed categories, a weekly watch-pace goal, rankings and a head-to-head comparison, in a black-and-white hypnotic spiral style.">
+<meta name="claude:search" content="Next Stop: The Twilight Zone is a Letterboxd-style tracker for the original 1959–1964 Twilight Zone, built for a small group of friends to watch, rate and review all 156 episodes. Each viewer logs star ratings, twist calls and comments; everyone else's review stays sealed until you log your own. Includes a full episode catalog with synopses and themed categories, a weekly watch-pace goal, rankings and a head-to-head comparison, in a black-and-white hypnotic spiral style.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -172,8 +172,8 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 </section>
 
 <style>
-.seg{display:inline-flex;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
-.seg button{background:none;border:0;padding:10px 16px;min-height:44px;font-weight:600;color:var(--mu)}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.seg button{background:none;border:0;padding:10px 14px;min-height:44px;font-weight:600;color:var(--mu)}
 .seg button.on{background:var(--hi);color:#000}
 .rk{counter-reset:r;list-style:none;padding:0;margin:0}
 .rk li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--ln)}
@@ -296,7 +296,7 @@ footer .wrap{display:grid;gap:4px}
     <div class="theirs" id="theirs"></div>
   </div>
 </div>
-<div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"><button class="btn" type="button" data-p="collin">Collin</button><button class="btn" type="button" data-p="austin">Austin</button><button class="btn" type="button" data-p="emily">Emily</button></div></div></div>
+<div class="pickme" id="pickme"><div><h2>Who's watching?</h2><p>You're about to enter a dimension of sight, sound and star ratings.</p><div class="act"></div></div></div>
 <style>
 .fx{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center;padding:20px;overflow:hidden}
 .fx.on{display:flex}
@@ -327,7 +327,7 @@ footer .wrap{display:grid;gap:4px}
   <div class="fxcard" id="fxcard"></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.4</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.5</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -492,8 +492,17 @@ const CAT={SP:'Space & aliens',TT:'Time travel',DE:'Death & the afterlife',WI:'D
 const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
 const EP=RAW.split('\n').map((l,i)=>{const[s,e,d,t,w,tg,syn]=l.split('|');const[dd,mm,yy]=d.split(' ');return{id:`s${s}e${e}`,n:i+1,s:+s,e:+e,air:new Date(1900+ +yy,MON[mm],+dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),title:t.replace(/^!/,''),classic:t[0]==='!',w,tags:tg.split(','),syn}});
 const BY=Object.fromEntries(EP.map(e=>[e.id,e]));
-const P={collin:{name:'Collin',c:'c1'},austin:{name:'Austin',c:'c2'},emily:{name:'Emily',c:'c3'}};
+/* ===== VIEWERS: to add someone, add one line here (id is lowercase letters only, and never change an id once they've logged) ===== */
+const VIEWERS=[
+  ['collin','Collin','#8fd4ff'],
+  ['austin','Austin','#ff8a8a'],
+  ['emily', 'Emily', '#ffd36e'],
+  // ['sam', 'Sam', '#9be59b'],   <- example fourth viewer: remove the // and change the name
+];
+const P=Object.fromEntries(VIEWERS.map(([id,name])=>[id,{name,c:'v-'+id}]));
 const ALL=Object.keys(P);
+document.head.insertAdjacentHTML('beforeend','<style>'+VIEWERS.map(([id,,c])=>{const k='v-'+id;return `.${k}{color:${c}}.st.${k} i{color:${c}}.dot.${k}{background:${c};border-color:${c}}.pr.${k} .goalbar span.f{background:${c}}.bar.${k} i{background:${c}}`}).join('')+'</style>');
+document.querySelector('#pickme .act').innerHTML=VIEWERS.map(([id,name])=>`<button class="btn" type="button" data-p="${id}">${name}</button>`).join('');
 const nm=p=>P[p].name,tag=p=>`<span class="${P[p].c}">${P[p].name}</span>`;
 const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 // weekly pace follows the second-furthest viewer, so one person catching up doesn't stall the group (with 2 viewers this is just the slower one)
