@@ -107,8 +107,12 @@ section.v{display:none}section.v.on{display:block}
 .tcard p.s{font-size:clamp(15px,2.1svh,17px);line-height:1.5;margin:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5}
 .tcard .btn{width:100%;font-size:17px;min-height:52px}
 .tcard .act2{flex:none}
-.tcard .foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px;color:var(--mu);flex-wrap:wrap;row-gap:4px}
-.tcard .foot>span{white-space:nowrap}
+.tcard .foot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px 16px;align-items:center;margin-top:12px;font-size:13px;color:var(--mu)}
+.tcard .foot .h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);opacity:.8}
+.tcard .foot .h:nth-child(3),.tcard .foot .wk{text-align:right}
+.tcard .foot .nm{display:flex;align-items:center;gap:7px;font-weight:700;white-space:nowrap}
+.tcard .foot .ok{color:var(--ink);font-weight:600}
+.tcard .foot .wk{font-variant-numeric:tabular-nums}
 .tagw{font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--hi);color:#000}
 .tagw.b{background:transparent;color:var(--mu);border:1px solid var(--ln)}
 .upn{margin-top:14px}
@@ -327,7 +331,7 @@ footer .wrap{display:grid;gap:4px}
   <div class="fxcard" id="fxcard"></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.5</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v2.6</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -584,7 +588,7 @@ function renderWeek(){if(!me)return;
   $('slateNote').textContent=note;
   const [hx,ht]=items[0]||[];
   if(hx){const cnt=p=>slate.filter(e=>rv(p,e.id)).length;
-    $('hero').innerHTML=`<article class="tcard"><div class="in"><div class="top"><span><span class="no">No. ${hx.n}</span> <span class="se">&nbsp;S${hx.s} · E${hx.e}</span></span><span class="tagw ${ht==='Bonus'?'b':''}">${ht==='This week'?'Up next':ht}</span></div><h2>${esc(hx.title)}</h2>${facts(hx)}<p class="s">${esc(hx.syn)}</p><div class="act2"><button class="btn" type="button" data-ep="${hx.id}">I watched it · log &amp; rate</button><div class="foot"><span>${others.map(o=>{const t=rv(o,hx.id);return t?`${tag(o)} watched${t.rating?' (sealed)':''}`:`${nm(o)}: not yet`}).join(' · ')}</span><span>Week: ${[me,...others].map(p=>`<span class="${P[p].c}">${cnt(p)}/${slate.length}</span>`).join(' · ')}</span></div></div></div></article>`}
+    $('hero').innerHTML=`<article class="tcard"><div class="in"><div class="top"><span><span class="no">No. ${hx.n}</span> <span class="se">&nbsp;S${hx.s} · E${hx.e}</span></span><span class="tagw ${ht==='Bonus'?'b':''}">${ht==='This week'?'Up next':ht}</span></div><h2>${esc(hx.title)}</h2>${facts(hx)}<p class="s">${esc(hx.syn)}</p><div class="act2"><button class="btn" type="button" data-ep="${hx.id}">I watched it · log &amp; rate</button><div class="foot"><span class="h">Who</span><span class="h">This episode</span><span class="h">This week</span>${[me,...others].map(p=>{const t=rv(p,hx.id),c=P[p].c;return `<span class="nm"><span class="dot ${c}"></span><span class="${c}">${p===me?'You':nm(p)}</span></span><span>${t?`<span class="ok">✓ Watched</span>${p!==me&&t.rating?' · sealed':''}`:'Not yet'}</span><span class="wk ${c}">${cnt(p)} of ${slate.length}</span>`}).join('')}</div></div></div></article>`}
   else $('hero').innerHTML=`<article class="tcard"><div class="in"><h2>The end of the line</h2><p class="s">You've watched all 156. Rod Serling tips his cigarette to you.</p></div></article>`;
   const rest=items.slice(1);
   $('queue').innerHTML=rest.length?`<div class="upn"><h3>Also on deck</h3>${rest.map(([e,t])=>`<button type="button" data-ep="${e.id}"><span class="n">#${e.n}</span><b>${esc(e.title)}</b>${t!=='This week'?`<span class="tagw ${t==='Bonus'?'b':''}">${t}</span>`:`<span style="font-size:13px">${others.filter(o=>rv(o,e.id)).map(o=>`<span class="${P[o].c}">${nm(o)} ✓</span>`).join(' ')}</span>`}</button>`).join('')}</div>`:'';
