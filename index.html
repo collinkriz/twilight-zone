@@ -214,7 +214,7 @@ input[type=date],input[type=search],select,textarea{background:var(--p2);border:
 .bd b{display:block;font-size:14px}
 </style>
 <section class="v" id="v-versus">
-    <div class="wkhead"><h2>This week</h2><span class="mu" id="wkRange" style="font-size:15px"></span></div>
+    <div class="wkhead"><h2>Watched so far</h2><span class="mu" id="wkRange" style="font-size:15px"></span></div>
   <div class="card prog" id="wkPlayers"></div>
   <div id="queue"></div>
   <div class="grid2" style="margin-top:28px">
@@ -352,7 +352,7 @@ footer .wrap{display:grid;gap:4px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="news" id="news" role="status" aria-live="polite"></div>
-<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v3.2</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
+<footer><div class="wrap"><span>Last updated <span id="built">__BUILD_TIME__</span> · v3.3</span><span style="font-size:13px">Synopses are spoiler-light</span></div></footer>
 
 <script>
 {
@@ -601,6 +601,7 @@ async function putSettings(){renderAll();try{await send('PUT',{type:'settings',d
 const logs=p=>Object.values(R).filter(x=>x.player===p);
 function weekCount(p,ws){const a=+ws,b=a+7*DAY;return logs(p).filter(x=>{const t=+pd(x.watchedAt);return t>=a&&t<b}).length}
 function streak(p){let ws=wkStart(new Date()),n=0;if(weekCount(p,ws)<S.goal)ws=new Date(+ws-7*DAY);while(weekCount(p,ws)>=S.goal&&n<300){n++;ws=new Date(+ws-7*DAY)}return n}
+const seen=p=>EP.filter(e=>rv(p,e.id)).length;
 const mutual=(o=vs)=>EP.filter(e=>rated(me,e.id)&&rated(o,e.id));
 
 /* ---------- week ---------- */
@@ -610,11 +611,10 @@ function plan(){const ws=wkStart(new Date()),team=second(ALL.map(p=>startPos(p,w
 const facts=e=>`<dl class="facts"><div><dt>Written by</dt><dd>${esc(e.w)}</dd></div><div><dt>Aired</dt><dd>${e.air}${e.s===4?' · hour-long':''}</dd></div><div><dt>Category</dt><dd>${e.tags.map(k=>CAT[k]).join(', ')}</dd></div><div><dt>Classic</dt><dd>${e.classic?'<span class="cl-yes">Must-see</span>':'No'}</dd></div></dl>`;
 const lbl=e=>`S${e.s} E${e.e}`;
 function renderWeek(){if(!me)return;
-  const {ws,team,slate}=plan(),we=new Date(+ws+6*DAY);
-  $('wkRange').textContent=`${ws.toLocaleDateString('en-US',{month:'short',day:'numeric'})}–${we.getMonth()===ws.getMonth()?we.getDate():we.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`+(slate.length?` · #${slate[0].n}–${slate[slate.length-1].n}`:'');
-  $('wkPlayers').innerHTML=[me,...others].map(p=>{const done=slate.filter(e=>rv(p,e.id)).length;
-    return `<div class="pr ${P[p].c}"><b class="${P[p].c}">${P[p].name}</b><div class="goalbar">${slate.map(e=>`<span class="${rv(p,e.id)?'f':''}"></span>`).join('')}</div><span class="n">${done}/${slate.length}</span></div>`}).join('')+
-    `<p class="gap">You're at ${pos(me)} of 156 · ${others.map(o=>{const g=pos(me)-pos(o);return g===0?`even with ${nm(o)}`:g>0?`${g} ahead of ${nm(o)}`:`${-g} behind ${nm(o)}`}).join(' · ')}</p>`;
+  const {ws,team,slate}=plan();
+  $('wkRange').textContent='of 156 episodes';
+  $('wkPlayers').innerHTML=[me,...others].map(p=>`<div class="pr ${P[p].c}"><b class="${P[p].c}">${P[p].name}</b><div class="bar ${P[p].c}"><i style="width:${seen(p)/1.56}%"></i></div><span class="n">${seen(p)}</span></div>`).join('')+
+    `<p class="gap">You're ${others.map(o=>{const g=seen(me)-seen(o);return g===0?`even with ${nm(o)}`:g>0?`${g} ahead of ${nm(o)}`:`${-g} behind ${nm(o)}`}).join(' · ')}</p>`;
   // my list: anything earlier I skipped, then slate, then optional bonus
   const back=EP.slice(0,team).filter(e=>!rv(me,e.id)),todo=slate.filter(e=>!rv(me,e.id));
   let items=[...back.map(e=>[e,'Catch up']),...todo.map(e=>[e,'This week'])];
@@ -626,8 +626,8 @@ function renderWeek(){if(!me)return;
   
   $('slateNote').textContent=note;
   const [hx,ht]=items[0]||[];
-  if(hx){const cnt=p=>slate.filter(e=>rv(p,e.id)).length;
-    $('hero').innerHTML=`<article class="tcard"><div class="in"><div class="top"><span><span class="no">No. ${hx.n}</span> <span class="se">&nbsp;S${hx.s} · E${hx.e}</span></span><span class="tagw ${ht==='Bonus'?'b':''}">${ht==='This week'?'Up next':ht}</span></div><h2>${esc(hx.title)}</h2>${facts(hx)}<p class="s">${esc(hx.syn)}</p><div class="act2"><button class="btn" type="button" data-ep="${hx.id}">I watched it · log &amp; rate</button><div class="foot"><span class="h">Who</span><span class="h">This episode</span><span class="h">This week</span>${[me,...others].map(p=>{const t=rv(p,hx.id),c=P[p].c;return `<span class="nm"><span class="dot ${c}"></span><span class="${c}">${p===me?'You':nm(p)}</span></span><span>${t?`<span class="ok">✓ Watched</span>${p!==me&&t.rating?' · sealed':''}`:'Not yet'}</span><span class="wk ${c}">${cnt(p)} of ${slate.length}</span>`}).join('')}</div></div></div></article>`}
+  if(hx){
+    $('hero').innerHTML=`<article class="tcard"><div class="in"><div class="top"><span><span class="no">No. ${hx.n}</span> <span class="se">&nbsp;S${hx.s} · E${hx.e}</span></span><span class="tagw ${ht==='Bonus'?'b':''}">${ht==='This week'?'Up next':ht}</span></div><h2>${esc(hx.title)}</h2>${facts(hx)}<p class="s">${esc(hx.syn)}</p><div class="act2"><button class="btn" type="button" data-ep="${hx.id}">I watched it · log &amp; rate</button><div class="foot"><span class="h">Who</span><span class="h">This episode</span><span class="h">Total watched</span>${[me,...others].map(p=>{const t=rv(p,hx.id),c=P[p].c;return `<span class="nm"><span class="dot ${c}"></span><span class="${c}">${p===me?'You':nm(p)}</span></span><span>${t?`<span class="ok">✓ Watched</span>${p!==me&&t.rating?' · sealed':''}`:'Not yet'}</span><span class="wk ${c}">${seen(p)} of 156</span>`}).join('')}</div></div></div></article>`}
   else $('hero').innerHTML=`<article class="tcard"><div class="in"><h2>The end of the line</h2><p class="s">You've watched all 156. Rod Serling tips his cigarette to you.</p></div></article>`;
   const rest=items.slice(1);
   $('queue').innerHTML=rest.length?`<div class="upn"><h3>Also on deck</h3>${rest.map(([e,t])=>`<button type="button" data-ep="${e.id}"><span class="n">#${e.n}</span><b>${esc(e.title)}</b>${t!=='This week'?`<span class="tagw ${t==='Bonus'?'b':''}">${t}</span>`:`<span style="font-size:13px">${others.filter(o=>rv(o,e.id)).map(o=>`<span class="${P[o].c}">${nm(o)} ✓</span>`).join(' ')}</span>`}</button>`).join('')}</div>`:'';
